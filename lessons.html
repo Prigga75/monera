@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MONÉRA - Your Learning Path</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="monera.css">
+<script src="https://www.paypal.com/sdk/js?client-id=Acm5MrJ6ArMZz6MIcHCBPpDoug7sfml1IznCj7jVikWNN28fagfIwt0XsxZ1lih_LQyFiD7CE0EvmpyL&currency=USD&intent=capture"></script>
+<style>
+  #motivationPopup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9999;align-items:center;justify-content:center;padding:20px;}
+  #motivationPopup.show{display:flex;}
+  .mot-box{background:#111;border:1px solid #333;border-radius:16px;padding:28px;max-width:480px;width:100%;text-align:center;}
+  #siteLock{display:none;position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.94);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px;text-align:center}
+  #siteLock.show{display:flex}
+  #siteLock .lock-box{max-width:340px;width:100%;background:linear-gradient(145deg,#111,#222 50%,#000);border:1px solid rgba(255,255,255,.45);border-radius:28px;padding:28px 22px;box-shadow:0 30px 60px rgba(0,0,0,.8)}
+  #siteLock h2{font-size:24px;margin:10px 0 8px;color:#fff}
+  #siteLock p{color:rgba(255,255,255,.9);font-size:14px;line-height:1.6;margin-bottom:18px}
+  #siteLock button{width:100%;padding:14px;border:none;border-radius:999px;font-weight:900;font-size:15px;cursor:pointer;margin-top:8px}
+  #siteLock .lock-pay{background:#ffca28;color:#000}
+  #siteLock .lock-home{background:#fff;color:#000}
+  #paymentPopup{display:none;}
+  #paymentPopup.show{display:flex !important;}
+  .popup{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9998;align-items:center;justify-content:center;padding:20px;}
+  *{box-sizing:border-box !important;}
+  html,body{overflow-x:hidden !important;background:#000 !important;}
+  .wrap{width:100% !important;max-width:1280px !important;margin:0 auto !important;padding:0 14px !important;}
+  .wrap h1{color:#fff !important;font-size:32px !important;}
+  .wrap .sub{color:#aaa !important;}
+  .grid { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 16px !important; align-items: stretch !important; }
+  .lesson-number{display:none !important;}
+  .thumb{display:none !important;}
+  .glass-card{background:#000000 !important;background:linear-gradient(180deg,#111111,#000000) !important;border:1px solid #2a2a2a !important;border-radius:14px !important;box-shadow:0 4px 15px rgba(0,0,0,.8) !important;padding:18px 16px 16px 16px !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;width:100% !important;min-width:0 !important;position:relative !important;isolation:isolate !important;}
+  .glass-card::before{display:none !important;}
+  .glass-card:hover{transform:translateY(-4px) !important;border-color:#444 !important;box-shadow:0 10px 25px rgba(0,0,0,.9) !important;}
+  .glass-card .glass-top{display:flex !important;justify-content:space-between !important;align-items:center !important;gap:8px !important;margin:0 0 14px 0 !important;}
+  .glass-logo{color:#e8c97a !important;font-weight:900 !important;letter-spacing:1px !important;font-size:12px !important;text-transform:uppercase !important;}
+  .glass-pill{background:#1fae5f !important;color:#fff !important;border:none !important;border-radius:999px !important;font-size:10px !important;font-weight:800 !important;padding:5px 10px !important;white-space:nowrap !important;letter-spacing:.5px !important;}
+  .glass-pill.pill-locked{background:#ff3b3b !important;}
+  .glass-card h2{color:#fff !important;font-size:20px !important;line-height:1.25 !important;margin:0 0 10px 0 !important;height:auto !important;min-height:50px !important;text-shadow:none !important;font-weight:800 !important;}
+  .glass-card .desc{font-size:13px !important;line-height:1.5 !important;color:#d1d5db !important;height:auto !important;min-height:40px !important;margin:0 0 6px 0 !important;overflow:hidden !important;}
+  .glass-card .desc2{font-size:12px !important;color:#9ca3af !important;height:auto !important;min-height:18px !important;margin:0 0 14px 0 !important;white-space:normal !important;overflow:hidden !important;}
+  .glass-card .glass-tags{display:flex !important;flex-wrap:wrap !important;gap:6px !important;height:auto !important;min-height:28px !important;overflow:hidden !important;margin-bottom:14px !important;}
+  .glass-card .glass-tags span{background:#1a1a1a !important;border:1px solid #333 !important;color:#ccc !important;border-radius:999px !important;font-size:11px !important;padding:5px 10px !important;white-space:nowrap !important;}
+  .glass-card .glass-btn-row{display:flex !important;align-items:center !important;gap:6px !important;margin-top:auto !important;padding-top:0 !important;}
+  .glass-card .glass-btn-row button{flex:1 !important;background:#f5eedd !important;color:#000 !important;font-weight:800 !important;border:none !important;border-radius:999px !important;font-size:12px !important;padding:11px 10px !important;box-shadow:none !important;white-space:nowrap !important;cursor:pointer !important;}
+  .glass-card .glass-icons{flex-shrink:0 !important;font-size:12px !important;color:#888 !important;}
+  .t1,.t2,.t3,.t4,.t5,.t6,.t7,.t8,.t9,.t10,.t11,.t12,.t13,.t14,.t15,.t16{background:none !important;}
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+  @media (max-width: 620px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 11px !important; } .glass-card { min-height:265px !important; } .glass-card h2{font-size:16px !important;min-height:40px !important;} }
+</style>
+</head>
+<body>
+<div id="siteLock">
+  <div class="lock-box">
+    <div style="font-size:48px;">🔒</div>
+    <h2>MONÉRA IS LOCKED</h2>
+    <p>Pay $19 first King 👑 No free lessons.<br>One payment. All 16 lessons. Instant access.</p>
+    <button class="lock-pay" onclick="document.getElementById('siteLock').classList.remove('show'); if(typeof openPayment==='function'){openPayment()}else{var p=document.getElementById('paymentPopup'); if(p){p.classList.add('show'); p.style.display='flex';}}">Pay $19 To Unlock 👑</button>
+    <button class="lock-home" onclick="window.location.href='index.html'">Back Home</button>
+  </div>
+</div>
+<div id="lessonsView">
+<nav>
+<div class="logo" onclick="window.location.href='index.html'">MONÉRA</div>
+<div class="links"><span onclick="window.location.href='index.html'">Home</span><span class="active">Lessons</span><span onclick="showMotivation()" style="cursor:pointer;">Motivation</span><span onclick="showProfileView()" style="cursor:pointer;">Account</span></div>
+<div class="avatar" id="lessonsAvatar" onclick="showProfileView()" style="cursor:pointer;">M</div>
+</nav>
+<div class="wrap">
+<h1>Your Learning Path</h1>
+<p class="sub">Master money management — step by step.<br>16 lessons to build financial confidence.<br><b style="color:#ffca28;">🔒 Pay $19 First To Unlock All Lessons. No Free Lessons.</b></p>
+<div class="grid">
+<div class="glass-card" onclick="goToLesson('learn%20the%20game.html', this)"><div class="thumb t1"><div class="thumb-coins">💰</div><div class="thumb-emoji">♟️</div><div class="thumb-label">LESSON 01</div><div class="thumb-title">Learn The Game</div></div><div class="glass-top"><div class="glass-logo"><span>👑</span> MONERA</div><div class="glass-pill pill-locked">🔒 LOCKED</div></div><h2>Learn The Game</h2><p class="desc">Start here — foundations of money visibility</p><p class="desc2">Learn to SEE your money like a King.</p><div class="glass-tags"><span>Money</span><span>Mindset</span><span>Beginner</span></div><div class="glass-btn-row"><button class="btn-glass-locked">Start Lesson →</button><div class="glass-icons">↗ 🔖</div></div></div>
+<div class="glass-card" onclick="goToLesson('think%20different.html', this)"><div class="thumb t2"><div class="thumb-coins">🧠</div><div class="thumb-emoji">👑</div><div class="thumb-label">LESSON 02</div><div class="thumb-title">Think Different</div></div><div class="glass-top"><div class="glass-logo"><span>👑</span> MONERA</div><div class="glass-pill pill-locked">🔒 LOCKED</div></div><h2>Think Different</h2><p class="desc">Think like a King, not like a slave</p><p class="desc2">Mindset is the final boss.</p><div class="glass-tags"><span>Mindset</span><span>King</span></div><div class="glass-btn-row"><button class="btn-glass-locked">Start Lesson →</button><div class="glass-icons">↗ 🔖</div></div></div>
+<div class="glass-card" onclick="goToLesson('business%20is%20solving.html', this)"><div class="thumb t3"><div class="thumb-coins">💡</div><div class="thumb-emoji">🏢</div><div class="thumb-label">LESSON 03</div><div class="thumb-title">Business Is Solving</div></div><div class="glass-top"><div class="glass-logo"><span>👑</span> MONERA</div><div class="glass-pill pill-locked">🔒 LOCKED</div></div><h2>Business Is Solving</h2><p class="desc">Build a business from nothing</p><p class="desc2">Start small, think big.</p><div class="glass-tags"><span>Business</span><span>Hustle</span></div><div class="glass-btn-row"><button class="btn-glass-locked">Start Lesson →</button><div class="glass-icons">↗ 🔖</div></div></div>
+<div class="glass-card" onclick="goToLesson('have%20a%20plan.html', this)"><div class="thumb t4"><div class="thumb-coins">🗺️</div><div class="thumb-emoji">📋</div><div class="thumb-label">LESSON 04</div><div class="thumb-title">Have A Plan</div></div><div class="glass-top"><div class="glass-logo"><span>👑</span> MONERA</div><div class="glass-pill pill-locked">🔒 LOCKED</div></div><h2>Have A Plan</h2><p class="desc">Smart plans to use, keep and grow money</p><p class="desc2">Strategy beats luck.</p><div class="glass-tags"><span>Strategy</span><span>Plan</span></div><div class="glass-btn-row"><button class="btn-glass-locked">Start Lesson →</button><div class="glass-icons">↗ 🔖</div></div></div>
+<div class="glass-card" onclick="goToLesson('learn%20before%20you%20earn.html', this)"><div class="thumb t5"><div class="thumb-coins">📚</div><div class="thumb-emoji">🎓</div><div class="thumb-label">LESSON 05</div><div class="thumb-title">Learn Before You Earn</div></div><div class="glass-top"><div class="glass-logo"><span>👑</span> MONERA</div><div class="glass-pill pill-locked">🔒 LOCKED</div></div><h2>Learn Before You Earn</h2><p class="desc">Real ideas to make money starting today</p><p class="desc2">Ideas + action = money.</p><div class="glass-tags"><span>Ideas</span><span>Earn</span></div><div class="glass-btn-row"><button class="btn-glass-locked">Start Lesson →</button><div class="glass-icons">↗ 🔖</div></div></div>
+<div class="glass-card" onclick="goToLesson('People%20buy%20feeling(Sales).html', this)"><div class="thumb t6"><div class="thumb-coins">❤️</div><div class="thumb-emoji">💬</div><div class="thumb-label">LESSON 06</div><div class="thumb-title">People Buy Feeling</div></div><div class="glass-top"><div class="glass-logo"><span>👑</span> MONERA</div><div class="glass-pill pill-locked">🔒 LOCKED</div></div><h2>People Buy Feeling (Sales)</h2><p class="desc">Talk with power, handle NO, close like a king</p><p class="desc2">Sales = King skill.</p><div class="glass-tags"><span>Sales</span><span>Confidence</span></div><div class="glass-btn-row"><button class="btn-glass-locked">Start Lesson →</button><div class="glass-icons">↗ 🔖</div></div></div>
+<div class="glass-card" onclick="goToLesson('track%20your%20money.html', this)"><div class="thumb t7"><div class="thumb-coins">📊</div><div class="thumb-emoji">👀</div><div class="thumb-label">LESSON 07</div><div class="thumb-title">Track Your Money</div></div><div class="glass-top"><div class="glass-logo"><span>👑</span> MONERA</div><div class="glass-pill pill-locked">🔒 LOCKED</div></div><h2>Track Your Money</h2><p class="desc">Small habits that make you rich slowly</p><p class="desc2">Habits build Kings.</p><div class="glass-tags"><span>Habits</span><span>Discipline</span></div><div class="glass-btn-row"><button class="btn-glass-locked">Start Lesson →</button><div class="glass-icons">↗ 🔖</div></div></div>
+<div class="glass-card" onclick="goToLesson('start%20today.html', this)"><div class="thumb t8"><div class="thumb-coins">🚀</div><div class="thumb-emoji">⏰</div><div class="thumb-label">LESSON 08</div><div class="thumb-title">Start Today</div></div><div class="glass-top"><div class="glass-logo"><span>👑</span> MONERA</div><div class="glass-pill pill-locked">🔒 LOCKED</div></div><h2>Start Today</h2><p class="desc">Start with what you have, today</p><p class="desc2">Small start, big finish.</p><div class="glass-tags"><span>Start</span><span>Action</span></div><div class="glass-btn-row"><button class="btn-glass-locked">Start Lesson →</button><div class="glass-icons">↗ 🔖</div></div></div>
+<div class="glass-card" onclick="goToLesson('Rich%20People%20Don%27t%20Play%20Fair.html', this)"><div class="thumb t9"><div class="thumb-coins">⚖️</div><div class="thumb-emoji">♟️</div><div class="thumb-label">LESSON 09</div><div class="thumb-title">Rich People Don't Play Fair</div></div><div class="glass-top"><div class="glass-logo"><span>👑</span> MONERA</div><div class="glass-pill pill-locked">🔒 LOCKED</div></div><h2>Rich People Don't Play Fair</h2><p class="desc">The game is not fair - learn how they play it</p><p class="desc2">Stop playing by their rules.</p><div class="glass-tags"><span>Rich</span><span>Game</span></div><div class="glass-btn-row"><button class="btn-glass-locked">Start Lesson →</button><div class="glass-icons">↗ 🔖</div></div></div>
+<div class="glass-card" onclick="goToLesson('secret%20behind%20trading.html', this)"><div class="thumb t10"><div class="thumb-coins">📈</div><div class="thumb-emoji">🕵️</div><div class="thumb-label">LESSON 10</div><div class="thumb-title">Secret Behind Trading</div></div><div class="glass-top"><div class="glass-logo"><span>👑</span> MONERA</div><div class="glass-pill pill-locked">🔒 LOCKED</div></div><h2>Secret Behind Trading</h2><p class="desc">What they don't tell you about trading</p><p class="desc2">The truth behind the charts.</p><div class="glass-tags"><span>Trading</span><span>Secret</span></div><div class="glass-btn-row"><button class="btn-glass-locked">Start Lesson →</button><div class="glass-icons">↗ 🔖</div></div></div>
+<div class="glass-card" onclick="goToLesson('dreams%20are%20free.html', this)"><div class="thumb t11"><div class="thumb-coins">☁️</div><div class="thumb-emoji">💭</div><div class="thumb-label">LESSON 11</div><div class="thumb-title">Dreams Are Free</div></div><div class="glass-top"><div class="glass-logo"><span>👑</span> MONERA</div><div class="glass-pill pill-locked">🔒 LOCKED</div></div><h2>Dreams Are Free</h2><p class="desc">Dreaming costs nothing - acting costs everything</p><p class="desc2">Dream big, start now.</p><div class="glass-tags"><span>Dreams</span><span>Free</span></div><div class="glass-btn-row"><button class="btn-glass-locked">Start Lesson →</button><div class="glass-icons">↗ 🔖</div></div></div>
+<div class="glass-card" onclick="goToLesson('rich%20people%20started%20broke.html', this)"><div class="thumb t12"><div class="thumb-coins">💸</div><div class="thumb-emoji">🏠</div><div class="thumb-label">LESSON 12</div><div class="thumb-title">Rich People Started Broke</div></div><div class="glass-top"><div class="glass-logo"><span>👑</span> MONERA</div><div class="glass-pill pill-locked">🔒 LOCKED</div></div><h2>Rich People Started Broke</h2><p class="desc">They started with nothing - just like you</p><p class="desc2">Broke is just a starting point.</p><div class="glass-tags"><span>Broke</span><span>Rich</span></div><div class="glass-btn-row"><button class="btn-glass-locked">Start Lesson →</button><div class="glass-icons">↗ 🔖</div></div></div>
+<div class="glass-card" onclick="goToLesson('Money%20is%20not%20paper%2CMoney%20is%20People.html', this)"><div class="thumb t13"><div class="thumb-coins">🤝</div><div class="thumb-emoji">👥</div><div class="thumb-label">LESSON 13</div><div class="thumb-title">Money Is People</div></div><div class="glass-top"><div class="glass-logo"><span>👑</span> MONERA</div><div class="glass-pill pill-locked">🔒 LOCKED</div></div><h2>Money Is Not Paper, Money Is People</h2><p class="desc">Money follows people, not paper</p><p class="desc2">Learn to SEE your money like a King.</p><div class="glass-tags"><span>Money</span><span>People</span></div><div class="glass-btn-row"><button class="btn-glass-locked">Start Lesson →</button><div class="glass-icons">↗ 🔖</div></div></div>
+<div class="glass-card" onclick="goToLesson('why%20your%20friends%20want%20you%20to%20stay%20broke.html', this)"><div class="thumb t14"><div class="thumb-coins">🤫</div><div class="thumb-emoji">👀</div><div class="thumb-label">LESSON 14</div><div class="thumb-title">Friends Want You Broke</div></div><div class="glass-top"><div class="glass-logo"><span>👑</span> MONERA</div><div class="glass-pill pill-locked">🔒 LOCKED</div></div><h2>Why Your Friends Want You To Stay Broke</h2><p class="desc">Not everyone wants you to win</p><p class="desc2">Keep your plans private.</p><div class="glass-tags"><span>Friends</span><span>Mindset</span></div><div class="glass-btn-row"><button class="btn-glass-locked">Start Lesson →</button><div class="glass-icons">↗ 🔖</div></div></div>
+<div class="glass-card" onclick="goToLesson('The%20Rich%20Don%27t%20Save%2CThey%20Multiply.html', this)"><div class="thumb t15"><div class="thumb-coins">✖️</div><div class="thumb-emoji">📈</div><div class="thumb-label">LESSON 15</div><div class="thumb-title">Don't Save, Multiply</div></div><div class="glass-top"><div class="glass-logo"><span>👑</span> MONERA</div><div class="glass-pill pill-locked">🔒 LOCKED</div></div><h2>The Rich Don't Save, They Multiply</h2><p class="desc">Saving alone will never make you rich</p><p class="desc2">Use money to make money.</p><div class="glass-tags"><span>Money</span><span>Multiply</span></div><div class="glass-btn-row"><button class="btn-glass-locked">Start Lesson →</button><div class="glass-icons">↗ 🔖</div></div></div>
+<div class="glass-card" onclick="goToLesson('you%20are%20poor%20because%20you%20are%20nice.html', this)"><div class="thumb t16"><div class="thumb-coins">💰</div><div class="thumb-emoji">🙂</div><div class="thumb-label">LESSON 16</div><div class="thumb-title">Poor Because Nice</div></div><div class="glass-top"><div class="glass-logo"><span>👑</span> MONERA</div><div class="glass-pill pill-locked">🔒 LOCKED</div></div><h2>You Are Poor Because You Are Nice</h2><p class="desc">Too nice to sell, too nice to charge</p><p class="desc2">Learn to ask for money.</p><div class="glass-tags"><span>Sales</span><span>Mindset</span></div><div class="glass-btn-row"><button class="btn-glass-locked">Start Lesson →</button><div class="glass-icons">↗ 🔖</div></div></div>
+</div>
+<p class="back" onclick="window.location.href='index.html'">← Back to Home</p>
+</div>
+</div>
+<div id="profileView" style="display:none; padding:100px 20px 40px; max-width:600px; margin:0 auto;">
+  <button onclick="hideProfileView()" style="background:none; border:none; color:#ffca28; font-size:16px; cursor:pointer; font-weight:700;">← Back to Lessons</button>
+  <div style="text-align:center; margin-top:20px;">
+    <div id="profileLetter" style="width:90px; height:90px; background:#ffca28; color:#000; border-radius:50%; margin:0 auto; display:flex; align-items:center; justify-content:center; font-size:36px; font-weight:900;">M</div>
+    <h2 id="profileName" style="margin-top:15px;">Monera King</h2>
+    <p id="profileEmail" style="color:#aaa;"></p>
+    <p id="infoStatus" style="color:#00ff88; font-size:13px; font-weight:700; margin-top:8px;"></p>
+  </div>
+  <div style="margin-top:30px; background:#1a1a1a; padding:20px; border-radius:12px; border:1px solid #333;">
+    <h3 style="color:#ffca28;">My Profile 👑</h3>
+    <p style="color:#aaa; font-size:14px;">Your account. Your name, email and access - all inside Lessons.</p>
+    <button onclick="hideProfileView()" style="background:#ffca28; color:#000; padding:12px; border:none; border-radius:8px; cursor:pointer; width:100%; font-weight:800; margin-top:15px;">Back to Lessons →</button>
+    <button onclick="logout()" style="background:#333; color:#fff; padding:12px; border:none; border-radius:8px; cursor:pointer; width:100%; font-weight:700; margin-top:10px;">Log Out</button>
+  </div>
+</div>
+<div id="motivationPopup" onclick="closeMotivation()">
+  <div class="mot-box" onclick="event.stopPropagation()">
+    <div style="font-size:32px;">👑</div>
+    <h2 style="color:#00ff88; margin:10px 0;">Daily Motivation</h2>
+    <p id="motText" style="font-size:18px; line-height:1.6;">A King does not wait for motivation. He moves, and motivation follows him.</p>
+    <button onclick="nextMotivation()" style="background:#ffca28; color:#000; padding:12px 20px; border:none; border-radius:8px; font-weight:800; cursor:pointer; width:100%; margin-top:15px;">Next Advice →</button>
+    <button onclick="closeMotivation()" style="background:none; border:none; color:#aaa; margin-top:12px; cursor:pointer;">Close</button>
+  </div>
+</div>
+<div id="paymentPopup" class="popup">
+<div class="pay-box">
+<div class="pay-top">
+<div class="pay-top-row">
+<button class="pay-back" onclick="goBackFromPayment()">← Back</button>
+<span class="pay-x" onclick="closePopups()">✕</span>
+</div>
+<span class="pay-badge">👑 MONÉRA ALL ACCESS</span>
+<h2>Join Monéra</h2>
+<p>One plan. Everything included. Pay first to enter.</p>
+<div class="pay-price-row">
+<div><b>$19 <span style="font-size:13px;color:#888;font-weight:400;">/ one-time</span></b><small>👑 ALL ACCESS</small></div>
+<span>16 Lessons<br>Pay $19 To Unlock</span>
+</div>
+</div>
+<div class="pay-body">
+<div id="payError" class="pay-error"></div>
+<div id="stepEmail">
+<label class="pay-label">EMAIL FOR CHECKOUT</label>
+<input id="payEmail" class="pay-input" type="email" placeholder="king@email.com" />
+<p style="color:#aaa;font-size:13px;line-height:1.6;">Secure payment via PayPal. Pay $19 to unlock all 16 lessons. No free lessons.</p>
+<div class="pay-checks"><span><i>✓</i> All 16 Lessons</span><span><i>✓</i> Daily Motivation</span><span><i>✓</i> Instant Access</span><span><i>✓</i> Pay First To Enter</span></div>
+<button id="payBtn" class="pay-btn" onclick="goToCardStep()">Continue to Secure Checkout →</button>
+<button class="pay-back-bottom" onclick="closePopups()">← Go Back</button>
+</div>
+<div id="stepCard" style="display:none;">
+<p style="color:#fff;font-size:15px;font-weight:800;">Pay $19 with PayPal 👑</p>
+<p style="color:#aaa;font-size:13px;line-height:1.6;">Pay with the SAME email you entered.<br>After you pay, you unlock INSTANTLY. No waiting.</p>
+<div id="paypal-buttons" style="margin-top:14px;"></div>
+<p id="payStatusText" style="color:#00ff88;font-size:13px;font-weight:700;margin-top:12px;display:none;">✅ Payment verified King 👑 Opening lessons...</p>
+<button onclick="checkMyAccess()" style="background:#00ff88;color:#000;padding:12px;border:none;border-radius:8px;font-weight:800;cursor:pointer;width:100%;margin-top:10px;">I Already Paid - Check My Access ✅</button>
+</div>
+<p class="pay-secure">🔒 Secure checkout via PayPal • Verified instantly, no waiting • Automatic unlock</p>
+</div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="monera.js"></script>
+<script>
+function openPayment(){ var p=document.getElementById('paymentPopup'); if(p){ p.classList.add('show'); p.style.display='flex'; } }
+function closePopups(){ var p=document.getElementById('paymentPopup'); if(p){ p.classList.remove('show'); p.style.display='none'; } var m=document.getElementById('motivationPopup'); if(m) m.classList.remove('show'); }
+function goBackFromPayment(){ closePopups(); }
+async function autoSavePaid(email){
+  if(!email) return;
+  email = email.toLowerCase().trim();
+  try{
+    await fetch('https://zpaavavpeqyoqwcvwjmu.supabase.co/rest/v1/paid_users', {
+      method:'POST',
+      headers:{'apikey':'sb_publishable_0GktAqOPIT0LCRORS9WtnQ_DRRDM0LF','Authorization':'Bearer sb_publishable_0GktAqOPIT0LCRORS9WtnQ_DRRDM0LF','Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},
+      body: JSON.stringify({email: email, paid: true, amount: 19})
+    });
+  }catch(e){}
+}
+async function checkMyAccess(){
+  var emailEl = document.getElementById('payEmail');
+  var email = emailEl ? emailEl.value.trim().toLowerCase() : '';
+  if(!email || !email.includes('@')){ alert('Enter your email first King 👑'); return; }
+  if(typeof moneraCanAccessLesson === 'function'){
+    var paid = await moneraCanAccessLesson(true);
+    if(paid){ alert('Paid ✅ Welcome King 👑 Lessons unlocked!'); window.location.reload(); }
+    else { alert('Not paid yet 🔒 Please pay with PayPal button above first.'); }
+  }
+}
+function renderPayPalButtons(email){
+  var container = document.getElementById('paypal-buttons');
+  if(!container) return;
+  container.innerHTML = '';
+  if(typeof paypal === 'undefined' || !paypal.Buttons){
+    container.innerHTML = '<p style="color:#ff6b6b;font-size:13px;">PayPal failed to load - refresh page King 👑</p>';
+    return;
+  }
+  paypal.Buttons({
+    style: { layout: 'vertical', color: 'gold', shape: 'pill', label: 'paypal' },
+    createOrder: function(data, actions){
+      return actions.order.create({ purchase_units: [{ amount: { value: '19.00' }, description: 'MONERA All Access - 16 Lessons' }] });
+    },
+    onApprove: async function(data, actions){
+      try{
+        var details = await actions.order.capture();
+        var payerEmail = (details.payer && details.payer.email_address) ? details.payer.email_address.toLowerCase() : email;
+        await autoSavePaid(payerEmail);
+        await autoSavePaid(email);
+        try{ localStorage.setItem('monera_user', JSON.stringify({email: email, name: ''})); localStorage.removeItem('monera_logged_out'); localStorage.setItem('monera_paid','1'); }catch(e){}
+        var st = document.getElementById('payStatusText'); if(st) st.style.display='block';
+        alert('Payment Verified King 👑 Welcome! Lessons unlocked automatically!');
+        window.location.reload();
+      }catch(e){ alert('Payment done, click "I Already Paid" to check.'); }
+    },
+    onError: function(err){ alert('PayPal error: ' + (err && err.message ? err.message : err)); }
+  }).render('#paypal-buttons');
+}
+function goToCardStep(){
+  var emailEl=document.getElementById('payEmail'); var err=document.getElementById('payError');
+  var email = emailEl ? emailEl.value.trim().toLowerCase() : '';
+  if(!email || !email.includes('@')){ if(err){ err.textContent='Please enter a valid email King 👑'; err.style.display='block'; } return; }
+  try{ localStorage.setItem('monera_pending_email', email); localStorage.setItem('monera_user', JSON.stringify({email: email, name: ''})); localStorage.removeItem('monera_logged_out'); }catch(e){}
+  var card=document.getElementById('stepCard'); if(card) card.style.display='block';
+  if(err){ err.textContent='Pay with PayPal below King 👑 You unlock automatically after paying.'; err.style.display='block'; }
+  renderPayPalButtons(email);
+}
+var supabaseClient = null;
+try{ if(window.supabase){ supabaseClient = window.supabase.createClient('https://zpaavavpeqyoqwcvwjmu.supabase.co','sb_publishable_0GktAqOPIT0LCRORS9WtnQ_DRRDM0LF'); window.supabaseClient = supabaseClient; } }catch(e){}
+function getLoggedUser(){ try{ if(localStorage.getItem('monera_logged_out') === '1') return null; var raw = localStorage.getItem('monera_user'); if(!raw) return null; return JSON.parse(raw); }catch(e){ return null; } }
+function showProfileView(){ var user = getLoggedUser(); if(!user){ window.location.href = 'index.html'; return; } document.getElementById('lessonsView').style.display = 'none'; document.getElementById('profileView').style.display = 'block'; window.scrollTo(0,0); if(typeof moneraLoadProfile === 'function') moneraLoadProfile(); }
+function hideProfileView(){ document.getElementById('profileView').style.display = 'none'; document.getElementById('lessonsView').style.display = 'block'; window.scrollTo(0,0); }
+async function logout(){ try{ if(supabaseClient){ await supabaseClient.auth.signOut(); } }catch(e){} localStorage.setItem('monera_logged_out','1'); localStorage.removeItem('monera_user'); localStorage.removeItem('monera_admin'); localStorage.removeItem('monera_paid'); localStorage.removeItem('monera_avatar'); window.location.href = 'index.html'; }
+var motTips = ["A King does not wait for motivation. He moves, and motivation follows him.","Small money saved every day becomes big money. Start today, King.","Don't compare your Chapter 1 to someone else's Chapter 10.","Discipline beats motivation. Do it even when you don't feel like it.","Your future self is watching what you do today. Make him proud."];
+var motIndex = 0;
+function showMotivation(){ document.getElementById('motText').textContent = motTips[motIndex]; document.getElementById('motivationPopup').classList.add('show'); }
+function closeMotivation(){ document.getElementById('motivationPopup').classList.remove('show'); }
+function nextMotivation(){ motIndex = (motIndex + 1) % motTips.length; document.getElementById('motText').textContent = motTips[motIndex]; }
+function restoreAllCards(){ document.querySelectorAll('.glass-card').forEach(c => c.classList.remove('clicked','fading-out')); }
+window.addEventListener('pageshow', restoreAllCards);
+async function goToLesson(url, el){
+  if(el && !el.classList.contains('clicked')){ el.classList.add('clicked'); await new Promise(r => setTimeout(r, 350)); el.classList.remove('clicked'); el.classList.add('fading-out'); await new Promise(r => setTimeout(r, 600)); }
+  var canAccess = false;
+  if(typeof moneraCanAccessLesson === 'function'){ try{ canAccess = await moneraCanAccessLesson(); }catch(e){} }
+  if(canAccess){ window.location.href = url; setTimeout(restoreAllCards, 800); return; }
+  if(el) el.classList.remove('fading-out');
+  openPayment();
+  var err = document.getElementById('payError');
+  if(err){ err.textContent = '🔒 LOCKED King 👑 Pay $19 first to unlock ALL 16 lessons. No free lessons.'; err.style.display='block'; }
+  setTimeout(restoreAllCards, 100);
+}
+document.addEventListener('DOMContentLoaded', function(){
+  restoreAllCards();
+  try{ var raw = localStorage.getItem('monera_user'); if(raw){ var u = JSON.parse(raw); var letter = (u.name ? u.name.charAt(0) : (u.email ? u.email.charAt(0) : 'M')).toUpperCase(); var av = document.getElementById('lessonsAvatar'); if(av) av.textContent = letter; } }catch(e){}
+});
+</script>
+</body>
+</html>

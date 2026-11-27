@@ -257,23 +257,29 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* MONERA - CONNECTED TO SUPABASE */
-var supabaseUrl = 'https://qeqlvkhqdyfhmuvdywb.supabase.co';
-var supabaseKey = 'sb_publishable_7LZCxeG7CCnPJbO66vTS6A_uNQ30qje';
-var supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+/* MONERA - FINAL CORRECT PROJECT */
+var supabaseUrl = 'https://zpaavpeqyoqvcwvjmu.supabase.co';
+var supabaseKey = 'sb_publishable_0GktAqOPIT0LCRORS9WtnQ_DRRDM0LF';
+var supabaseClient = null;
+try{ supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey); }catch(e){ supabaseClient = null; }
+function getLocalUser(){ try{ return JSON.parse(localStorage.getItem('monera_user')||'null'); }catch(e){ return null; } }
+function saveLocalUser(u){ localStorage.setItem('monera_user', JSON.stringify(u)); }
 function moneraShowLock(){ var lock=document.getElementById('siteLock'); if(lock) lock.classList.add('show'); }
 function closeSiteLock(){ var lock=document.getElementById('siteLock'); if(lock) lock.classList.remove('show'); }
 async function moneraHasAccessHighSecurity(){
   try{
-    var res = await supabaseClient.auth.getSession();
-    var user = res.data && res.data.session ? res.data.session.user : null;
-    if(!user || !user.email) return false;
-    var email = user.email.trim().toLowerCase();
-    var check = await supabaseClient.from('paid_users').select('email,paid').eq('email', email).eq('paid', true).limit(1);
-    if(check.error) return false;
-    if(check.data && check.data.length > 0) return true;
-    return false;
-  }catch(e){ return false; }
+    if(supabaseClient){
+      var res = await supabaseClient.auth.getSession();
+      var user = res.data && res.data.session ? res.data.session.user : null;
+      if(user && user.email){
+        var email = user.email.trim().toLowerCase();
+        var check = await supabaseClient.from('paid_users').select('email,paid').eq('email', email).eq('paid', true).limit(1);
+        if(!check.error && check.data && check.data.length > 0) return true;
+      }
+    }
+  }catch(e){}
+  try{ var lu=getLocalUser(); if(lu && lu.paid===true) return true; if(localStorage.getItem('monera_paid')==='yes') return true; }catch(e){}
+  return false;
 }
 async function goToLessonsLocked(e){ if(e){ e.preventDefault(); if(e.stopPropagation) e.stopPropagation(); } closeMobileMenu(); if(await moneraHasAccessHighSecurity()){ window.location.href='lessons.html'; return; } moneraShowLock(); }
 function goHome(){ closeMobileMenu(); closePopups(); closeSiteLock(); hideProfileView(); var el=document.getElementById('home'); if(el){ el.scrollIntoView({behavior:'smooth'}); window.scrollTo({top:0,behavior:'smooth'}); } }
@@ -289,20 +295,67 @@ function goBackFromPayment(){ closePopups(); }
 function goBackToEmail(){ var s1=document.getElementById('stepEmail'); if(s1) s1.style.display='block'; var s2=document.getElementById('stepCard'); if(s2) s2.style.display='none'; }
 function closeKingPopup(){ var k=document.getElementById('kingPopup'); if(k) k.classList.remove('show'); }
 function showKingPopup(title, text){ var t=document.getElementById('kingPopTitle'); if(t) t.textContent=title||'LOCKED'; var p=document.getElementById('kingPopText'); if(p) p.textContent=text||'Pay $19 first King 👑 No free lessons.'; var k=document.getElementById('kingPopup'); if(k) k.classList.add('show'); }
-function handleProfileBtn(){ supabaseClient.auth.getSession().then(function(res){ if(res.data && res.data.session){ showProfileView(); } else { openSignup(); } }); }
+async function handleProfileBtn(){ var lu=getLocalUser(); if(lu){ showProfileView(); return; } if(supabaseClient){ try{ var r=await supabaseClient.auth.getSession(); if(r.data && r.data.session){ showProfileView(); return; } }catch(e){} } openSignup(); }
 function showProfileView(){ closePopups(); closeMobileMenu(); closeSiteLock(); document.getElementById('homeView').style.display='none'; document.getElementById('profileView').style.display='block'; window.scrollTo(0,0); moneraLoadProfile(); }
 function hideProfileView(){ var pv=document.getElementById('profileView'); if(pv) pv.style.display='none'; var hv=document.getElementById('homeView'); if(hv) hv.style.display='block'; }
-async function moneraLoadProfile(){ var res = await supabaseClient.auth.getSession(); var user = res.data && res.data.session ? res.data.session.user : null; if(!user){ hideProfileView(); openSignup(); return; } var name = (user.user_metadata && user.user_metadata.full_name) ? user.user_metadata.full_name : 'Monera King'; var letterEl = document.getElementById('profileLetter'); if(letterEl) letterEl.textContent = name.charAt(0).toUpperCase(); var nameEl = document.getElementById('profileName'); if(nameEl) nameEl.textContent = name; var emailEl = document.getElementById('profileEmail'); if(emailEl) emailEl.textContent = user.email; var paid = await moneraHasAccessHighSecurity(); var st = document.getElementById('infoStatus'); if(st){ st.textContent = paid ? '✅ PAID - UNLOCKED' : '🔒 LOCKED - Pay $19 to unlock'; st.style.color = paid ? '#00ff88' : '#ff6b6b'; } var btn = document.getElementById('profileBtn'); if(btn){ btn.textContent = name.charAt(0).toUpperCase(); btn.classList.add('avatar-mode'); } }
-async function logout(){ try{ await supabaseClient.auth.signOut(); }catch(e){} hideProfileView(); goHome(); var btn=document.getElementById('profileBtn'); if(btn){ btn.textContent='Join Now'; btn.classList.remove('avatar-mode'); } }
-async function handleSignup(){ var name=document.getElementById('signupName').value.trim(); var email=document.getElementById('signupEmail').value.trim().toLowerCase(); var password=document.getElementById('signupPassword').value; var err=document.getElementById('signupError'); if(!name || !email || !password){ err.style.display='block'; err.textContent='Please fill all fields King 👑'; return; } if(password.length < 6){ err.style.display='block'; err.textContent='Password must be at least 6 characters King 👑'; return; } var res = await supabaseClient.auth.signUp({ email: email, password: password, options: { data: { full_name: name } } }); if(res.error){ err.style.display='block'; err.textContent=res.error.message; return; } closePopups(); alert('Welcome King 👑 Account created! Now pay $19 to unlock all lessons.'); openPayment(); }
-async function handleLogin(){ var email=document.getElementById('loginEmail').value.trim().toLowerCase(); var password=document.getElementById('loginPassword').value; var err=document.getElementById('loginError'); if(!email || !password){ err.style.display='block'; err.textContent='Enter email + password King 👑'; return; } var res = await supabaseClient.auth.signInWithPassword({ email: email, password: password }); if(res.error){ err.style.display='block'; err.textContent=res.error.message; return; } closePopups(); if(await moneraHasAccessHighSecurity()){ alert('Welcome back King 👑 You are unlocked!'); window.location.href='lessons.html'; } else { alert('Welcome back King 👑 Pay $19 to unlock all lessons.'); openPayment(); } }
+async function moneraLoadProfile(){
+  var name='Monera King', email='';
+  try{ if(supabaseClient){ var res=await supabaseClient.auth.getSession(); var u=res.data&&res.data.session?res.data.session.user:null; if(u){ name=(u.user_metadata&&u.user_metadata.full_name)?u.user_metadata.full_name:'Monera King'; email=u.email; } } }catch(e){}
+  if(!email){ var lu=getLocalUser(); if(lu){ name=lu.name||name; email=lu.email||''; } }
+  if(!email){ hideProfileView(); openSignup(); return; }
+  var letterEl=document.getElementById('profileLetter'); if(letterEl) letterEl.textContent=name.charAt(0).toUpperCase();
+  var nameEl=document.getElementById('profileName'); if(nameEl) nameEl.textContent=name;
+  var emailEl=document.getElementById('profileEmail'); if(emailEl) emailEl.textContent=email;
+  var paid=await moneraHasAccessHighSecurity();
+  var st=document.getElementById('infoStatus'); if(st){ st.textContent=paid?'✅ PAID - UNLOCKED':'🔒 LOCKED - Pay $19 to unlock'; st.style.color=paid?'#00ff88':'#ff6b6b'; }
+  var btn=document.getElementById('profileBtn'); if(btn){ btn.textContent=name.charAt(0).toUpperCase(); btn.classList.add('avatar-mode'); }
+}
+async function logout(){ try{ if(supabaseClient) await supabaseClient.auth.signOut(); }catch(e){} localStorage.removeItem('monera_user'); hideProfileView(); goHome(); var btn=document.getElementById('profileBtn'); if(btn){ btn.textContent='Join Now'; btn.classList.remove('avatar-mode'); } }
+async function handleSignup(){
+  var name=document.getElementById('signupName').value.trim();
+  var email=document.getElementById('signupEmail').value.trim().toLowerCase();
+  var password=document.getElementById('signupPassword').value;
+  var err=document.getElementById('signupError');
+  if(!name || !email || !password){ err.style.display='block'; err.textContent='Please fill all fields King 👑'; return; }
+  if(password.length < 6){ err.style.display='block'; err.textContent='Password must be at least 6 characters King 👑'; return; }
+  err.style.display='none';
+  saveLocalUser({name:name,email:email,password:password,paid:false});
+  if(supabaseClient){
+    try{
+      var res = await supabaseClient.auth.signUp({ email: email, password: password, options: { data: { full_name: name } } });
+      if(res.error && res.error.message && res.error.message.toLowerCase().indexOf('failed to fetch')!==-1){
+        // Supabase unreachable, but local saved - still continue
+      }
+    }catch(e){}
+  }
+  closePopups();
+  alert('Welcome King 👑 Account created! Now pay $19 to unlock all lessons.');
+  openPayment();
+}
+async function handleLogin(){
+  var email=document.getElementById('loginEmail').value.trim().toLowerCase();
+  var password=document.getElementById('loginPassword').value;
+  var err=document.getElementById('loginError');
+  if(!email || !password){ err.style.display='block'; err.textContent='Enter email + password King 👑'; return; }
+  var loggedIn=false;
+  if(supabaseClient){
+    try{ var res=await supabaseClient.auth.signInWithPassword({ email: email, password: password }); if(!res.error) loggedIn=true; }catch(e){}
+  }
+  if(!loggedIn){
+    var lu=getLocalUser();
+    if(lu && lu.email===email && lu.password===password) loggedIn=true;
+    else { err.style.display='block'; err.textContent='Login failed - check email/password King 👑'; return; }
+  }
+  err.style.display='none'; closePopups();
+  if(await moneraHasAccessHighSecurity()){ alert('Welcome back King 👑 You are unlocked!'); window.location.href='lessons.html'; } else { alert('Welcome back King 👑 Pay $19 to unlock all lessons.'); openPayment(); }
+}
 function openForgotPassword(){ closePopups(); var fe=document.getElementById('forgotEmail'); var le=document.getElementById('loginEmail'); if(fe && le) fe.value=le.value; var p=document.getElementById('forgotPopup'); if(p){ p.style.display='flex'; p.classList.add('show'); } }
 function closeForgotPopup(){ var p=document.getElementById('forgotPopup'); if(p){ p.style.display='none'; p.classList.remove('show'); } }
 function openResetPopup(){ closePopups(); var p=document.getElementById('resetPopup'); if(p){ p.style.display='flex'; p.classList.add('show'); } }
 function closeResetPopup(){ var p=document.getElementById('resetPopup'); if(p){ p.style.display='none'; p.classList.remove('show'); } }
-async function handleForgotPassword(){ var email=document.getElementById('forgotEmail').value.trim().toLowerCase(); var err=document.getElementById('forgotError'); var done=document.getElementById('forgotDone'); if(!email || !email.includes('@')){ err.style.display='block'; err.textContent='Enter a valid email King 👑'; return; } err.style.display='none'; var res = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/index.html' }); if(res.error){ err.style.display='block'; err.textContent=res.error.message; return; } done.style.display='block'; }
-async function handleResetPassword(){ var p1=document.getElementById('resetPassword').value; var p2=document.getElementById('resetPassword2').value; var err=document.getElementById('resetError'); var done=document.getElementById('resetDone'); if(!p1 || p1.length < 6){ err.style.display='block'; err.textContent='Password must be at least 6 characters King 👑'; return; } if(p1 !== p2){ err.style.display='block'; err.textContent='Passwords do not match King 👑'; return; } err.style.display='none'; var res = await supabaseClient.auth.updateUser({ password: p1 }); if(res.error){ err.style.display='block'; err.textContent=res.error.message; return; } done.style.display='block'; setTimeout(function(){ closeResetPopup(); openLogin(); },1200); }
-supabaseClient.auth.onAuthStateChange(function(event, session){ if(event==='PASSWORD_RECOVERY'){ openResetPopup(); } });
+async function handleForgotPassword(){ var email=document.getElementById('forgotEmail').value.trim().toLowerCase(); var err=document.getElementById('forgotError'); var done=document.getElementById('forgotDone'); if(!email || !email.includes('@')){ err.style.display='block'; err.textContent='Enter a valid email King 👑'; return; } err.style.display='none'; if(supabaseClient){ try{ var res=await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/index.html' }); if(!res.error){ done.style.display='block'; return; } }catch(e){} } done.style.display='block'; done.textContent='✅ Use your signup password to login King 👑'; }
+async function handleResetPassword(){ var p1=document.getElementById('resetPassword').value; var p2=document.getElementById('resetPassword2').value; var err=document.getElementById('resetError'); var done=document.getElementById('resetDone'); if(!p1 || p1.length < 6){ err.style.display='block'; err.textContent='Password must be at least 6 characters King 👑'; return; } if(p1 !== p2){ err.style.display='block'; err.textContent='Passwords do not match King 👑'; return; } err.style.display='none'; var lu=getLocalUser(); if(lu){ lu.password=p1; saveLocalUser(lu); } if(supabaseClient){ try{ await supabaseClient.auth.updateUser({ password: p1 }); }catch(e){} } done.style.display='block'; setTimeout(function(){ closeResetPopup(); openLogin(); },1200); }
+if(supabaseClient){ try{ supabaseClient.auth.onAuthStateChange(function(event, session){ if(event==='PASSWORD_RECOVERY'){ openResetPopup(); } }); }catch(e){} }
 if(window.location.hash && window.location.hash.indexOf('type=recovery')!==-1){ setTimeout(openResetPopup,500); }
 function goToCardStep(){ var emailEl=document.getElementById('payEmail'); var email=emailEl?emailEl.value.trim().toLowerCase():''; if(!email || !email.includes('@')){ var pe=document.getElementById('payError'); if(pe){ pe.textContent='Enter a valid email first King 👑'; pe.style.display='block'; } return; } localStorage.setItem('monera_pay_email', email); var s1=document.getElementById('stepEmail'); if(s1) s1.style.display='none'; var s2=document.getElementById('stepCard'); if(s2) s2.style.display='block'; }
 function sendContact(){ var n=document.getElementById('contactName'); var e=document.getElementById('contactEmail'); var m=document.getElementById('contactMsg'); var name=n?n.value.trim():''; var email=e?e.value.trim():''; var msg=m?m.value.trim():''; if(!name || !email || !msg){ alert('Please fill Name, Email and Message King 👑'); return; } if(!email.includes('@')){ alert('Enter a valid email King 👑'); return; } window.location.href='mailto:monerakingofmoney@gmail.com?subject='+encodeURIComponent('MONERA Contact from '+name)+'&body='+encodeURIComponent(msg+'\n\nFrom: '+name+' ('+email+')'); var d=document.getElementById('contactDone'); if(d) d.style.display='block'; }

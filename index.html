@@ -217,8 +217,11 @@
 </div>
 <div id="stepCard" style="display:none;">
   <p style="color:#fff;font-size:15px;font-weight:800;">Pay $19 with PayPal 👑</p>
-  <p style="color:#aaa;font-size:13px;line-height:1.6;">PayPal is being connected step by step.<br>For now MONÉRA stays LOCKED.</p>
-  <div id="paypal-button-container" style="margin-top:14px;"></div>
+  <p style="color:#aaa;font-size:13px;line-height:1.6;">You will be taken to PayPal to pay $19 securely.<br>After payment, come back and login — we unlock you.</p>
+  <div id="paypal-button-container" style="margin-top:14px;">
+    <a href="https://www.paypal.com/ncp/payment/PZRST2PQ8PTPE" target="_blank" rel="noopener" style="display:block;background:#FFC439;color:#003087;text-align:center;padding:16px;border-radius:999px;font-weight:900;font-size:16px;text-decoration:none;">Pay $19 with PayPal 💳</a>
+    <p style="color:#aaa;font-size:12px;margin-top:10px;">After paying, email us at monerakingofmoney@gmail.com with your PayPal email to get unlocked fast 👑</p>
+  </div>
   <p id="payStatusText" style="color:#00ff88;font-size:13px;font-weight:700;margin-top:12px;display:none;">✅ Payment verified King 👑 Opening lessons...</p>
   <p id="autoCheckText" style="display:none;"></p>
   <button onclick="goBackToEmail()" style="background:#333;color:#fff;padding:10px 16px;border:none;border-radius:999px;cursor:pointer;margin-top:10px;font-weight:700;">← Back to Email</button>
@@ -254,7 +257,7 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* MONERA index.html - FIXED MISTAKE - SAFE MODE - Buttons work even without Supabase keys */
+/* MONERA index.html - FIXED - PayPal link connected */
 var supabaseUrl = 'YOUR_SUPABASE_URL';
 var supabaseKey = 'YOUR_SUPABASE_ANON_KEY';
 var supabaseClient;
@@ -320,7 +323,7 @@ async function handleForgotPassword(){ var email=document.getElementById('forgot
 async function handleResetPassword(){ var p1=document.getElementById('resetPassword').value; var p2=document.getElementById('resetPassword2').value; var err=document.getElementById('resetError'); var done=document.getElementById('resetDone'); if(!p1 || p1.length < 6){ err.style.display='block'; err.textContent='Password must be at least 6 characters King 👑'; return; } if(p1 !== p2){ err.style.display='block'; err.textContent='Passwords do not match King 👑'; return; } err.style.display='none'; var res = await supabaseClient.auth.updateUser({ password: p1 }); if(res.error){ err.style.display='block'; err.textContent=res.error.message; return; } done.style.display='block'; setTimeout(function(){ closeResetPopup(); openLogin(); },1200); }
 supabaseClient.auth.onAuthStateChange(function(event, session){ if(event==='PASSWORD_RECOVERY'){ openResetPopup(); } });
 if(window.location.hash && window.location.hash.indexOf('type=recovery')!==-1){ setTimeout(openResetPopup,500); }
-function goToCardStep(){ var emailEl=document.getElementById('payEmail'); var email=emailEl?emailEl.value.trim().toLowerCase():''; if(!email || !email.includes('@')){ var pe=document.getElementById('payError'); if(pe){ pe.textContent='Enter a valid email first King 👑'; pe.style.display='block'; } return; } var s1=document.getElementById('stepEmail'); if(s1) s1.style.display='none'; var s2=document.getElementById('stepCard'); if(s2) s2.style.display='block'; var c=document.getElementById('paypal-button-container'); if(c) c.innerHTML='<p style="color:#ffca28;font-size:13px;font-weight:700;">PayPal coming next step by step King 👑 For now MONÉRA stays LOCKED.</p>'; }
+function goToCardStep(){ var emailEl=document.getElementById('payEmail'); var email=emailEl?emailEl.value.trim().toLowerCase():''; if(!email || !email.includes('@')){ var pe=document.getElementById('payError'); if(pe){ pe.textContent='Enter a valid email first King 👑'; pe.style.display='block'; } return; } localStorage.setItem('monera_pay_email', email); var s1=document.getElementById('stepEmail'); if(s1) s1.style.display='none'; var s2=document.getElementById('stepCard'); if(s2) s2.style.display='block'; }
 function sendContact(){ var n=document.getElementById('contactName'); var e=document.getElementById('contactEmail'); var m=document.getElementById('contactMsg'); var name=n?n.value.trim():''; var email=e?e.value.trim():''; var msg=m?m.value.trim():''; if(!name || !email || !msg){ alert('Please fill Name, Email and Message King 👑'); return; } if(!email.includes('@')){ alert('Enter a valid email King 👑'); return; } window.location.href='mailto:monerakingofmoney@gmail.com?subject='+encodeURIComponent('MONERA Contact from '+name)+'&body='+encodeURIComponent(msg+'\n\nFrom: '+name+' ('+email+')'); var d=document.getElementById('contactDone'); if(d) d.style.display='block'; }
 var moneraTips=["A King does not wait for motivation. He moves, and motivation follows him.","Save first, spend what is left. Not spend first and save what is left.","Small money saved every day becomes big money. Consistency beats intensity.","Don't buy to impress people. Buy to build your future.","Your salary is a seed. Plant it, don't eat it all."];
 var tipIndex=0;

@@ -257,29 +257,10 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* MONERA index.html - FIXED - PayPal link connected */
-var supabaseUrl = 'YOUR_SUPABASE_URL';
-var supabaseKey = 'YOUR_SUPABASE_ANON_KEY';
-var supabaseClient;
-try{
-  if(supabaseUrl.indexOf('YOUR_') === -1 && supabaseUrl.indexOf('http') === 0){
-    supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
-  } else { throw new Error('No keys yet'); }
-}catch(e){
-  supabaseClient = {
-    auth: {
-      getSession: async function(){ return {data:{session:null}}; },
-      signUp: async function(){ return {error:{message:'Add your Supabase keys first King'}}; },
-      signInWithPassword: async function(){ return {error:{message:'Add your Supabase keys first King'}}; },
-      signOut: async function(){ return {}; },
-      resetPasswordForEmail: async function(){ return {error:{message:'Add your Supabase keys first King'}}; },
-      updateUser: async function(){ return {error:{message:'Add your Supabase keys first King'}}; },
-      onAuthStateChange: function(){}
-    },
-    from: function(){ return { select: function(){ return { eq: function(){ return { eq: function(){ return { limit: async function(){ return {data:[], error:null}; } }; } }; } }; } }; }
-  };
-}
-window.supabaseClient = supabaseClient;
+/* MONERA - CONNECTED TO SUPABASE */
+var supabaseUrl = 'https://qeqlvkhqdyfhmuvdywb.supabase.co';
+var supabaseKey = 'sb_publishable_7LZCxeG7CCnPJbO66vTS6A_uNQ30qje';
+var supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
 function moneraShowLock(){ var lock=document.getElementById('siteLock'); if(lock) lock.classList.add('show'); }
 function closeSiteLock(){ var lock=document.getElementById('siteLock'); if(lock) lock.classList.remove('show'); }
 async function moneraHasAccessHighSecurity(){

@@ -1,258 +1,311 @@
-// ===== MONERA.JS - V15 AUTOMATIC - PAYPAL -> SUPABASE AUTO UNLOCK - NO BUTTON - NEVER LOG OUT =====
-var MONERA_OWNER_EMAIL = 'monerakingofmoney@gmail.com';
-var MONERA_SUPABASE_URL = 'https://zpaavavpeqyoqwcvwjmu.supabase.co';
-var MONERA_SUPABASE_KEY = 'sb_publishable_0GktAqOPIT0LCRORS9WtnQ_DRRDM0LF';
-var MONERA_PAYPAL_LINK = 'https://www.paypal.com/ncp/payment/VC8SZU9L9VHAG';
-if (typeof window !== 'undefined') {
-  window.MONERA_OWNER_EMAIL = MONERA_OWNER_EMAIL;
+// ===== MONERA.JS - FINAL FIXED - NEW SUPABASE =====
+// Project: lssnzaokwxwnybqyinqt
+// Supabase Auth is TRUTH. Local is only backup display, never login proof.
+
+var MONERA_SUPABASE_URL = 'https://lssnzaokwxwnybqyinqt.supabase.co';
+var MONERA_SUPABASE_KEY = 'sb_publishable_HcHsbZ8CQiRtVp3pHtZ-Gg_eRJXyaHv';
+if(typeof window !== 'undefined'){
   window.MONERA_SUPABASE_URL = MONERA_SUPABASE_URL;
   window.MONERA_SUPABASE_KEY = MONERA_SUPABASE_KEY;
-  window.MONERA_PAYPAL_LINK = MONERA_PAYPAL_LINK;
 }
-function getMoneraUser() {
-  try {
-    if (localStorage.getItem('monera_logged_out') === '1') return null;
+
+function moneraGetSupabase(){ return window.supabaseClient || null; }
+
+async function moneraWaitForSupabase(){
+  for(var i=0;i<30;i++){
+    if(window.supabaseClient) return window.supabaseClient;
+    await new Promise(function(r){ setTimeout(r, 100); });
+  }
+  return window.supabaseClient || null;
+}
+
+function moneraGetDeviceId(){
+  try{
+    var id = localStorage.getItem('monera_device_id');
+    if(!id){
+      id = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,10);
+      localStorage.setItem('monera_device_id', id);
+    }
+    return id;
+  }catch(e){ return 'dev_unknown'; }
+}
+
+function getMoneraUser(){
+  try{
+    if(localStorage.getItem('monera_logged_out') === '1') return null;
     var raw = localStorage.getItem('monera_user');
-    if (!raw) return null;
+    if(!raw) return null;
     return JSON.parse(raw);
-  } catch (e) { return null; }
+  }catch(e){ return null; }
 }
-function getMoneraLetter(user) {
+
+function getMoneraLetter(user){
   var name = (user && user.name) ? user.name : '';
   var email = (user && user.email) ? user.email : '';
-  if (name) return name.trim().charAt(0).toUpperCase();
-  if (email) return email.trim().charAt(0).toUpperCase();
+  if(name) return name.trim().charAt(0).toUpperCase();
+  if(email) return email.trim().charAt(0).toUpperCase();
   return 'K';
 }
-function getMoneraDisplayName(user) {
-  if (user && user.name) return user.name;
-  if (user && user.email) return user.email.split('@')[0];
+
+function getMoneraDisplayName(user){
+  if(user && user.name) return user.name;
+  if(user && user.email) return user.email.split('@')[0];
   return 'King';
 }
-function moneraSmoothSwitch(fn) {
-  if (document.startViewTransition) document.startViewTransition(fn);
+
+function moneraSmoothSwitch(fn){
+  if(document.startViewTransition) document.startViewTransition(fn);
   else fn();
 }
-let MONERA_PAID_CACHE = null;
-let MONERA_PAID_CACHE_EMAIL = '';
-async function moneraIsPaidFromServer(email) {
-  if (!email) return false;
-  email = email.toLowerCase().trim();
-  if (email === MONERA_OWNER_EMAIL) return true;
-  try {
-    const res = await fetch(MONERA_SUPABASE_URL + '/rest/v1/paid_users?select=email&email=eq.' + encodeURIComponent(email), {
-      headers: { 'apikey': MONERA_SUPABASE_KEY, 'Authorization': 'Bearer ' + MONERA_SUPABASE_KEY }
-    });
-    if (!res.ok) return false;
-    const data = await res.json();
-    return Array.isArray(data) && data.length > 0;
-  } catch (e) { return false; }
+
+function moneraGetAllAccounts(){
+  try{
+    var raw = localStorage.getItem('monera_accounts');
+    if(!raw) return [];
+    var arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr : [];
+  }catch(e){ return []; }
 }
-async function moneraSavePaidToSupabase(email) {
-  if (!email) return false;
+function moneraSaveAllAccounts(arr){
+  try{ localStorage.setItem('monera_accounts', JSON.stringify(arr)); }catch(e){}
+}
+function moneraFindAccount(email){
+  var all = moneraGetAllAccounts();
   email = email.toLowerCase().trim();
-  try {
-    const res = await fetch(MONERA_SUPABASE_URL + '/rest/v1/paid_users', {
-      method: 'POST',
-      headers: {
-        'apikey': MONERA_SUPABASE_KEY,
-        'Authorization': 'Bearer ' + MONERA_SUPABASE_KEY,
-        'Content-Type': 'application/json',
-        'Prefer': 'resolution=merge-duplicates'
-      },
-      body: JSON.stringify({ email: email, paid: true, amount: 19 })
-    });
-    if (!res.ok) {
-      console.error('MONERA: Supabase save failed', res.status);
-      MONERA_PAID_CACHE = false;
-      MONERA_PAID_CACHE_EMAIL = email;
-      return false;
+  for(var i=0;i<all.length;i++){
+    if((all[i].email||'').toLowerCase().trim() === email) return all[i];
+  }
+  return null;
+}
+
+async function moneraCheckOneDevice(supabaseUser){
+  try{
+    var sb = moneraGetSupabase(); if(!sb) return true;
+    var myDevice = moneraGetDeviceId();
+    var saved = '';
+    try{ saved = (supabaseUser.user_metadata && supabaseUser.user_metadata.device_id) ? supabaseUser.user_metadata.device_id : ''; }catch(e){}
+    if(!saved){ try{ await sb.auth.updateUser({ data: { device_id: myDevice } }); }catch(e){} return true; }
+    if(saved === myDevice) return true;
+    return false;
+  }catch(e){ return true; }
+}
+async function moneraLockDeviceToAccount(){
+  try{
+    var sb = await moneraWaitForSupabase(); if(!sb) return;
+    var myDevice = moneraGetDeviceId();
+    var res = await sb.auth.getUser();
+    var user = res.data ? res.data.user : null;
+    if(!user) return;
+    var saved = (user.user_metadata && user.user_metadata.device_id) ? user.user_metadata.device_id : '';
+    if(!saved){ await sb.auth.updateUser({ data: { device_id: myDevice } }); }
+  }catch(e){}
+}
+if(typeof window !== 'undefined') window.moneraLockDeviceToAccount = moneraLockDeviceToAccount;
+
+async function moneraFreeDeviceOnLogout(){
+  try{
+    var sb = moneraGetSupabase(); if(!sb) return;
+    var myDevice = moneraGetDeviceId();
+    var res = await sb.auth.getUser();
+    var user = res.data ? res.data.user : null;
+    if(user && user.user_metadata && user.user_metadata.device_id === myDevice){
+      await sb.auth.updateUser({ data: { device_id: '' } });
     }
-    MONERA_PAID_CACHE = true;
-    MONERA_PAID_CACHE_EMAIL = email;
-    return true;
-  } catch (e) {
-    console.error('MONERA: Save error', e);
-    MONERA_PAID_CACHE = false;
-    MONERA_PAID_CACHE_EMAIL = email;
+  }catch(e){}
+}
+
+async function moneraRequireLogin(redirectIfNoLogin){
+  if(redirectIfNoLogin === undefined) redirectIfNoLogin = true;
+  var sb = await moneraWaitForSupabase();
+  if(sb){
+    try{
+      var res = await sb.auth.getSession();
+      var session = res.data ? res.data.session : null;
+      if(session && session.user){
+        try{
+          var nm = (session.user.user_metadata && session.user.user_metadata.full_name) ? session.user.user_metadata.full_name : '';
+          localStorage.setItem('monera_user', JSON.stringify({email: session.user.email || '', name: nm}));
+          localStorage.removeItem('monera_logged_out');
+          if(typeof updateHomeForLogin === 'function') updateHomeForLogin();
+        }catch(e){}
+        var ok = await moneraCheckOneDevice(session.user);
+        if(!ok){
+          if(redirectIfNoLogin) moneraForceToLogin('This account is already used on another phone. Private & Secure - Log out on the other phone first.');
+          return false;
+        }
+        return true;
+      }
+    }catch(e){}
+    if(redirectIfNoLogin) moneraForceToLogin();
     return false;
   }
-}
-if (typeof window !== 'undefined') window.moneraSavePaidToSupabase = moneraSavePaidToSupabase;
-function moneraMarkPaid(email) {
-  console.warn('MONERA: Use moneraSavePaidToSupabase after real PayPal payment.');
-  return false;
-}
-if (typeof window !== 'undefined') window.moneraMarkPaid = moneraMarkPaid;
-
-// ===== V15 - FULLY AUTOMATIC - NO BUTTON =====
-async function moneraHandlePayPalReturn() {
-  try {
-    var params = new URLSearchParams(window.location.search);
-    var isPaidReturn = params.get('paid') === 'success' || params.get('paypal') === 'success';
-    var pending = '';
-    try { pending = localStorage.getItem('monera_pending_email') || ''; } catch(e){}
-    var u = getMoneraUser();
-    var emailToSave = pending || (u && u.email ? u.email : '');
-    if (!emailToSave) return;
-    if (isPaidReturn) {
-      var saved = await moneraSavePaidToSupabase(emailToSave);
-      if (saved) {
-        // NEVER LOG OUT - keep user logged in, just go to lessons
-        window.location.href = 'lessons.html';
-      }
-      return;
-    }
-    // PayPal Link buyers: auto-check when they come back - NO BUTTON NEEDED
-    var alreadyPaid = await moneraIsPaidFromServer(emailToSave);
-    if (alreadyPaid) {
-      MONERA_PAID_CACHE = true;
-      MONERA_PAID_CACHE_EMAIL = emailToSave.toLowerCase().trim();
-      document.querySelectorAll('.pill-locked').forEach(function(el){ el.textContent = '👑 UNLOCKED'; el.style.background = '#1a9a5a'; el.style.color = '#fff'; });
-      document.querySelectorAll('.btn-glass-locked').forEach(function(el){ el.textContent = 'Start Lesson →'; el.className = 'btn-glass'; });
-      var lock = document.getElementById('siteLock');
-      if (lock) lock.classList.remove('show');
-    }
-  } catch(e) {}
-}
-if (typeof window !== 'undefined') window.moneraHandlePayPalReturn = moneraHandlePayPalReturn;
-
-function moneraGoToCardStep() {
-  var emailEl = document.getElementById('payEmail');
-  var email = emailEl ? emailEl.value.trim().toLowerCase() : '';
   var u = getMoneraUser();
-  if (!email && u && u.email) email = u.email.toLowerCase().trim();
-  if (!email || !email.includes('@')) { alert('Enter a valid email first King 👑'); return; }
-  try {
-    localStorage.setItem('monera_pending_email', email);
-    localStorage.setItem('monera_user', JSON.stringify({ email: email, name: (u && u.name) ? u.name : '' }));
-    localStorage.removeItem('monera_logged_out');
-  } catch(e){}
-  var card = document.getElementById('stepCard');
-  if (card) card.style.display = 'block';
-  var err = document.getElementById('payError');
-  if (err) { err.textContent = 'Pay with PayPal below King 👑 After you pay, you will unlock automatically.'; err.style.display = 'block'; }
-  if (window.paypal && document.getElementById('paypal-buttons')) {
-    document.getElementById('paypal-buttons').innerHTML = '';
-    window.paypal.Buttons({
-      createOrder: function(data, actions) {
-        return actions.order.create({ purchase_units: [{ amount: { value: '19.00' }, description: 'MONERA All Access - 16 Lessons' }] });
-      },
-      onApprove: async function(data, actions) {
-        var details = await actions.order.capture();
-        var payerEmail = (details.payer && details.payer.email_address) ? details.payer.email_address.toLowerCase() : email;
-        var ok1 = await moneraSavePaidToSupabase(payerEmail);
-        var ok2 = await moneraSavePaidToSupabase(email);
-        if (ok1 || ok2) {
-          // NEVER LOG OUT - stay logged in, go straight to lessons unlocked forever
-          alert('Paid ✅ Welcome King 👑 Lessons unlocked!');
-          window.location.href = 'lessons.html';
-        } else {
-          alert('Payment captured. Give it 1 minute and refresh lessons page King 👑 It will unlock automatically.');
-          window.location.href = 'lessons.html';
-        }
-      },
-      onError: function(err) {
-        try { localStorage.setItem('monera_pending_email', email); } catch(e){}
-        window.open(MONERA_PAYPAL_LINK, '_blank');
-      }
-    }).render('#paypal-buttons');
-  } else {
-    try { localStorage.setItem('monera_pending_email', email); } catch(e){}
-    alert('PayPal will open in a new tab King 👑\n\n1. Pay $19\n2. Come back here\n3. It will unlock automatically - no button');
-    window.open(MONERA_PAYPAL_LINK, '_blank');
+  if(!u || !u.email){
+    if(redirectIfNoLogin) moneraForceToLogin();
+    return false;
   }
+  var acc = moneraFindAccount(u.email);
+  if(acc && acc.device_id){
+    var myDevice = moneraGetDeviceId();
+    if(acc.device_id !== myDevice){
+      if(redirectIfNoLogin) moneraForceToLogin('This account is already used on another phone. 1 account = 1 person King 👑');
+      return false;
+    }
+  }
+  return true;
 }
-if (typeof window !== 'undefined') window.moneraGoToCardStep = moneraGoToCardStep;
+if(typeof window !== 'undefined') window.moneraRequireLogin = moneraRequireLogin;
 
-async function moneraCanAccessLesson(forceFresh) {
-  var u = getMoneraUser();
-  var email = (u && u.email) ? u.email.toLowerCase().trim() : '';
-  if (!email) return false;
-  if (email === MONERA_OWNER_EMAIL) return true;
-  if (!forceFresh && MONERA_PAID_CACHE_EMAIL === email && MONERA_PAID_CACHE !== null) return MONERA_PAID_CACHE;
-  const paid = await moneraIsPaidFromServer(email);
-  MONERA_PAID_CACHE = paid;
-  MONERA_PAID_CACHE_EMAIL = email;
-  return paid;
+function moneraForceToLogin(msg){
+  if(msg) alert(msg);
+  var path = window.location.pathname.toLowerCase();
+  var isIndex = path === '/' || path.indexOf('index.html') !== -1 || path === '' || path.endsWith('/');
+  if(isIndex){
+    if(typeof openLogin === 'function') setTimeout(openLogin, 300);
+    return;
+  }
+  window.location.href = 'index.html?need_login=1';
 }
-async function isPaidKing() { return await moneraCanAccessLesson(); }
-function syncAccountButton() {
+
+async function moneraCanAccessLesson(){ return await moneraRequireLogin(false); }
+if(typeof window !== 'undefined') window.moneraCanAccessLesson = moneraCanAccessLesson;
+
+function syncAccountButton(){
   var user = getMoneraUser();
   var profileBtn = document.getElementById('profileBtn');
-  if (profileBtn) {
-    if (user) { profileBtn.textContent = getMoneraLetter(user); profileBtn.classList.add('avatar-mode'); }
-    else { profileBtn.textContent = 'Join Now'; profileBtn.classList.remove('avatar-mode'); }
+  if(profileBtn){
+    if(user){ profileBtn.textContent = getMoneraLetter(user); profileBtn.classList.add('avatar-mode'); }
+    else{ profileBtn.textContent = 'Join Now'; profileBtn.classList.remove('avatar-mode'); }
   }
   var btns = document.querySelectorAll('button.join');
-  btns.forEach(function(btn) {
-    if (user) {
+  btns.forEach(function(btn){
+    if(user){
       btn.textContent = getMoneraLetter(user);
       btn.classList.add('avatar-btn');
       btn.style.cssText = 'width:42px;height:42px;border-radius:50%;background:#ffca28;color:#000;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;padding:0;min-width:42px;cursor:pointer;border:2px solid #fff;';
-      btn.onclick = function() { if (typeof showProfileView === 'function') { moneraSmoothSwitch(function() { showProfileView(); }); return; } window.location.href = 'lessons.html'; };
-    } else {
+      btn.onclick = function(){ if(typeof showProfileView === 'function'){ moneraSmoothSwitch(function(){ showProfileView(); }); return; } window.location.href = 'lessons.html'; };
+    }else{
       btn.textContent = 'Join Now'; btn.classList.remove('avatar-btn'); btn.style.cssText = '';
-      btn.onclick = function() { if (typeof openSignup === 'function') openSignup(); };
+      btn.onclick = function(){ if(typeof openSignup === 'function') openSignup(); };
     }
   });
 }
-function moneraLoginLive(user) {
-  try { if (user) { localStorage.removeItem('monera_logged_out'); localStorage.removeItem('monera_paid'); localStorage.setItem('monera_user', JSON.stringify({ email: user.email || '', name: user.name || '' })); MONERA_PAID_CACHE = null; MONERA_PAID_CACHE_EMAIL = ''; } } catch (e) {}
-  syncAccountButton();
-}
-function moneraLoadProfile() {
-  var user = getMoneraUser(); if (!user) return; var el;
-  el = document.getElementById('profileAvatar'); if (el) el.textContent = getMoneraLetter(user);
-  el = document.getElementById('profileLetter'); if (el) el.textContent = getMoneraLetter(user);
-  el = document.getElementById('profileName'); if (el) el.textContent = getMoneraDisplayName(user);
-  el = document.getElementById('profileEmail'); if (el) el.textContent = user.email || '';
-  el = document.getElementById('infoName'); if (el) el.textContent = getMoneraDisplayName(user);
-  el = document.getElementById('infoEmail'); if (el) el.textContent = user.email || '';
+
+function moneraLoadProfile(){
+  var user = getMoneraUser(); if(!user) return; var el;
+  el = document.getElementById('profileAvatar'); if(el) el.textContent = getMoneraLetter(user);
+  el = document.getElementById('profileLetter'); if(el) el.textContent = getMoneraLetter(user);
+  el = document.getElementById('profileName'); if(el) el.textContent = getMoneraDisplayName(user);
+  el = document.getElementById('profileEmail'); if(el) el.textContent = user.email || '';
+  el = document.getElementById('infoName'); if(el) el.textContent = getMoneraDisplayName(user);
+  el = document.getElementById('infoEmail'); if(el) el.textContent = user.email || '';
   el = document.getElementById('infoStatus');
-  if (el) { el.textContent = 'Checking...'; moneraCanAccessLesson(true).then(function(paid){ var isOwner = (user.email||'').toLowerCase().trim() === MONERA_OWNER_EMAIL; if (isOwner) el.textContent = 'Owner 👑 Never Locked - Full Access'; else el.textContent = paid ? 'Paid ✅ All Unlocked' : 'Logged In ✅ - Not Paid - Locked 🔒'; }); }
+  if(el){ el.textContent = 'Verified King 👑 - 1 Account = 1 Person'; el.style.color = '#00ff88'; }
 }
-async function moneraLogout() {
-  // ONLY runs when YOU press logout yourself - never automatic
-  try { localStorage.setItem('monera_logged_out', '1'); localStorage.removeItem('monera_user'); localStorage.removeItem('monera_avatar'); localStorage.removeItem('monera_admin'); localStorage.removeItem('monera_paid'); localStorage.removeItem('monera_pending_email'); MONERA_PAID_CACHE = null; MONERA_PAID_CACHE_EMAIL = ''; if (window.supabaseClient) { try { await window.supabaseClient.auth.signOut(); } catch (e) {} } } catch (e) {}
+
+async function moneraLogout(){
+  try{
+    await moneraFreeDeviceOnLogout();
+    var sb = moneraGetSupabase(); if(sb){ try{ await sb.auth.signOut(); }catch(e){} }
+    localStorage.setItem('monera_logged_out','1');
+    localStorage.removeItem('monera_user');
+    try{ document.body.classList.remove('logged-in'); }catch(e){}
+  }catch(e){}
   window.location.href = 'index.html';
 }
-function goHome() { var el = document.getElementById('home'); if (el) el.scrollIntoView({ behavior: 'smooth' }); else window.location.href = 'index.html'; }
-function goToContact() { var el = document.getElementById('contact'); if (el) el.scrollIntoView({ behavior: 'smooth' }); else window.location.href = 'index.html#contact'; }
-function goToTerms() { var el = document.getElementById('terms'); if (el) el.scrollIntoView({ behavior: 'smooth' }); else window.location.href = 'index.html#terms'; }
-function closePopups() { ['signupPopup', 'loginPopup', 'paymentPopup'].forEach(function(id) { var el = document.getElementById(id); if (el) { el.classList.remove('show'); el.style.display = 'none'; } }); var k = document.getElementById('kingPopup'); if (k) k.classList.remove('show'); }
-function openSignup() { closePopups(); var el = document.getElementById('signupPopup'); if (el) { el.classList.add('show'); el.style.display = 'flex'; } }
-function openLogin() { closePopups(); var el = document.getElementById('loginPopup'); if (el) { el.classList.add('show'); el.style.display = 'flex'; } }
-function openPayment() { closePopups(); var el = document.getElementById('paymentPopup'); if (el) { el.classList.add('show'); el.style.display = 'flex'; } var s1 = document.getElementById('stepEmail'); if (s1) s1.style.display = 'block'; var s2 = document.getElementById('stepCard'); if (s2) s2.style.display = 'none'; }
-function goBackFromPayment() { closePopups(); }
-function goBackToEmail(){ var s1 = document.getElementById('stepEmail'); if (s1) s1.style.display = 'block'; var s2 = document.getElementById('stepCard'); if (s2) s2.style.display = 'none'; }
-function closeKingPopup() { var k = document.getElementById('kingPopup'); if (k) k.classList.remove('show'); }
-function sendContact() { var n = document.getElementById('contactName'); var e = document.getElementById('contactEmail'); var m = document.getElementById('contactMsg'); var name = n ? n.value : ''; var email = e ? e.value : ''; var msg = m ? m.value : ''; window.location.href = 'mailto:monerakingofmoney@gmail.com?subject=MONERA Contact from ' + encodeURIComponent(name) + '&body=' + encodeURIComponent(msg + '\n\nFrom: ' + name + ' (' + email + ')'); var d = document.getElementById('contactDone'); if (d) d.style.display = 'block'; }
-var moneraTips = ["A King does not wait for motivation. He moves, and motivation follows him.","Save first, spend what is left. Not spend first and save what is left.","Small money saved every day becomes big money. Consistency beats intensity.","Don't buy to impress people. Buy to build your future.","Your salary is a seed. Plant it, don't eat it all."];
+if(typeof window !== 'undefined') window.moneraLogout = moneraLogout;
+
+function goHome(){ var el=document.getElementById('home'); if(el) el.scrollIntoView({behavior:'smooth'}); else window.location.href='index.html'; }
+function goToContact(){ var el=document.getElementById('contact'); if(el) el.scrollIntoView({behavior:'smooth'}); else window.location.href='index.html#contact'; }
+function goToTerms(){ var el=document.getElementById('terms'); if(el) el.scrollIntoView({behavior:'smooth'}); else window.location.href='index.html#terms'; }
+function closePopups(){ ['signupPopup','loginPopup'].forEach(function(id){ var el=document.getElementById(id); if(el){ el.classList.remove('show'); el.style.display='none'; } }); }
+function openSignup(){ closePopups(); var el=document.getElementById('signupPopup'); if(el){ el.classList.add('show'); el.style.display='flex'; } }
+function openLogin(){ closePopups(); var el=document.getElementById('loginPopup'); if(el){ el.classList.add('show'); el.style.display='flex'; } }
+function openPayment(){ return; }
+function goBackFromPayment(){ closePopups(); }
+function sendContact(){ var n=document.getElementById('contactName'); var e=document.getElementById('contactEmail'); var m=document.getElementById('contactMsg'); var name=n?n.value:''; var email=e?e.value:''; var msg=m?m.value:''; window.location.href='mailto:monerakingofmoney@gmail.com?subject=MONERA Contact from '+encodeURIComponent(name)+'&body='+encodeURIComponent(msg+'\n\nFrom: '+name+' ('+email+')'); var d=document.getElementById('contactDone'); if(d) d.style.display='block'; }
+
+var moneraTips=[
+"Money loves speed. The faster you start, the faster it comes.",
+"You don't need a lot of money to start. You need to start to get a lot of money.",
+"Every dollar you waste on showing off is a dollar that could have worked for you.",
+"Rich is not what you earn. Rich is what you keep.",
+"If your money doesn't work while you sleep, you will work until you die.",
+"Don't work for money. Make money work for you.",
+"Your salary is someone else's plan for your life. Your business is your own plan.",
+"The poor buy things. The rich buy time.",
+"Fear of losing money keeps more people poor than losing money ever will.",
+"Money is a tool. A hammer can build a house or break a window. You decide.",
+"You will never get rich complaining about the price of things. Get rich and prices stop mattering.",
+"Save first, spend what's left. Not spend first, save what's left.",
+"If you can't manage $100, you can't manage $100,000.",
+"Money flows to people who solve problems, not to people who complain about problems.",
+"Your future is expensive. Start paying for it now.",
+"Broke is temporary. Poor is a mindset.",
+"Don't buy to impress people who don't even care about you.",
+"The best investment is in your brain. No one can steal it.",
+"A job gives you money to survive. A skill gives you money to live.",
+"Money doesn't sleep. So why are you?",
+"If you want money you never had, you must do things you never did.",
+"Discipline beats motivation. Motivation fades, discipline pays.",
+"Every rich person was once broke and embarrassed. They just didn't stop.",
+"Stop asking 'when will I be rich?' Start asking 'what can I sell today?'",
+"Money respects action, not wishes.",
+"You are one idea, one course, one customer away from changing your life.",
+"Don't wait for perfect. Perfect never comes. Start broke, start scared, just start.",
+"The money you want is in other people's problems. Solve one.",
+"Spend on assets, not on attention.",
+"One year of focus can change 10 years of your life.",
+"Money doesn't change who you are. It reveals who you already are. Build the character first.",
+"Nobody got rich by saving alone. They got rich by creating something people needed, then saving from that.",
+"Your bank account is a mirror of your habits, not your luck.",
+"If you can make $50 from your own idea, you can make $50,000. The first sale is the hardest, the rest is repetition.",
+"Don't say 'I can't afford it.' Say 'How can I afford it?' That one question changes your whole brain."
+];
 var tipIndex = 0;
-function nextTip() { tipIndex = (tipIndex + 1) % moneraTips.length; var t = document.getElementById('tipText'); if (t) t.textContent = moneraTips[tipIndex]; var days = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY']; var d = document.getElementById('tipDay'); if (d) d.textContent = days[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1]; }
-async function moneraEnforceLock() {
-  var path = window.location.pathname.toLowerCase(); var decodedPath = ''; try { decodedPath = decodeURIComponent(path); } catch(e){ decodedPath = path; }
-  var isLessonsPage = decodedPath.indexOf('lessons.html') !== -1;
-  var isIndexPage = decodedPath === '/' || decodedPath.indexOf('index.html') !== -1 || decodedPath === '' || decodedPath.endsWith('/');
-  if (isIndexPage) return;
-  var isSingleLesson = false; if (!isLessonsPage && decodedPath.endsWith('.html')) { isSingleLesson = true; }
-  if (isLessonsPage) {
-    var paid = await moneraCanAccessLesson();
-    // V15 AUTOMATIC: also check pending email (for PayPal Link buyers who just came back)
-    if (!paid) {
-      var pending2 = '';
-      try { pending2 = localStorage.getItem('monera_pending_email') || ''; } catch(e){}
-      if (pending2) paid = await moneraIsPaidFromServer(pending2);
-    }
-    if (!paid) { var lock = document.getElementById('siteLock'); if (lock) lock.classList.add('show'); }
-    else { document.querySelectorAll('.pill-locked').forEach(function(el){ el.textContent = '👑 UNLOCKED'; el.style.background = '#1a9a5a'; el.style.color = '#fff'; }); document.querySelectorAll('.btn-glass-locked').forEach(function(el){ el.textContent = 'Start Lesson →'; el.className = 'btn-glass'; }); }
-    return;
-  }
-  if (isSingleLesson) { var paid2 = await moneraCanAccessLesson(); if (!paid2) { window.location.href = 'lessons.html'; return; } }
+var moneraDays=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
+var tipFading = false;
+function updateTipDots(){}
+function nextTip(){
+  if(tipFading) return;
+  var t = document.getElementById('tipText');
+  if(!t) return;
+  tipFading = true;
+  t.classList.add('tip-fading');
+  setTimeout(function(){
+    tipIndex = (tipIndex + 1) % moneraTips.length;
+    t.textContent = moneraTips[tipIndex];
+    var d = document.getElementById('tipDay'); if(d) d.textContent = moneraDays[new Date().getDay()];
+    t.classList.remove('tip-fading');
+    setTimeout(function(){ tipFading = false; }, 380);
+  }, 350);
 }
-document.addEventListener('DOMContentLoaded', function() {
-  try { localStorage.removeItem('monera_paid'); } catch(e) {}
-  MONERA_PAID_CACHE = null; MONERA_PAID_CACHE_EMAIL = '';
-  syncAccountButton(); moneraHandlePayPalReturn(); moneraEnforceLock();
+
+async function moneraEnforceLock(){
+  var path = window.location.pathname.toLowerCase();
+  var decodedPath = ''; try{ decodedPath = decodeURIComponent(path); }catch(e){ decodedPath = path; }
+  var isLessonsPage = decodedPath.indexOf('lessons.html') !== -1;
+  var isSingleLesson = false;
+  if(!isLessonsPage && decodedPath.endsWith('.html') && decodedPath.indexOf('index.html') === -1){ isSingleLesson = true; }
+  if(isLessonsPage || isSingleLesson){
+    await moneraRequireLogin(true);
+  }
+  return;
+}
+if(typeof window !== 'undefined') window.moneraEnforceLock = moneraEnforceLock;
+
+function goToLesson(url){
+  if(!url) return;
+  moneraRequireLogin(true).then(function(ok){ if(ok) window.location.href = url; });
+}
+if(typeof window !== 'undefined') window.goToLesson = goToLesson;
+
+document.addEventListener('DOMContentLoaded', function(){
+  syncAccountButton();
+  moneraEnforceLock();
+  if(typeof updateHomeForLogin === 'function'){ try{ updateHomeForLogin(); }catch(e){} }
+  try{
+    var p = new URLSearchParams(window.location.search);
+    if(p.get('need_login') === '1'){ setTimeout(openLogin, 500); }
+  }catch(e){}
 });

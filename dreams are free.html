@@ -36,9 +36,21 @@
   .done.show{display:block}
   .done button{background:#e8c97a;color:#000;border:none;padding:14px 20px;border-radius:999px;font-weight:900;width:100%;cursor:pointer;margin-top:10px}
   .done button.secondary{background:#222;color:#fff}
+  #lockOverlay{display:none;position:fixed;inset:0;background:#000;z-index:9999;align-items:center;justify-content:center;text-align:center;padding:20px;}
+  #lockOverlay.show{display:flex;}
 </style>
 </head>
 <body>
+
+<div id="lockOverlay">
+  <div>
+    <div style="font-size:48px;">🔒</div>
+    <h2 style="margin:12px 0;">MONÉRA IS LOCKED</h2>
+    <p style="color:#aaa;line-height:1.6;">Login first King 👑 Members only.</p>
+    <button onclick="window.location.href='index.html?need_login=1'" style="background:#ffca28;color:#000;border:none;padding:14px 24px;border-radius:999px;font-weight:900;cursor:pointer;margin-top:16px;width:100%;">Login To Unlock 👑</button>
+    <button onclick="window.location.href='index.html'" style="background:#fff;color:#000;border:none;padding:14px 24px;border-radius:999px;font-weight:800;cursor:pointer;margin-top:10px;width:100%;">Back Home</button>
+  </div>
+</div>
 
 <div class="top-bar">
   <button onclick="window.location.href='lessons.html'">← Back</button>
@@ -154,7 +166,15 @@
 
 <p class="tap-hint" id="tapHint">Tap card to continue →</p>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="monera.js"></script>
+<script>
+  var supabaseClient = null;
+  try{
+    supabaseClient = window.supabase.createClient('https://lssnzaokwxwnybqyinqt.supabase.co','sb_publishable_HcHsbZ8CQiRtVp3pHtZ-Gg_eRJXyaHv');
+    window.supabaseClient = supabaseClient;
+  }catch(e){}
+</script>
 <script>
 const cards=document.querySelectorAll('.card');
 let current=0,busy=false;
@@ -178,7 +198,26 @@ cards.forEach(card=>{
     },350);
   });
 });
-(async function(){ if(typeof moneraCanAccessLesson==='function'){ var paid=await moneraCanAccessLesson(); if(!paid){ window.location.href='lessons.html'; } } else { window.location.href='lessons.html'; } })();
+// ===== LOCK CHECK - LOGIN REQUIRED - FIXED =====
+(async function(){
+  var overlay = document.getElementById('lockOverlay');
+  try{
+    if(typeof moneraCanAccessLesson === 'function'){
+      var ok = await moneraCanAccessLesson();
+      if(!ok){
+        if(overlay) overlay.classList.add('show');
+        setTimeout(function(){ window.location.href='index.html?need_login=1'; }, 1800);
+        return;
+      }
+      if(overlay) overlay.classList.remove('show');
+    } else {
+      if(overlay) overlay.classList.add('show');
+      setTimeout(function(){ window.location.href='index.html?need_login=1'; }, 1800);
+    }
+  }catch(e){
+    if(overlay) overlay.classList.add('show');
+  }
+})();
 </script>
 </body>
 </html>

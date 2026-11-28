@@ -13,33 +13,42 @@
   #profileBtn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(0,0,0,.5), 0 0 20px rgba(255,202,40,.35);}
   #profileBtn:active{transform:scale(.96);}
   #profileBtn.avatar-mode{width:42px;height:42px;min-width:42px;border-radius:50%;background:#ffca28;color:#000;font-size:18px;padding:0;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:none;}
-  #siteLock{display:none;position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.92);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px;text-align:center}
-  #siteLock.show{display:flex}
-  #siteLock .lock-box{max-width:340px;width:100%;background:#0a0a0a;background:linear-gradient(180deg,#1a1a1a,#000000);border:1px solid #333;border-radius:28px;padding:28px 22px;box-shadow:0 30px 60px rgba(0,0,0,.8)}
-  #siteLock h2{font-size:24px;margin:10px 0 8px;color:#fff}
-  #siteLock p{color:rgba(255,255,255,.9);font-size:14px;line-height:1.6;margin-bottom:18px}
-  #siteLock button{width:100%;padding:14px;border:none;border-radius:999px;font-weight:900;font-size:15px;cursor:pointer;margin-top:8px}
-  #siteLock .lock-pay{background:#ffca28;color:#000}
-  #siteLock .lock-home{background:#fff;color:#000}
   #forgotPopup,#resetPopup{display:none;}
   #forgotPopup.show,#resetPopup.show{display:flex !important;}
   #pageTransition{position:fixed;inset:0;z-index:999998;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease;}
   #pageTransition.hide{opacity:0;pointer-events:none;}
-  #paidBanner{display:none;background:#00ff88;color:#000;text-align:center;padding:12px 16px;font-weight:800;font-size:14px;position:relative;z-index:1000;}
-  #paidBanner.show{display:block;}
+  #tipBox{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s ease, box-shadow .2s ease;}
+  #tipBox:active{transform:scale(.98);}
+  #tipText{transition:opacity .35s ease, transform .35s ease;}
+  #tipText.tip-fading{opacity:0;transform:translateY(6px);}
+  #loggedHome{display:none;}
+  body.logged-in #guestHero{display:none !important;}
+  body.logged-in #loggedHome{display:block !important;}
+  #adCard{position:relative;overflow:hidden;cursor:pointer;}
+  #adCard img{width:100%;height:220px;object-fit:cover;display:block;transition:opacity .45s ease;}
+  #adCardInfo{transition:opacity .45s ease;}
+  #adCard.ad-fading img, #adCard.ad-fading #adCardInfo{opacity:0;}
+  .ad-progress{height:4px;background:#333;border-radius:99px;overflow:hidden;margin-top:12px;}
+  .ad-progress-fill{height:100%;width:0%;background:#ffca28;}
+  .ad-dots{display:flex;gap:6px;justify-content:center;margin-top:10px;}
+  .ad-dot{width:8px;height:8px;border-radius:99px;background:#444;cursor:pointer;}
+  .ad-dot.active{width:22px;background:#ffca28;}
+  .hero{gap:70px !important;justify-content:space-between !important;}
+  #adCard{margin-left:auto !important;transform:translateX(24px) !important;}
+  #moneraAd{text-align:center !important;padding-right:20px !important;}
+  #moneraAd #adBox{margin-left:auto !important;margin-right:auto !important;max-width:560px;transform:none !important;text-align:left;}
+  /* LIVE BADGE */
+  .live-dot{display:inline-block;width:8px;height:8px;background:#00ff88;border-radius:50%;margin-right:6px;box-shadow:0 0 0 0 rgba(0,255,136,.7);animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,255,136,.6)}70%{box-shadow:0 0 0 8px rgba(0,255,136,0)}100%{box-shadow:0 0 0 0 rgba(0,255,136,0)}}
+  /* UNAVAILABLE AD STYLE */
+  .unavailable-box{border:1px dashed #ffca28 !important;background:linear-gradient(180deg,#1c1a10,#111) !important;}
+  @media(max-width:768px){
+    .hero{gap:20px !important;}
+    #adCard{transform:none !important;margin-left:0 !important;}
+  }
 </style>
 </head>
 <body>
-<div id="paidBanner">✅ Payment received King 👑 Unlocking your lessons...</div>
-<div id="siteLock">
-  <div class="lock-box">
-    <div style="font-size:48px;">🔒</div>
-    <h2>MONÉRA IS LOCKED</h2>
-    <p>Pay $19 first King 👑 No free lessons.<br>One payment. All Lessons. Instant access.</p>
-    <button class="lock-pay" onclick="closeSiteLock(); openPayment();">Pay $19 To Unlock 👑</button>
-    <button class="lock-home" onclick="closeSiteLock(); goHome();">Back Home</button>
-  </div>
-</div>
 <div id="homeView">
 <div id="pageTransition"><div class="trans-center"><div class="trans-crown"><svg class="crown" viewBox="0 0 24 24" fill="currentColor"><path d="M2 18h20l-2-9-5 4-3-7-3 7-5-4-2 9zm2 2h16v2H4v-2z"/></svg></div><div class="trans-logo">MONÉRA</div><div class="trans-bar"><div class="trans-fill"></div></div><div class="trans-text">Loading your course...</div></div></div>
 <nav>
@@ -61,55 +70,73 @@
 <span onclick="goToLessonsLocked(event); closeMobileMenu();" style="color:#ffca28;">👑 Enter Monéra</span>
 </div>
 <header class="hero" id="home">
-<div class="hero-text">
-<span class="badge">👑 #1 MONEY COURSE FOR BEGINNERS</span>
-<h1>Where Money<br /><span class="gradient-text">Is Born.</span></h1>
-<p>Learn how to make money, save it, grow it, and build wealth — step by step, in simple language. Your new era starts here.</p>
-<div class="hero-stats">
-<div><b>👑</b><small>All Lessons</small></div>
-<div><b>$19</b><small>All Access</small></div>
-<div><b>🔒</b><small>Pay To Enter</small></div>
-</div>
-<button class="play" onclick="goToLessonsLocked(event)">▶ Enter Monéra</button>
-<button class="ghost" onclick="goToLessonsLocked(event)">Browse Lessons →</button>
-</div>
-<div class="hero-card">
-<img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=800&q=80" alt="Money" />
-<div class="hero-card-info">
-<div style="display:flex;justify-content:space-between;align-items:center;">
-<b style="font-size:17px;">Money Mastery 101</b>
-<span class="tag">$19</span>
-</div>
-<small style="color:#aaa;">All Lessons • Pay $19 To Unlock</small>
-<button class="play" style="width:100%;margin-top:12px;" onclick="goToLessonsLocked(event)">Enter Monéra →</button>
-</div>
-</div>
+  <div id="guestHero">
+    <div class="hero-text">
+      <span class="badge"><span class="live-dot"></span> LIVE • #1 MONEY COURSE FOR BEGINNERS</span>
+      <h1>Where Money<br /><span class="gradient-text">Is Born.</span></h1>
+      <p>Learn how to make money, save it, grow it, and build wealth — step by step, in simple language. Your new era starts here.</p>
+      <div class="hero-stats">
+        <div><b>👑</b><small>All Lessons</small></div>
+        <div><b>🔒</b><small>Members Only</small></div>
+        <div><b>🛡️</b><small>Private & Secure</small></div>
+      </div>
+      <button class="play" onclick="goToLessonsLocked(event)">▶ Enter Monéra</button>
+      <button class="ghost" onclick="goToLessonsLocked(event)">Browse Lessons →</button>
+    </div>
+  </div>
+  <div id="loggedHome">
+    <div class="hero-text">
+      <span class="badge"><span class="live-dot"></span> LIVE • WELCOME BACK, KING</span>
+      <h1>Welcome Back<br /><span class="gradient-text" id="welcomeName">King 👑</span></h1>
+      <p>Your money journey continues. Pick up where you left off and keep building your empire.</p>
+      <div class="hero-stats">
+        <div><b>35+</b><small>Lessons</small></div>
+        <div><b>🔥</b><small>Keep Going</small></div>
+        <div><b>👑</b><small>VIP Member</small></div>
+      </div>
+      <button class="play" onclick="goToLessonsLocked(event)">▶ Continue Learning</button>
+      <button class="ghost" onclick="showProfileView()">My Profile →</button>
+    </div>
+  </div>
+  <div class="hero-card" id="adCard" onclick="handleAdClick(event)">
+    <img id="adCardImg" src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=800&q=80" alt="Ad" />
+    <div class="hero-card-info" id="adCardInfo">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:17px;" id="adCardTitle">Money Mastery 101</b>
+        <span class="tag" id="adCardTag">PRIVATE</span>
+      </div>
+      <small style="color:#aaa;" id="adCardSub">All Lessons • Login To Enter</small>
+      <button class="play" style="width:100%;margin-top:12px;" id="adCardBtn">Enter Monéra →</button>
+      <div class="ad-progress"><div class="ad-progress-fill" id="adProgress"></div></div>
+      <div class="ad-dots" id="adDots"></div>
+      <p style="text-align:center;color:#777;font-size:11px;margin-top:8px;"><span class="live-dot"></span> LIVE • Sponsored • Tap to view</p>
+    </div>
+  </div>
 </header>
 <div style="text-align:center; padding: 50px 20px;" id="dailyTip">
 <h2 style="font-size:30px; font-weight:800;">👑 Daily <span style="color:#00ff88;">Motivation</span></h2>
 <p style="color:#aaa; margin:10px 0 25px;">One word of advice every day = A stronger King 👑</p>
-<div class="tip-box" id="tipBox">
+<div class="tip-box" id="tipBox" onclick="nextTip()">
 <div class="tip-top">
 <span class="tip-day" id="tipDay">MONDAY</span>
 <span class="tip-crown">👑</span>
 </div>
-<p class="tip-text" id="tipText">A King does not wait for motivation. He moves, and motivation follows him.</p>
-<p class="tip-sub">Come back tomorrow for a new word of advice 💚</p>
-<button class="tip-btn" onclick="nextTip()">Next Advice →</button>
-<div id="tipDots"></div>
+<p class="tip-text" id="tipText">Money loves speed. The faster you start, the faster it comes.</p>
+<p class="tip-sub">Tap the box for next advice 👑</p>
 </div>
 </div>
 <div style="text-align:center; padding: 20px 20px 50px;" id="moneraAd">
-<h2 style="font-size:30px; font-weight:800;">👑 <span style="color:#ffca28;">For Kings</span></h2>
+<h2 style="font-size:30px; font-weight:800;">👑 <span style="color:#ffca28;">For Kings</span> <span style="font-size:12px; background:#00ff88; color:#000; padding:4px 10px; border-radius:99px; vertical-align:middle;">● LIVE</span></h2>
 <p style="color:#aaa; margin:10px 0 25px;">Real businesses. Real Kings 👑</p>
-<div class="tip-box" id="adBox" style="cursor:default;">
+<div class="tip-box unavailable-box" id="adBox" style="cursor:default;">
 <div class="tip-top">
-<span class="tip-day" id="adTag" style="background:#ffca28;color:#000;">AD SPACE AVAILABLE</span>
+<span class="tip-day" id="adTag" style="background:#333;color:#ffca28;border:1px solid #ffca28;">ADVERTS • COMING SOON</span>
 <span class="tip-crown">👑</span>
 </div>
-<p class="tip-text" id="adText">Your business here King 👑 Reach real Kings every day on MONÉRA.</p>
-<p class="tip-sub" id="adBiz">No ad yet — this space is waiting for a real business</p>
-<button class="tip-btn" id="adBtn" onclick="goToContact()">Advertise With MONÉRA →</button>
+<p class="tip-text" id="adText">No adverts yet King 👑 This space is open.</p>
+<p class="tip-sub" id="adBiz">Adverts are currently unavailable — we are opening spaces for real businesses soon. Be the first.</p>
+<button class="tip-btn" id="adBtn" onclick="goToContact()">Be The First Advertiser →</button>
+<div style="text-align:center; margin-top:12px; font-size:11px; color:#777;">Ad spaces • Currently Unavailable • Opening Soon</div>
 <div id="adDots"></div>
 </div>
 </div>
@@ -130,11 +157,12 @@
 <p style="color:#aaa; margin:10px 0 25px;">Please read before you join MONÉRA</p>
 <div class="terms-box">
 <b style="color:#ffca28;">1. Welcome to MONÉRA</b><br />By joining MONÉRA, you agree to these terms. MONÉRA is a learning website that teaches money, saving, and business in simple language.<br /><br />
-<b style="color:#ffca28;">2. Your Account</b><br />You must give true information when you sign up. Keep your password safe. You are responsible for your account.<br /><br />
-<b style="color:#ffca28;">3. Payments</b><br />MONÉRA costs $19 one-time. Pay first to unlock all lessons. No free lessons. Payments are handled securely via Paddle secure checkout.<br /><br />
+<b style="color:#ffca28;">2. Your Account - Private & Secure</b><br />You must give true information when you sign up. Keep your password safe. You are responsible for your account. One account belongs to ONE person only. Do NOT share your password. Your account is locked to ONE device. If you share it, the other device will be blocked. Log out on your old phone before logging in on a new phone.<br /><br />
+<b style="color:#ffca28;">3. Login Required</b><br />You must sign in to access MONÉRA. No guest access. No account = No lessons. If you are not logged in, you will be sent to the login page.<br /><br />
 <b style="color:#ffca28;">4. Learning Only</b><br />Our lessons are for learning only. We do not promise you will make a certain amount of money. Your results depend on your work.<br /><br />
-<b style="color:#ffca28;">5. Respect</b><br />Be kind in the community. No hate, no spam, no cheating. We can remove accounts that break the rules.<br /><br />
-<b style="color:#ffca28;">6. Contact</b><br />If you have any question, contact us at monerakingofmoney@gmail.com<br /><br />
+<b style="color:#ffca28;">5. Respect</b><br />Be kind in the community. No hate, no spam, no cheating, no account sharing. We can remove accounts that break the rules.<br /><br />
+<b style="color:#ffca28;">6. Adverts</b><br />Advert spaces on MONÉRA are currently unavailable. When we open them, only real verified businesses will be shown.<br /><br />
+<b style="color:#ffca28;">7. Contact</b><br />If you have any question, contact us at monerakingofmoney@gmail.com<br /><br />
 <span style="color:#888; font-size:12px;">Last updated: 2026 • © MONÉRA. All rights reserved.</span>
 </div>
 </div>
@@ -148,7 +176,7 @@
 <div class="popup-box">
 <span class="close" onclick="closePopups()">✕</span>
 <h2 style="color:#ffca28;">Join MONÉRA 👑</h2>
-<p style="color:#aaa; font-size:14px;">Create your account to pay & unlock</p>
+<p style="color:#aaa; font-size:14px;">Create your private account</p>
 <input id="signupName" type="text" placeholder="Your Name" />
 <input id="signupEmail" type="email" placeholder="Email" />
 <input id="signupPassword" type="password" placeholder="Password" />
@@ -161,10 +189,12 @@
 <div class="popup-box">
 <span class="close" onclick="closePopups()">✕</span>
 <h2 style="color:#ffca28;">Welcome Back 👑</h2>
+<p style="color:#aaa; font-size:13px;">Login required to enter MONÉRA</p>
 <input id="loginEmail" type="email" placeholder="Email" />
 <input id="loginPassword" type="password" placeholder="Password" />
 <p id="loginError" style="color:#ff6b6b;font-size:13px;display:none;"></p>
 <button class="play" onclick="handleLogin()">Login →</button>
+<p id="resendConfirmWrap" style="text-align:center; margin-top:10px; display:none;"><span style="color:#ffca28; cursor:pointer; font-size:13px; font-weight:700;" onclick="handleResendConfirm()">Didn't get confirmation? Resend it →</span></p>
 <p style="text-align:center; margin-top:12px;"><span style="color:#00ff88; cursor:pointer; font-size:13px; font-weight:700;" onclick="openForgotPassword()">Forgot Password? Reset it →</span></p>
 <p style="color:#888; font-size:12px; margin-top:10px;">No account? <span style="color:#ffca28; cursor:pointer;" onclick="openSignup()">Sign Up</span></p>
 </div>
@@ -173,11 +203,11 @@
 <div class="popup-box">
 <span class="close" onclick="closeForgotPopup()">✕</span>
 <h2 style="color:#ffca28;">Forgot Password? 👑</h2>
-<p style="color:#aaa; font-size:14px;">Enter your email. We will send you a reset link.</p>
+<p style="color:#aaa; font-size:14px;">Enter your email to reset your password.</p>
 <input id="forgotEmail" type="email" placeholder="Your email" />
 <p id="forgotError" style="color:#ff6b6b;font-size:13px;display:none;"></p>
-<p id="forgotDone" style="color:#00ff88;font-size:13px;display:none;font-weight:700;">✅ Check your email King 👑 Reset link sent! Check spam too.</p>
-<button class="play" onclick="handleForgotPassword()">Send Reset Link →</button>
+<p id="forgotDone" style="color:#00ff88;font-size:13px;display:none;font-weight:700;">✅ Check your email King 👑 Reset link sent!</p>
+<button class="play" onclick="handleForgotPassword()">Find My Account →</button>
 <p style="color:#888; font-size:12px; margin-top:10px;">Remember it? <span style="color:#ffca28; cursor:pointer;" onclick="closeForgotPopup(); openLogin();">Back to Login</span></p>
 </div>
 </div>
@@ -193,55 +223,6 @@
 <button class="play" onclick="handleResetPassword()">Save New Password →</button>
 </div>
 </div>
-<div id="paymentPopup" class="popup">
-<div class="pay-box">
-<div class="pay-top">
-<div class="pay-top-row">
-<button class="pay-back" onclick="goBackFromPayment()">← Back</button>
-<span class="pay-x" onclick="goBackFromPayment()">✕</span>
-</div>
-<span class="pay-badge">👑 MONÉRA ALL ACCESS</span>
-<h2>Join Monéra</h2>
-<p>One plan. Everything included. Pay first to enter.</p>
-<div class="pay-price-row">
-<div><b>$19 <span style="font-size:13px;color:#888;font-weight:400;">/ one-time</span></b><small>👑 ALL ACCESS</small></div>
-<span>All Lessons<br>Pay $19 To Unlock</span>
-</div>
-</div>
-<div class="pay-body">
-<div id="payError" class="pay-error"></div>
-<div id="stepEmail">
-<label class="pay-label">EMAIL FOR CHECKOUT</label>
-<input id="payEmail" class="pay-input" type="email" placeholder="king@email.com" />
-<p style="color:#aaa;font-size:13px;line-height:1.6;">Secure payment via Paddle. Enter your email and pay $19 to unlock all lessons. No free lessons.</p>
-<div class="pay-checks"><span><i>✓</i> All Lessons</span><span><i>✓</i> Daily Motivation</span><span><i>✓</i> Instant Access</span><span><i>✓</i> Pay First To Enter</span></div>
-<button id="payBtn" class="pay-btn" onclick="goToCardStep()">Continue to Secure Checkout →</button>
-<button class="pay-back-bottom" onclick="goBackFromPayment()">← Go Back</button>
-</div>
-<div id="stepCard" style="display:none;">
-  <p style="color:#fff;font-size:15px;font-weight:800;">Pay $19 Securely 👑</p>
-  <p style="color:#aaa;font-size:13px;line-height:1.6;">Pay with the SAME email you entered.<br>After you pay, you unlock INSTANTLY. No waiting, no emailing us.</p>
-  <div id="checkout-buttons" style="margin-top:14px;">
-    <button onclick="openMoneraPaddleCheckout()" style="background:#ffca28;color:#000;padding:16px;border:none;border-radius:12px;font-weight:900;width:100%;cursor:pointer;font-size:16px;">Pay $19 With Paddle 👑</button>
-    <p style="color:#aaa;font-size:12px;text-align:center;margin-top:10px;">💳 Card • PayPal • Secure checkout by Paddle</p>
-  </div>
-  <p id="payStatusText" style="color:#00ff88;font-size:13px;font-weight:700;margin-top:12px;display:none;">✅ Payment verified King 👑 Opening lessons...</p>
-  <button onclick="checkMyAccessIndex()" style="background:#00ff88;color:#000;padding:12px;border:none;border-radius:8px;font-weight:800;cursor:pointer;width:100%;margin-top:10px;">I Already Paid - Check My Access ✅</button>
-  <button onclick="goBackToEmail()" style="background:#333;color:#fff;padding:10px 16px;border:none;border-radius:999px;cursor:pointer;margin-top:10px;font-weight:700;">← Back to Email</button>
-</div>
-<p class="pay-secure">🔒 Secure checkout by Paddle • Verified instantly, no waiting • Automatic unlock</p>
-</div>
-</div>
-</div>
-<div id="kingPopup" onclick="closeKingPopup()">
-  <div class="king-pop" onclick="event.stopPropagation()">
-    <div class="king-pop-lock">🔒</div>
-    <h3 id="kingPopTitle">LOCKED</h3>
-    <p id="kingPopText">Pay $19 first King 👑 No free lessons.</p>
-    <button class="king-pop-btn" onclick="closeKingPopup(); openPayment();">Pay $19 To Unlock 👑</button>
-    <button class="king-pop-btn" onclick="closeKingPopup()" style="background:#fff;color:#000;margin-top:8px;">Got It King 👑</button>
-  </div>
-</div>
 </div>
 <div id="profileView" style="display:none; padding:100px 20px 40px; max-width:600px; margin:0 auto;">
   <button onclick="hideProfileView()" style="background:none; border:none; color:#ffca28; font-size:16px; cursor:pointer; font-weight:700;">← Back Home</button>
@@ -249,192 +230,295 @@
     <div id="profileLetter" style="width:90px; height:90px; background:#ffca28; color:#000; border-radius:50%; margin:0 auto; display:flex; align-items:center; justify-content:center; font-size:36px; font-weight:900;">M</div>
     <h2 id="profileName" style="margin-top:15px;">Monera King</h2>
     <p id="profileEmail" style="color:#aaa;"></p>
-    <p id="infoStatus" style="color:#ff6b6b; font-size:13px; font-weight:700; margin-top:8px;"></p>
+    <p id="infoStatus" style="color:#00ff88; font-size:13px; font-weight:700; margin-top:8px;"></p>
   </div>
   <div style="margin-top:30px; background:#1a1a1a; padding:20px; border-radius:12px; border:1px solid #333;">
     <h3 style="color:#ffca28;">My Profile 👑</h3>
-    <p style="color:#aaa; font-size:14px;">This is your profile inside the same page.</p>
+    <p style="color:#aaa; font-size:14px;">Your private account. Private & Secure.</p>
     <button onclick="goToLessonsLocked(event)" style="background:#ffca28; color:#000; padding:12px; border:none; border-radius:8px; cursor:pointer; width:100%; font-weight:800; margin-top:15px;">Enter Monéra →</button>
     <button onclick="logout()" style="background:#333; color:#fff; padding:12px; border:none; border-radius:8px; cursor:pointer; width:100%; font-weight:700; margin-top:10px;">Log Out</button>
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script src="monera.js"></script>
 <script>
-/* MONERA - PADDLE CHECKOUT */
-var MONERA_PADDLE_PRICE_ID = 'pri_01m8ae4p50vkk6ap0g9nejf8tg';
-try{
-  Paddle.Initialize({
-    token: 'PASTE_YOUR_FULL_live_TOKEN_HERE',
-    eventCallback: function(data){
-      if(data && data.name === 'checkout.completed'){
-        try{ var b=document.getElementById('paidBanner'); if(b) b.classList.add('show'); }catch(e){}
-        setTimeout(function(){ window.location.href='lessons.html?paid=success'; }, 1200);
-      }
-    }
-  });
-}catch(e){ console.log('Paddle init error', e); }
-function openMoneraPaddleCheckout(){
-  var emailEl=document.getElementById('payEmail');
-  var email=emailEl?emailEl.value.trim().toLowerCase():'';
-  if(!email || !email.includes('@')){ alert('Enter your email first King 👑'); return; }
+  var supabaseClient = null;
   try{
-    localStorage.setItem('monera_pending_email', email);
-    localStorage.setItem('monera_pay_email', email);
-    localStorage.setItem('monera_user', JSON.stringify({email: email, name:''}));
-    localStorage.removeItem('monera_logged_out');
+    supabaseClient = window.supabase.createClient('https://lssnzaokwxwnybqyinqt.supabase.co','sb_publishable_HcHsbZ8CQiRtVp3pHtZ-Gg_eRJXyaHv');
+    window.supabaseClient = supabaseClient;
   }catch(e){}
-  try{
-    Paddle.Checkout.open({
-      items: [{ priceId: MONERA_PADDLE_PRICE_ID, quantity: 1 }],
-      customer: { email: email },
-      settings: { successUrl: 'https://monera-king.vercel.app/lessons.html?paid=success' }
-    });
-  }catch(e){ alert('Checkout could not open King 👑 Try again.'); }
-}
 </script>
 <script>
-/* MONERA - SUPABASE + AUTO UNLOCK */
-var supabaseUrl = 'https://zpaavavpeqyoqwcvwjmu.supabase.co';
-var supabaseKey = 'sb_publishable_0GktAqOPIT0LCRORS9WtnQ_DRRDM0LF';
-var supabaseClient = null;
-try{ supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey); window.supabaseClient = supabaseClient; }catch(e){ supabaseClient = null; }
 function getLocalUser(){ try{ return JSON.parse(localStorage.getItem('monera_user')||'null'); }catch(e){ return null; } }
 function saveLocalUser(u){ try{ localStorage.setItem('monera_user', JSON.stringify({email:u.email||'', name:u.name||''})); localStorage.removeItem('monera_logged_out'); }catch(e){} }
-function moneraShowLock(){ var lock=document.getElementById('siteLock'); if(lock) lock.classList.add('show'); }
-function closeSiteLock(){ var lock=document.getElementById('siteLock'); if(lock) lock.classList.remove('show'); }
-async function moneraHasAccessHighSecurity(){
-  try{
-    if(typeof moneraCanAccessLesson === 'function'){
-      var paid = await moneraCanAccessLesson(true);
-      if(paid) return true;
-    }
-  }catch(e){}
-  try{
-    if(supabaseClient){
-      var res = await supabaseClient.auth.getSession();
-      var user = res.data && res.data.session ? res.data.session.user : null;
-      if(user && user.email){
-        var email = user.email.trim().toLowerCase();
-        var check = await supabaseClient.from('paid_users').select('email,paid').eq('email', email).eq('paid', true).limit(1);
-        if(!check.error && check.data && check.data.length > 0) return true;
-      }
-    }
-  }catch(e){}
-  return false;
+function moneraGetAllAccountsLocal(){
+  try{ var raw = localStorage.getItem('monera_accounts'); if(!raw) return []; var a = JSON.parse(raw); return Array.isArray(a) ? a : []; }catch(e){ return []; }
 }
-async function goToLessonsLocked(e){ if(e){ e.preventDefault(); if(e.stopPropagation) e.stopPropagation(); } closeMobileMenu(); if(await moneraHasAccessHighSecurity()){ window.location.href='lessons.html'; return; } moneraShowLock(); }
-function goHome(){ closeMobileMenu(); closePopups(); closeSiteLock(); hideProfileView(); var el=document.getElementById('home'); if(el){ el.scrollIntoView({behavior:'smooth'}); window.scrollTo({top:0,behavior:'smooth'}); } }
+function moneraSaveAllAccountsLocal(arr){ try{ localStorage.setItem('monera_accounts', JSON.stringify(arr)); }catch(e){} }
+function moneraGetDeviceIdLocal(){
+  try{
+    var id = localStorage.getItem('monera_device_id');
+    if(!id){ id = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,10); localStorage.setItem('monera_device_id', id); }
+    return id;
+  }catch(e){ return 'dev_unknown'; }
+}
+async function goToLessonsLocked(e){
+  if(e){ e.preventDefault(); if(e.stopPropagation) e.stopPropagation(); }
+  closeMobileMenu();
+  if(typeof moneraRequireLogin === 'function'){
+    var ok = await moneraRequireLogin(true);
+    if(!ok) return;
+  }
+  window.location.href='lessons.html';
+}
+function goHome(){ closeMobileMenu(); closePopups(); hideProfileView(); var el=document.getElementById('home'); if(el){ el.scrollIntoView({behavior:'smooth'}); window.scrollTo({top:0,behavior:'smooth'}); } }
 function goToContact(){ closeMobileMenu(); closePopups(); hideProfileView(); var el=document.getElementById('contact'); if(el) el.scrollIntoView({behavior:'smooth'}); }
 function goToTerms(){ closeMobileMenu(); closePopups(); hideProfileView(); var el=document.getElementById('terms'); if(el) el.scrollIntoView({behavior:'smooth'}); }
 function toggleMobileMenu(){ var m=document.getElementById('mobileMenu'); if(!m) return; m.style.display=(m.style.display==='block'?'none':'block'); }
 function closeMobileMenu(){ var m=document.getElementById('mobileMenu'); if(m) m.style.display='none'; }
-function closePopups(){ ['signupPopup','loginPopup','paymentPopup','forgotPopup','resetPopup'].forEach(function(id){ var el=document.getElementById(id); if(el){ el.classList.remove('show'); el.style.display='none'; } }); var k=document.getElementById('kingPopup'); if(k) k.classList.remove('show'); }
+function closePopups(){ ['signupPopup','loginPopup','forgotPopup','resetPopup'].forEach(function(id){ var el=document.getElementById(id); if(el){ el.classList.remove('show'); el.style.display='none'; } }); }
 function openSignup(){ closePopups(); closeMobileMenu(); var el=document.getElementById('signupPopup'); if(el){ el.classList.add('show'); el.style.display='flex'; } }
 function openLogin(){ closePopups(); closeMobileMenu(); var el=document.getElementById('loginPopup'); if(el){ el.classList.add('show'); el.style.display='flex'; } }
-function openPayment(){ closePopups(); closeMobileMenu(); var el=document.getElementById('paymentPopup'); if(el){ el.classList.add('show'); el.style.display='flex'; } var s1=document.getElementById('stepEmail'); if(s1) s1.style.display='block'; var s2=document.getElementById('stepCard'); if(s2) s2.style.display='none'; }
-function goBackFromPayment(){ closePopups(); }
-function goBackToEmail(){ var s1=document.getElementById('stepEmail'); if(s1) s1.style.display='block'; var s2=document.getElementById('stepCard'); if(s2) s2.style.display='none'; }
-function closeKingPopup(){ var k=document.getElementById('kingPopup'); if(k) k.classList.remove('show'); }
-function showKingPopup(title, text){ var t=document.getElementById('kingPopTitle'); if(t) t.textContent=title||'LOCKED'; var p=document.getElementById('kingPopText'); if(p) p.textContent=text||'Pay $19 first King 👑 No free lessons.'; var k=document.getElementById('kingPopup'); if(k) k.classList.add('show'); }
-async function handleProfileBtn(){ var lu=getLocalUser(); if(lu && !localStorage.getItem('monera_logged_out')){ showProfileView(); return; } if(supabaseClient){ try{ var r=await supabaseClient.auth.getSession(); if(r.data && r.data.session){ showProfileView(); return; } }catch(e){} } openSignup(); }
-function showProfileView(){ closePopups(); closeMobileMenu(); closeSiteLock(); document.getElementById('homeView').style.display='none'; document.getElementById('profileView').style.display='block'; window.scrollTo(0,0); moneraLoadProfile(); }
-function hideProfileView(){ var pv=document.getElementById('profileView'); if(pv) pv.style.display='none'; var hv=document.getElementById('homeView'); if(hv) hv.style.display='block'; }
-async function moneraLoadProfile(){
-  var name='Monera King', email='';
-  try{ if(supabaseClient){ var res=await supabaseClient.auth.getSession(); var u=res.data&&res.data.session?res.data.session.user:null; if(u){ name=(u.user_metadata&&u.user_metadata.full_name)?u.user_metadata.full_name:'Monera King'; email=u.email; } } }catch(e){}
-  if(!email){ var lu=getLocalUser(); if(lu){ name=lu.name||name; email=lu.email||''; } }
-  if(!email){ hideProfileView(); openSignup(); return; }
-  var letterEl=document.getElementById('profileLetter'); if(letterEl) letterEl.textContent=name.charAt(0).toUpperCase();
-  var nameEl=document.getElementById('profileName'); if(nameEl) nameEl.textContent=name;
-  var emailEl=document.getElementById('profileEmail'); if(emailEl) emailEl.textContent=email;
-  var paid=await moneraHasAccessHighSecurity();
-  var st=document.getElementById('infoStatus'); if(st){ st.textContent=paid?'✅ PAID - UNLOCKED':'🔒 LOCKED - Pay $19 to unlock'; st.style.color=paid?'#00ff88':'#ff6b6b'; }
-  var btn=document.getElementById('profileBtn'); if(btn){ btn.textContent=name.charAt(0).toUpperCase(); btn.classList.add('avatar-mode'); }
+function handleProfileBtn(){
+  var lu = getLocalUser();
+  if(lu && !localStorage.getItem('monera_logged_out')){ showProfileView(); return; }
+  openLogin();
 }
-async function logout(){ try{ if(supabaseClient) await supabaseClient.auth.signOut(); }catch(e){} try{ localStorage.setItem('monera_logged_out','1'); localStorage.removeItem('monera_user'); }catch(e){} hideProfileView(); goHome(); var btn=document.getElementById('profileBtn'); if(btn){ btn.textContent='Join Now'; btn.classList.remove('avatar-mode'); } }
+function showProfileView(){ closePopups(); closeMobileMenu(); document.getElementById('homeView').style.display='none'; document.getElementById('profileView').style.display='block'; window.scrollTo(0,0); if(typeof moneraLoadProfile === 'function') moneraLoadProfile(); }
+function hideProfileView(){ var pv=document.getElementById('profileView'); if(pv) pv.style.display='none'; var hv=document.getElementById('homeView'); if(hv) hv.style.display='block'; }
+function logout(){
+  if(typeof moneraLogout === 'function'){ moneraLogout(); return; }
+  try{ localStorage.setItem('monera_logged_out','1'); localStorage.removeItem('monera_user'); }catch(e){}
+  hideProfileView(); goHome();
+  var btn=document.getElementById('profileBtn'); if(btn){ btn.textContent='Join Now'; btn.classList.remove('avatar-mode'); }
+}
+async function handleResendConfirm(){
+  var email=document.getElementById('loginEmail').value.trim().toLowerCase();
+  if(!email){ alert('Enter your email first King 👑'); return; }
+  try{
+    var res = await supabaseClient.auth.resend({ type:'signup', email: email });
+    if(res.error){ alert(res.error.message); return; }
+    alert('Confirmation email sent King 👑 Check your Gmail + Spam!');
+  }catch(e){ alert('Failed King 👑 Try again.'); }
+}
 async function handleSignup(){
   var name=document.getElementById('signupName').value.trim();
   var email=document.getElementById('signupEmail').value.trim().toLowerCase();
   var password=document.getElementById('signupPassword').value;
   var err=document.getElementById('signupError');
   if(!name || !email || !password){ err.style.display='block'; err.textContent='Please fill all fields King 👑'; return; }
+  if(!email.includes('@')){ err.style.display='block'; err.textContent='Enter a valid email King 👑'; return; }
   if(password.length < 6){ err.style.display='block'; err.textContent='Password must be at least 6 characters King 👑'; return; }
   err.style.display='none';
-  saveLocalUser({name:name,email:email});
-  try{ localStorage.setItem('monera_pending_email', email); }catch(e){}
-  if(supabaseClient){
-    try{ await supabaseClient.auth.signUp({ email: email, password: password, options: { data: { full_name: name } } }); }catch(e){}
-  }
-  closePopups();
-  alert('Welcome King 👑 Account created! Now pay $19 to unlock all lessons.');
-  openPayment();
-  var pe=document.getElementById('payEmail'); if(pe) pe.value=email;
+  try{
+    if(!window.supabaseClient){ err.style.display='block'; err.textContent='Still loading King 👑 Wait 2 sec and try again.'; return; }
+    var res = await supabaseClient.auth.signUp({ email: email, password: password, options: { data: { full_name: name }, emailRedirectTo: window.location.origin + '/index.html' } });
+    if(res.error){ err.style.display='block'; err.textContent=res.error.message; return; }
+    try{ localStorage.setItem('monera_user', JSON.stringify({email:email, name:name})); localStorage.removeItem('monera_logged_out'); }catch(e){}
+    if(typeof moneraLockDeviceToAccount === 'function') await moneraLockDeviceToAccount();
+    try{
+      var all = moneraGetAllAccountsLocal();
+      all.push({ name:name, email:email, password:password, device_id: moneraGetDeviceIdLocal(), created: Date.now() });
+      moneraSaveAllAccountsLocal(all);
+    }catch(e){}
+    if(res.data && !res.data.session){ alert('Account created King 👑 Check your Gmail ( + Spam ) to confirm, then Login!'); closePopups(); openLogin(); document.getElementById('loginEmail').value=email; return; }
+    closePopups(); alert('Welcome King 👑 Account created! Private & Secure.');
+    window.location.href='lessons.html';
+  }catch(e){ err.style.display='block'; err.textContent='Signup failed King 👑 Try again.'; }
 }
 async function handleLogin(){
   var email=document.getElementById('loginEmail').value.trim().toLowerCase();
   var password=document.getElementById('loginPassword').value;
   var err=document.getElementById('loginError');
+  var resendWrap=document.getElementById('resendConfirmWrap');
+  if(resendWrap) resendWrap.style.display='none';
   if(!email || !password){ err.style.display='block'; err.textContent='Enter email + password King 👑'; return; }
-  var loggedIn=false;
-  if(supabaseClient){
-    try{ var res=await supabaseClient.auth.signInWithPassword({ email: email, password: password }); if(!res.error) loggedIn=true; else { err.style.display='block'; err.textContent='Login failed - check email/password King 👑'; return; } }catch(e){}
-  }
-  if(!loggedIn){ err.style.display='block'; err.textContent='Login failed King 👑'; return; }
-  saveLocalUser({email:email, name:''});
-  err.style.display='none'; closePopups();
-  if(await moneraHasAccessHighSecurity()){ alert('Welcome back King 👑 You are unlocked!'); window.location.href='lessons.html'; } else { alert('Welcome back King 👑 Pay $19 to unlock all lessons.'); openPayment(); var pe=document.getElementById('payEmail'); if(pe) pe.value=email; }
+  err.style.display='block'; err.textContent='Logging in...'; err.style.color='#ffca28';
+  try{
+    if(!window.supabaseClient){ err.style.color='#ff6b6b'; err.textContent='Still loading King 👑 Wait 2 sec.'; return; }
+    var res = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
+    if(res.error){
+      err.style.color='#ff6b6b'; err.style.display='block';
+      var msg = res.error.message || '';
+      if(msg.toLowerCase().includes('not confirmed') || msg.toLowerCase().includes('email not confirmed')){
+        err.textContent='Email not confirmed King 👑 Check your Gmail (+ Spam) - I resent it!';
+        if(resendWrap) resendWrap.style.display='block';
+        try{ await supabaseClient.auth.resend({ type:'signup', email: email }); }catch(e){}
+      } else {
+        err.textContent=msg;
+      }
+      return;
+    }
+    var nm = (res.data.user && res.data.user.user_metadata && res.data.user.user_metadata.full_name) ? res.data.user.user_metadata.full_name : '';
+    try{ localStorage.setItem('monera_user', JSON.stringify({email:email, name:nm})); localStorage.removeItem('monera_logged_out'); }catch(e){}
+    if(typeof moneraRequireLogin === 'function'){
+      var ok = await moneraRequireLogin(false);
+      if(!ok){ err.style.color='#ff6b6b'; err.style.display='block'; err.textContent='This account is already used on another phone. Private & Secure.'; await supabaseClient.auth.signOut(); return; }
+    }
+    if(typeof moneraLockDeviceToAccount === 'function') await moneraLockDeviceToAccount();
+    err.style.display='none'; closePopups();
+    updateHomeForLogin();
+    hideProfileView();
+    window.scrollTo({top:0, behavior:'smooth'});
+    alert('Welcome back King 👑 Verified!');
+  }catch(e){ err.style.color='#ff6b6b'; err.style.display='block'; err.textContent='Login failed King 👑 ' + (e.message||''); }
 }
+var moneraResetEmail = '';
 function openForgotPassword(){ closePopups(); var fe=document.getElementById('forgotEmail'); var le=document.getElementById('loginEmail'); if(fe && le) fe.value=le.value; var p=document.getElementById('forgotPopup'); if(p){ p.style.display='flex'; p.classList.add('show'); } }
 function closeForgotPopup(){ var p=document.getElementById('forgotPopup'); if(p){ p.style.display='none'; p.classList.remove('show'); } }
 function openResetPopup(){ closePopups(); var p=document.getElementById('resetPopup'); if(p){ p.style.display='flex'; p.classList.add('show'); } }
 function closeResetPopup(){ var p=document.getElementById('resetPopup'); if(p){ p.style.display='none'; p.classList.remove('show'); } }
-async function handleForgotPassword(){ var email=document.getElementById('forgotEmail').value.trim().toLowerCase(); var err=document.getElementById('forgotError'); var done=document.getElementById('forgotDone'); if(!email || !email.includes('@')){ err.style.display='block'; err.textContent='Enter a valid email King 👑'; return; } err.style.display='none'; if(supabaseClient){ try{ var res=await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/index.html' }); if(!res.error){ done.style.display='block'; return; } }catch(e){} } done.style.display='block'; done.textContent='✅ Check your email King 👑 Reset link sent! Check spam too.'; }
-async function handleResetPassword(){ var p1=document.getElementById('resetPassword').value; var p2=document.getElementById('resetPassword2').value; var err=document.getElementById('resetError'); var done=document.getElementById('resetDone'); if(!p1 || p1.length < 6){ err.style.display='block'; err.textContent='Password must be at least 6 characters King 👑'; return; } if(p1 !== p2){ err.style.display='block'; err.textContent='Passwords do not match King 👑'; return; } err.style.display='none'; if(supabaseClient){ try{ await supabaseClient.auth.updateUser({ password: p1 }); }catch(e){} } done.style.display='block'; setTimeout(function(){ closeResetPopup(); openLogin(); },1200); }
-if(supabaseClient){ try{ supabaseClient.auth.onAuthStateChange(function(event, session){ if(event==='PASSWORD_RECOVERY'){ openResetPopup(); } }); }catch(e){} }
-if(window.location.hash && window.location.hash.indexOf('type=recovery')!==-1){ setTimeout(openResetPopup,500); }
-async function checkMyAccessIndex(){
-  var emailEl=document.getElementById('payEmail');
-  var email = emailEl ? emailEl.value.trim().toLowerCase() : '';
-  if(!email || !email.includes('@')){ alert('Enter your email first King 👑'); return; }
-  try{ localStorage.setItem('monera_user', JSON.stringify({email: email, name:''})); localStorage.removeItem('monera_logged_out'); localStorage.setItem('monera_pending_email', email); }catch(e){}
-  var paid = await moneraHasAccessHighSecurity();
-  if(paid){ alert('Paid ✅ Welcome King 👑 Lessons unlocked!'); window.location.href='lessons.html'; }
-  else { alert('Not paid yet 🔒 Please complete checkout above first.'); }
+async function handleForgotPassword(){
+  var email=document.getElementById('forgotEmail').value.trim().toLowerCase();
+  var err=document.getElementById('forgotError'); var done=document.getElementById('forgotDone');
+  if(!email || !email.includes('@')){ err.style.display='block'; err.textContent='Enter a valid email King 👑'; return; }
+  try{
+    var res = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/index.html?reset=1' });
+    if(res.error){ err.style.display='block'; err.textContent=res.error.message; return; }
+    err.style.display='none'; done.textContent='✅ Check your email King 👑 Reset link sent!'; done.style.display='block';
+  }catch(e){ err.style.display='block'; err.textContent='Failed King 👑 Try again.'; }
 }
-function goToCardStep(){
-  var emailEl=document.getElementById('payEmail');
-  var email=emailEl?emailEl.value.trim().toLowerCase():'';
-  if(!email || !email.includes('@')){ var pe=document.getElementById('payError'); if(pe){ pe.textContent='Enter a valid email first King 👑'; pe.style.display='block'; } return; }
-  try{ localStorage.setItem('monera_pay_email', email); localStorage.setItem('monera_pending_email', email); localStorage.setItem('monera_user', JSON.stringify({email: email, name:''})); localStorage.removeItem('monera_logged_out'); }catch(e){}
-  var s1=document.getElementById('stepEmail'); if(s1) s1.style.display='none';
-  var s2=document.getElementById('stepCard'); if(s2) s2.style.display='block';
-  var err=document.getElementById('payError'); if(err){ err.textContent='Continue below King 👑 You unlock automatically after paying.'; err.style.display='block'; }
-  if(typeof syncAccountButton==='function') syncAccountButton();
+async function handleResetPassword(){
+  var p1=document.getElementById('resetPassword').value; var p2=document.getElementById('resetPassword2').value;
+  var err=document.getElementById('resetError'); var done=document.getElementById('resetDone');
+  if(!p1 || p1.length < 6){ err.style.display='block'; err.textContent='Password must be at least 6 characters King 👑'; return; }
+  if(p1 !== p2){ err.style.display='block'; err.textContent='Passwords do not match King 👑'; return; }
+  try{
+    var res = await supabaseClient.auth.updateUser({ password: p1 });
+    if(res.error){ err.style.display='block'; err.textContent=res.error.message; return; }
+    err.style.display='none'; done.style.display='block';
+    setTimeout(function(){ closeResetPopup(); openLogin(); }, 1200);
+  }catch(e){ err.style.display='block'; err.textContent='Failed King 👑'; }
 }
 function sendContact(){ var n=document.getElementById('contactName'); var e=document.getElementById('contactEmail'); var m=document.getElementById('contactMsg'); var name=n?n.value.trim():''; var email=e?e.value.trim():''; var msg=m?m.value.trim():''; if(!name || !email || !msg){ alert('Please fill Name, Email and Message King 👑'); return; } if(!email.includes('@')){ alert('Enter a valid email King 👑'); return; } window.location.href='mailto:monerakingofmoney@gmail.com?subject='+encodeURIComponent('MONERA Contact from '+name)+'&body='+encodeURIComponent(msg+'\n\nFrom: '+name+' ('+email+')'); var d=document.getElementById('contactDone'); if(d) d.style.display='block'; }
-var moneraTips=["A King does not wait for motivation. He moves, and motivation follows him.","Save first, spend what is left. Not spend first and save what is left.","Small money saved every day becomes big money. Consistency beats intensity.","Don't buy to impress people. Buy to build your future.","Your salary is a seed. Plant it, don't eat it all."];
+var moneraTips=[
+"Money loves speed. The faster you start, the faster it comes.",
+"You don't need a lot of money to start. You need to start to get a lot of money.",
+"Every dollar you waste on showing off is a dollar that could have worked for you.",
+"Rich is not what you earn. Rich is what you keep.",
+"If your money doesn't work while you sleep, you will work until you die.",
+"Don't work for money. Make money work for you.",
+"Your salary is someone else's plan for your life. Your business is your own plan.",
+"The poor buy things. The rich buy time.",
+"Fear of losing money keeps more people poor than losing money ever will.",
+"Money is a tool. A hammer can build a house or break a window. You decide.",
+"You will never get rich complaining about the price of things. Get rich and prices stop mattering.",
+"Save first, spend what's left. Not spend first, save what's left.",
+"If you can't manage $100, you can't manage $100,000.",
+"Money flows to people who solve problems, not to people who complain about problems.",
+"Your future is expensive. Start paying for it now.",
+"Broke is temporary. Poor is a mindset.",
+"Don't buy to impress people who don't even care about you.",
+"The best investment is in your brain. No one can steal it.",
+"A job gives you money to survive. A skill gives you money to live.",
+"Money doesn't sleep. So why are you?",
+"If you want money you never had, you must do things you never did.",
+"Discipline beats motivation. Motivation fades, discipline pays.",
+"Every rich person was once broke and embarrassed. They just didn't stop.",
+"Stop asking 'when will I be rich?' Start asking 'what can I sell today?'",
+"Money respects action, not wishes.",
+"You are one idea, one course, one customer away from changing your life.",
+"Don't wait for perfect. Perfect never comes. Start broke, start scared, just start.",
+"The money you want is in other people's problems. Solve one.",
+"Spend on assets, not on attention.",
+"One year of focus can change 10 years of your life.",
+"Money doesn't change who you are. It reveals who you already are. Build the character first.",
+"Nobody got rich by saving alone. They got rich by creating something people needed, then saving from that.",
+"Your bank account is a mirror of your habits, not your luck.",
+"If you can make $50 from your own idea, you can make $50,000. The first sale is the hardest, the rest is repetition.",
+"Don't say 'I can't afford it.' Say 'How can I afford it?' That one question changes your whole brain."
+];
 var tipIndex=0;
 var moneraDays=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
-function updateTipDots(){ var dots=document.getElementById('tipDots'); if(!dots) return; dots.innerHTML=moneraTips.map(function(_,i){ return '<span style="display:inline-block;width:'+(i===tipIndex?22:8)+'px;height:8px;border-radius:99px;background:'+(i===tipIndex?'#00ff88':'#3a3a3a')+';margin:0 3px;"></span>'; }).join(''); }
-function nextTip(){ tipIndex=(tipIndex+1)%moneraTips.length; var t=document.getElementById('tipText'); if(t) t.textContent=moneraTips[tipIndex]; var d=document.getElementById('tipDay'); if(d) d.textContent=moneraDays[new Date().getDay()]; updateTipDots(); }
-updateTipDots();
+var tipFading=false;
+function updateTipDots(){}
+function nextTip(){
+  if(tipFading) return;
+  var t=document.getElementById('tipText'); if(!t) return;
+  tipFading=true;
+  t.classList.add('tip-fading');
+  setTimeout(function(){
+    tipIndex=(tipIndex+1)%moneraTips.length;
+    t.textContent=moneraTips[tipIndex];
+    var d=document.getElementById('tipDay'); if(d) d.textContent=moneraDays[new Date().getDay()];
+    t.classList.remove('tip-fading');
+    setTimeout(function(){ tipFading=false; }, 380);
+  }, 350);
+}
 function openAdLink(){ goToContact(); }
 function nextAd(){ goToContact(); }
-function lockSite(){ moneraShowLock(); }
+
+// ===== MONERA ADS - LIVE BUT NO FAKE ADVERTS =====
+// Only real MONERA is live. Other slots are nicely UNAVAILABLE.
+var moneraAds=[
+  {title:"Money Mastery 101", sub:"All Lessons • Login To Enter", tag:"PRIVATE", img:"https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=800&q=80", btn:"Enter Monéra →", action:"lessons"},
+  {title:"Advert Space • Available Soon", sub:"Adverts Currently Unavailable • Opening Soon", tag:"COMING SOON", img:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80", btn:"Be The First →", action:"contact"},
+  {title:"Advert Space • Available Soon", sub:"Adverts Currently Unavailable • Opening Soon", tag:"COMING SOON", img:"https://images.unsplash.com/photo-1557838923-2985c318be48?w=800&q=80", btn:"Be The First →", action:"contact"},
+  {title:"MONERA 👑", sub:"Where Money Is Born • LIVE Now", tag:"LIVE", img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&q=80", btn:"Enter Monéra →", action:"lessons"}
+];
+var adIndex=0;
+var adTimer=null;
+function handleAdClick(e){
+  if(e && e.target && e.target.classList && e.target.classList.contains('ad-dot')) return;
+  var ad = moneraAds[adIndex];
+  if(!ad) return;
+  if(ad.action === 'lessons') goToLessonsLocked(e);
+  else goToContact();
+}
+function showAd(i){
+  adIndex = ((i % moneraAds.length) + moneraAds.length) % moneraAds.length;
+  var ad = moneraAds[adIndex];
+  var card = document.getElementById('adCard');
+  if(!card || !ad) return;
+  card.classList.add('ad-fading');
+  setTimeout(function(){
+    document.getElementById('adCardImg').src = ad.img;
+    document.getElementById('adCardTitle').textContent = ad.title;
+    document.getElementById('adCardSub').textContent = ad.sub;
+    document.getElementById('adCardTag').textContent = ad.tag;
+    document.getElementById('adCardBtn').textContent = ad.btn;
+    document.getElementById('adDots').innerHTML = moneraAds.map(function(_,idx){
+      return '<div class="ad-dot '+(idx===adIndex?'active':'')+'" onclick="event.stopPropagation(); stopAdTimer(); showAd('+idx+'); startAdTimer();"></div>';
+    }).join('');
+    card.classList.remove('ad-fading');
+    var bar = document.getElementById('adProgress');
+    if(bar){ bar.style.transition='none'; bar.style.width='0%'; setTimeout(function(){ bar.style.transition='width 5s linear'; bar.style.width='100%'; }, 60); }
+  }, 400);
+}
+function startAdTimer(){ stopAdTimer(); adTimer = setInterval(function(){ showAd(adIndex+1); }, 5000); }
+function stopAdTimer(){ if(adTimer) clearInterval(adTimer); }
+function updateHomeForLogin(){
+  var u = getLocalUser();
+  var logged = !!(u && !localStorage.getItem('monera_logged_out'));
+  document.body.classList.toggle('logged-in', logged);
+  if(logged){
+    var n = document.getElementById('welcomeName');
+    if(n) n.textContent = (u.name || 'King') + ' 👑';
+    var btn = document.getElementById('profileBtn');
+    if(btn){ btn.textContent=(u.name||'K').charAt(0).toUpperCase(); btn.classList.add('avatar-mode'); }
+  } else {
+    var btn2 = document.getElementById('profileBtn');
+    if(btn2){ btn2.textContent='Join Now'; btn2.classList.remove('avatar-mode'); }
+  }
+}
 document.addEventListener('DOMContentLoaded', function(){
   var pt=document.getElementById('pageTransition'); if(pt){ setTimeout(function(){ pt.classList.add('hide'); setTimeout(function(){ pt.style.display='none'; },600); },900); }
   var d=document.getElementById('tipDay'); if(d) d.textContent=moneraDays[new Date().getDay()];
+  updateHomeForLogin();
+  showAd(0); startAdTimer();
   try{
     var params=new URLSearchParams(window.location.search);
-    if(params.get('paid')==='success'){
-      var b=document.getElementById('paidBanner'); if(b) b.classList.add('show');
-      setTimeout(function(){ window.location.href='lessons.html'; }, 1800);
+    if(params.get('need_login')==='1'){ setTimeout(openLogin, 800); }
+    if(params.get('reset')==='1'){ setTimeout(openResetPopup, 800); }
+  }catch(e){}
+  try{
+    var u = getLocalUser();
+    if(u && !localStorage.getItem('monera_logged_out')){
+      var btn=document.getElementById('profileBtn'); if(btn){ btn.textContent=(u.name||'K').charAt(0).toUpperCase(); btn.classList.add('avatar-mode'); }
     }
   }catch(e){}
 });
-window.addEventListener('click', function(e){ ['signupPopup','loginPopup','forgotPopup','resetPopup','paymentPopup'].forEach(function(id){ var el=document.getElementById(id); if(el && e.target===el) closePopups(); }); });
+window.addEventListener('click', function(e){ ['signupPopup','loginPopup','forgotPopup','resetPopup'].forEach(function(id){ var el=document.getElementById(id); if(el && e.target===el) closePopups(); }); });
 </script>
 </body>
 </html>

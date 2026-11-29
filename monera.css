@@ -40,10 +40,10 @@ button,input,textarea{font-family:'Outfit',sans-serif}
 .logo-text{font-family:'Cinzel',serif;font-weight:800;color:#fff}
 .logo .crown{width:22px;height:22px}
 
-/* ===== 3. NAV ===== */
-nav{display:flex;justify-content:space-between;align-items:center;padding:14px 30px;background:rgba(17,17,22,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.1);flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:100}
-.links{display:flex;gap:26px;color:#ccc;font-size:14px;font-weight:600}
-.links span{cursor:pointer;position:relative;padding-bottom:5px}
+/* ===== 3. NAV - FIXED FOR 7 LINKS: Home Courses Why Trust About Contact Terms Privacy ===== */
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(17,17,22,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.1);flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:100}
+.links{display:flex;gap:18px;color:#ccc;font-size:13px;font-weight:600;flex-wrap:wrap;align-items:center}
+.links span{cursor:pointer;position:relative;padding-bottom:5px;white-space:nowrap}
 .links span::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:#fff;transition:width .3s;border-radius:2px}
 .links span:hover{color:#fff}
 .links span:hover::after{width:100%}
@@ -97,7 +97,8 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:14px 3
 .terms-box{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:30px;max-width:700px;margin:0 auto;color:#ccc;line-height:1.8;font-size:14px;text-align:left}
 
 /* ===== 7. FOOTER ===== */
-.footer-links span{cursor:pointer}
+.footer-links{line-height:1.9}
+.footer-links span{cursor:pointer;white-space:nowrap}
 .footer-links span:hover{color:#fff}
 
 /* ===== 8. POPUPS + PAY ===== */
@@ -147,6 +148,10 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:14px 3
 .king-pop-btn{width:100%;padding:14px;border:none;border-radius:999px;background:#fff;color:#6d28d9;font-weight:900;font-size:15px;cursor:pointer}
 
 /* ===== 11. PHONE ===== */
+@media(max-width:1100px){
+  .links{gap:14px;font-size:12px}
+  nav{padding:12px 16px}
+}
 @media(max-width:900px){
   .links{display:none}
   #menuBtn{display:block}

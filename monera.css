@@ -4,6 +4,7 @@
    NO CROWN - NO LOADING BAR - JUST FADE + SLIDE
    CARD = NEW ENJOYABLE KING CARD - LIFT + POP + GOLD GLOW
    FONT = Cinzel + Outfit - As in your index.html
+   + TABS UPDATE - SHORT HOME - NO LONG SCROLL
    ================================================== */
 
 /* ===== 0. VIDEO STYLE - CSS VIEW TRANSITIONS - THE VIDEO YOU SENT ===== */
@@ -314,7 +315,6 @@ nav .join, button.join{
   box-shadow:0 4px 14px rgba(0,0,0,.35) !important;
 }
 nav .join:hover, button.join:hover{ transform:translateY(-2px) !important; }
-/* ===== JOIN NOW BUTTON - BEST STYLE ONLY ===== */
 button.join{
   background: #fff !important;
   color: #000 !important;
@@ -340,3 +340,13 @@ button.join:hover{
 button.join:active{
   transform: scale(.96) !important;
 }
+
+/* ===== 16. TABS - SHORT HOME - NEW ===== */
+.tab-page{display:none !important;}
+.tab-page.active{display:block !important;animation:tabFade .35s ease;}
+@keyframes tabFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.links span.active-tab{color:#ffca28 !important;}
+.links span.active-tab::after{width:100% !important;background:#ffca28 !important;}
+#freeBanner{transition:opacity .8s ease, max-height .8s ease, padding .8s ease !important;overflow:hidden !important;}
+#freeBanner.hide-banner{opacity:0 !important;max-height:0 !important;padding-top:0 !important;padding-bottom:0 !important;}
+#adminBox{position:relative;z-index:90;}

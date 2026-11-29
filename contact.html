@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Us | MONÉRA</title>
+<meta name="description" content="Contact MONÉRA. Have a question about money, lessons, or adverts? Talk to us, we reply fast." />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#fff;color:#111;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
+  .top-bar{display:flex;justify-content:space-between;max-width:680px;margin:0 auto 14px}
+  .top-bar button{background:none;border:none;color:#111;font-size:15px;font-weight:700;cursor:pointer}
+  .wrap{max-width:680px;margin:0 auto;background:#fff;border:1px solid #eee;border-radius:14px;padding:26px 20px}
+  .kicker{color:#b89a2e;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
+  h1{font-size:28px;line-height:1.1;font-weight:900;margin-bottom:8px}
+  .sub{color:#777;font-size:15px;line-height:1.6;margin-bottom:20px}
+  h2{font-size:19px;margin:22px 0 10px}
+  p,li{color:#444;font-size:16px;line-height:1.7;margin-bottom:12px}
+  ul{margin-left:18px;margin-bottom:14px}
+  a{color:#111;font-weight:700}
+  .box{background:#fff8e1;border:1px solid #f0d98a;border-radius:12px;padding:16px;margin:16px 0}
+  .box p{margin-bottom:6px;color:#111}
+  input,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #ddd;background:#fff;color:#111;font-size:16px;font-family:'Outfit',sans-serif;margin-bottom:12px;outline:none}
+  input:focus,textarea:focus{border-color:#111}
+  textarea{resize:vertical;min-height:120px}
+  .btn{display:block;text-align:center;background:#111;color:#fff;text-decoration:none;padding:15px 20px;border-radius:999px;font-weight:900;margin-top:6px;border:none;width:100%;cursor:pointer;font-size:16px;font-family:'Outfit',sans-serif}
+  .btn2{display:block;text-align:center;background:#f1f1f1;color:#111;text-decoration:none;padding:14px 20px;border-radius:999px;font-weight:800;margin-top:10px}
+  .email-box{background:#111;color:#fff;border-radius:12px;padding:18px;text-align:center;margin:16px 0}
+  .email-box p{color:#ccc;font-size:14px;margin-bottom:6px}
+  .email-box a{color:#fff;font-size:18px;word-break:break-all}
+  .footer{text-align:center;color:#999;font-size:13px;margin-top:22px;line-height:1.6}
+  .success{display:none;background:#e8fff1;border:1px solid #00c853;border-radius:12px;padding:14px;text-align:center;color:#0a7a3a;font-weight:700;margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <button onclick="window.location.href='index.html'">← Home</button>
+  <button onclick="window.location.href='lessons.html'">Lessons</button>
+</div>
+
+<div class="wrap">
+  <div class="kicker">MONÉRA • FINANCIAL EDUCATION</div>
+  <h1>📩 Contact Us</h1>
+  <p class="sub">Have a question? Talk to us, we reply fast. Ask about lessons, your account, or adverts.</p>
+
+  <div class="box">
+    <p><b>We reply to every real message.</b> If you want a new lesson, tell us what you want to learn. If you want to advertise, tell us about your business.</p>
+  </div>
+
+  <div class="email-box">
+    <p>📧 Email us directly</p>
+    <a href="mailto:monerakingofmoney@gmail.com">monerakingofmoney@gmail.com</a>
+    <p style="margin-top:10px;margin-bottom:0;">Tap the email to open your email app</p>
+  </div>
+
+  <h2>Send a Message</h2>
+  <p id="contactDone" class="success">✅ Opening your email app... Message ready to send to MONÉRA 👑</p>
+
+  <input id="contactName" type="text" placeholder="Your Name" />
+  <input id="contactEmail" type="email" placeholder="Your Email" />
+  <input id="contactSubject" type="text" placeholder="Subject (e.g. Lesson Request, Advert, Account Help)" />
+  <textarea id="contactMsg" placeholder="Your Message... Tell us how we can help you King 👑"></textarea>
+
+  <button class="btn" onclick="sendContact()">Send Message →</button>
+  <p style="text-align:center;color:#999;font-size:13px;margin-top:10px;">Free forever. No spam. Only help.</p>
+
+  <h2>What Can You Contact Us About?</h2>
+  <ul>
+    <li><b>Lessons:</b> Request a new lesson, or tell us a lesson was confusing.</li>
+    <li><b>Account:</b> Login problems, password reset, or delete my account.</li>
+    <li><b>Adverts:</b> Want to advertise your real business on MONÉRA? Tell us about it.</li>
+    <li><b>Privacy:</b> Ask about your data, or ask us to delete it. See our <a href="privacy.html">Privacy Policy</a>.</li>
+    <li><b>Terms:</b> Questions about our rules. See our <a href="terms.html">Terms and Conditions</a>.</li>
+  </ul>
+
+  <h2>How Fast Do We Reply?</h2>
+  <p>We try to reply within 1-2 days. If you don't see a reply, check your Spam folder — sometimes Gmail hides us there.</p>
+
+  <a class="btn" href="index.html">Back Home 👑</a>
+  <a class="btn2" href="lessons.html">Go To Lessons →</a>
+  <a class="btn2" href="terms.html">Read Terms →</a>
+  <a class="btn2" href="privacy.html">Read Privacy Policy →</a>
+
+  <p class="footer">MONÉRA • Financial Education<br/>Learn. Earn. Grow.<br/><br/>Home • Lessons • Terms • Privacy Policy • Contact<br/>© 2026 Monéra. All rights reserved.</p>
+</div>
+
+<script>
+function sendContact(){
+  var n=document.getElementById('contactName');
+  var e=document.getElementById('contactEmail');
+  var s=document.getElementById('contactSubject');
+  var m=document.getElementById('contactMsg');
+  var name=n?n.value.trim():'';
+  var email=e?e.value.trim():'';
+  var subject=s?s.value.trim():'MONERA Contact';
+  var msg=m?m.value.trim():'';
+  if(!name || !email || !msg){ alert('Please fill Name, Email and Message King 👑'); return; }
+  if(!email.includes('@')){ alert('Enter a valid email King 👑'); return; }
+  window.location.href='mailto:monerakingofmoney@gmail.com?subject='+encodeURIComponent('MONERA - ' + subject + ' from ' + name)+'&body='+encodeURIComponent(msg+'\n\nFrom: '+name+' ('+email+')');
+  var d=document.getElementById('contactDone');
+  if(d) d.style.display='block';
+}
+</script>
+
+</body>
+</html>

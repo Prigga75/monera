@@ -37,14 +37,28 @@
   #adCard{margin-left:auto !important;transform:translateX(24px) !important;}
   #moneraAd{text-align:center !important;padding-right:20px !important;}
   #moneraAd #adBox{margin-left:auto !important;margin-right:auto !important;max-width:560px;transform:none !important;text-align:left;}
-  /* LIVE BADGE */
   .live-dot{display:inline-block;width:8px;height:8px;background:#00ff88;border-radius:50%;margin-right:6px;box-shadow:0 0 0 0 rgba(0,255,136,.7);animation:pulse 1.8s infinite;}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,255,136,.6)}70%{box-shadow:0 0 0 8px rgba(0,255,136,0)}100%{box-shadow:0 0 0 0 rgba(0,255,136,0)}}
-  /* UNAVAILABLE AD STYLE */
   .unavailable-box{border:1px dashed #ffca28 !important;background:linear-gradient(180deg,#1c1a10,#111) !important;}
+  .free-banner{background:linear-gradient(90deg,#ffca28,#ffe27a,#ffca28);color:#000;text-align:center;padding:14px 16px;font-weight:900;font-size:15px;line-height:1.4;transition:opacity .8s ease, max-height .8s ease, padding .8s ease;overflow:hidden;max-height:100px;}
+  .free-banner.hide-banner{opacity:0;max-height:0 !important;padding-top:0 !important;padding-bottom:0 !important;}
+  .free-banner small{display:block;font-weight:700;font-size:12px;margin-top:2px;}
+  .trust-box{max-width:680px;margin:0 auto;background:#111;border:1px solid #2a2a2a;border-radius:16px;padding:26px 20px;text-align:left;}
+  .trust-box h3{color:#ffca28;font-size:20px;margin-bottom:10px;}
+  .trust-box p{color:#d1d5db;line-height:1.7;font-size:15px;margin-bottom:12px;}
+  .trust-box b{color:#fff;}
+  .notify-box{max-width:560px;margin:0 auto;background:linear-gradient(180deg,#1c1a10,#111);border:1px solid #ffca28;border-radius:16px;padding:24px 20px;}
+  .notify-box input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #333;background:#000;color:#fff;font-size:15px;margin:12px 0 10px;outline:none;}
+  /* ===== TABS - SHORT HOME ===== */
+  .tab-page{display:none;}
+  .tab-page.active{display:block;animation:tabFade .35s ease;}
+  @keyframes tabFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  nav .links span.active-tab{color:#ffca28 !important;}
+  nav .links span{cursor:pointer;}
   @media(max-width:768px){
     .hero{gap:20px !important;}
     #adCard{transform:none !important;margin-left:0 !important;}
+    .free-banner{font-size:14px;}
   }
 </style>
 </head>
@@ -54,21 +68,31 @@
 <nav>
 <div class="logo" onclick="goHome()" style="cursor:pointer"><span class="logo-text">MONÉRA</span> <svg class="crown" viewBox="0 0 24 24" fill="currentColor"><path d="M2 18h20l-2-9-5 4-3-7-3 7-5-4-2 9zm2 2h16v2H4v-2z"/></svg></div>
 <div class="links">
-<span onclick="goHome()">Home</span>
-<span onclick="goToLessonsLocked(event)">Courses</span>
-<span onclick="goToContact()">Contact</span>
-<span onclick="goToTerms()">Terms</span>
+<span id="nav-home" class="active-tab" onclick="showTab('home')">Home</span>
+<span id="nav-courses" onclick="showTab('courses')">Courses</span>
+<span id="nav-trust" onclick="showTab('trust')">Why Trust</span>
+<span id="nav-contact" onclick="showTab('contact')">Contact</span>
+<span id="nav-terms" onclick="showTab('terms')">Terms</span>
 </div>
 <button id="profileBtn" onclick="handleProfileBtn()">Join Now</button>
 <button id="menuBtn" onclick="toggleMobileMenu()">☰</button>
 </nav>
 <div id="mobileMenu">
-<span onclick="goHome(); closeMobileMenu();">Home</span>
-<span onclick="goToLessonsLocked(event); closeMobileMenu();">Courses</span>
-<span onclick="goToContact(); closeMobileMenu();">Contact</span>
-<span onclick="goToTerms(); closeMobileMenu();">Terms</span>
+<span onclick="showTab('home'); closeMobileMenu();">Home</span>
+<span onclick="showTab('courses'); closeMobileMenu();">Courses</span>
+<span onclick="showTab('trust'); closeMobileMenu();">Why Trust</span>
+<span onclick="showTab('contact'); closeMobileMenu();">Contact</span>
+<span onclick="showTab('terms'); closeMobileMenu();">Terms</span>
 <span onclick="goToLessonsLocked(event); closeMobileMenu();" style="color:#ffca28;">👑 Enter Monéra</span>
 </div>
+<!-- ADMIN ONLY - Only YOU see this -->
+<div id="adminBox" style="display:none; background:#ffca28; color:#000; text-align:center; padding:12px 14px; font-weight:900; font-size:14px;">
+  👑 ADMIN KING — <span id="adminCount">0</span> people waiting for updates
+  <button onclick="adminSendUpdate()" style="background:#000; color:#ffca28; border:none; padding:10px 16px; border-radius:999px; font-weight:900; margin-left:10px; cursor:pointer; font-size:13px;">📩 Send New Lesson Alert →</button>
+</div>
+
+<!-- ===== TAB: HOME - SHORT ===== -->
+<div id="tab-home" class="tab-page active">
 <header class="hero" id="home">
   <div id="guestHero">
     <div class="hero-text">
@@ -77,7 +101,7 @@
       <p>Learn how to make money, save it, grow it, and build wealth — step by step, in simple language. Your new era starts here.</p>
       <div class="hero-stats">
         <div><b>👑</b><small>All Lessons</small></div>
-        <div><b>🔒</b><small>Members Only</small></div>
+        <div><b>📖</b><small>Free Lessons</small></div>
         <div><b>🛡️</b><small>Private & Secure</small></div>
       </div>
       <button class="play" onclick="goToLessonsLocked(event)">▶ Enter Monéra</button>
@@ -105,7 +129,7 @@
         <b style="font-size:17px;" id="adCardTitle">Money Mastery 101</b>
         <span class="tag" id="adCardTag">PRIVATE</span>
       </div>
-      <small style="color:#aaa;" id="adCardSub">All Lessons • Login To Enter</small>
+      <small style="color:#aaa;" id="adCardSub">All Lessons • Free To Read</small>
       <button class="play" style="width:100%;margin-top:12px;" id="adCardBtn">Enter Monéra →</button>
       <div class="ad-progress"><div class="ad-progress-fill" id="adProgress"></div></div>
       <div class="ad-dots" id="adDots"></div>
@@ -113,7 +137,8 @@
     </div>
   </div>
 </header>
-<div style="text-align:center; padding: 50px 20px;" id="dailyTip">
+<div class="free-banner" id="freeBanner">👑 MONÉRA IS 100% FREE — YOU PAY NOTHING<small>Free website • Free lessons • Free skills • No hidden payment</small></div>
+<div style="text-align:center; padding: 40px 20px 10px;" id="dailyTip">
 <h2 style="font-size:30px; font-weight:800;">👑 Daily <span style="color:#00ff88;">Motivation</span></h2>
 <p style="color:#aaa; margin:10px 0 25px;">One word of advice every day = A stronger King 👑</p>
 <div class="tip-box" id="tipBox" onclick="nextTip()">
@@ -125,7 +150,7 @@
 <p class="tip-sub">Tap the box for next advice 👑</p>
 </div>
 </div>
-<div style="text-align:center; padding: 20px 20px 50px;" id="moneraAd">
+<div style="text-align:center; padding: 20px 20px 40px;" id="moneraAd">
 <h2 style="font-size:30px; font-weight:800;">👑 <span style="color:#ffca28;">For Kings</span> <span style="font-size:12px; background:#00ff88; color:#000; padding:4px 10px; border-radius:99px; vertical-align:middle;">● LIVE</span></h2>
 <p style="color:#aaa; margin:10px 0 25px;">Real businesses. Real Kings 👑</p>
 <div class="tip-box unavailable-box" id="adBox" style="cursor:default;">
@@ -135,11 +160,62 @@
 </div>
 <p class="tip-text" id="adText">No adverts yet King 👑 This space is open.</p>
 <p class="tip-sub" id="adBiz">Adverts are currently unavailable — we are opening spaces for real businesses soon. Be the first.</p>
-<button class="tip-btn" id="adBtn" onclick="goToContact()">Be The First Advertiser →</button>
+<button class="tip-btn" id="adBtn" onclick="showTab('contact')">Be The First Advertiser →</button>
 <div style="text-align:center; margin-top:12px; font-size:11px; color:#777;">Ad spaces • Currently Unavailable • Opening Soon</div>
-<div id="adDots"></div>
 </div>
 </div>
+<div style="text-align:center; padding: 0 20px 20px;">
+<button class="play" onclick="showTab('trust')">Why Trust MONÉRA? →</button>
+<button class="ghost" onclick="showTab('contact')">Contact Us →</button>
+</div>
+</div>
+
+<!-- ===== TAB: COURSES ===== -->
+<div id="tab-courses" class="tab-page">
+<div style="text-align:center; padding: 50px 20px;">
+<h2 style="font-size:30px; font-weight:800;">👑 Your <span style="color:#ffca28;">Courses</span></h2>
+<p style="color:#aaa; margin:10px 0 25px;">20 lessons to build financial confidence. 100% FREE.</p>
+<div class="trust-box" style="text-align:center;">
+<div style="font-size:40px;">📖</div>
+<h3 style="text-align:center;">Start Learning Today</h3>
+<p style="text-align:center;">Money • Mindset • Business • Sales • Trading • Habits</p>
+<button class="play" style="width:100%;" onclick="goToLessonsLocked(event)">▶ Enter Monéra — See All Lessons →</button>
+<button class="ghost" style="width:100%; margin-top:10px;" onclick="showTab('trust')">Why Trust MONÉRA? →</button>
+</div>
+</div>
+</div>
+
+<!-- ===== TAB: WHY TRUST ===== -->
+<div id="tab-trust" class="tab-page">
+<div style="text-align:center; padding: 50px 20px 10px;" id="whyTrust">
+<h2 style="font-size:30px; font-weight:800;">Why Trust <span style="color:#ffca28;">MONÉRA?</span></h2>
+<p style="color:#aaa; margin:10px 0 25px;">Believe the one who gives you free information 👑</p>
+<div class="trust-box">
+<h3>MONÉRA Is Here To Save You 👑</h3>
+<p>On the internet, many people say <b>"Pay me and I will teach you how to make money."</b> They are not teaching you. They want your money. They will never tell you the full truth, because if you know the truth, you will stop paying them. They want to keep you there.</p>
+<p><b>MONÉRA is different.</b> MONÉRA is a free website. You don't pay anything. But the information inside MONÉRA is high value. We give you the skills for free, because we want you to understand money — not to take your money.</p>
+<p>People on the internet lose a lot of money. People get depressed. Because some people take advantage of them. <b>MONÉRA is here to stop that.</b> Follow MONÉRA, because MONÉRA is here to save you.</p>
+<p style="color:#00ff88;font-weight:800;margin-bottom:0;">✅ 100% Free &nbsp; • &nbsp; ✅ No Payment &nbsp; • &nbsp; ✅ Real Skills &nbsp; • &nbsp; ✅ We Want You To Win</p>
+</div>
+<div style="margin-top:18px;"><button class="play" onclick="goToLessonsLocked(event)">▶ Start Learning For Free →</button> <button class="ghost" onclick="openSignup()">Create Free Account →</button></div>
+</div>
+<div style="text-align:center; padding: 40px 20px 20px;" id="notifySection">
+<h2 style="font-size:26px; font-weight:800;">🔔 Get New Lessons First</h2>
+<p style="color:#aaa; margin:10px 0 20px;">Sign in so we can send you a message when we update MONÉRA.</p>
+<div class="notify-box">
+<div style="font-size:28px;">👑</div>
+<h3 style="color:#ffca28;margin:8px 0;">Never Miss An Update</h3>
+<p style="color:#aaa;font-size:14px;line-height:1.6;">When a new lesson drops, we will notify you. Create your free account — we send new lesson alerts to your email.</p>
+<input id="notifyEmail" type="email" placeholder="Your email for new lesson alerts" />
+<button class="play" style="width:100%;" onclick="handleNotifySignup()">Notify Me On New Lessons →</button>
+<p id="notifyDone" style="display:none;color:#00ff88;font-size:13px;margin-top:10px;font-weight:700;">✅ Done King 👑 You will get a message when we update MONÉRA!</p>
+<p style="color:#888;font-size:12px;margin-top:10px;">Free forever. No spam. Only new lessons.</p>
+</div>
+</div>
+</div>
+
+<!-- ===== TAB: CONTACT ===== -->
+<div id="tab-contact" class="tab-page">
 <div style="text-align:center; padding: 50px 20px;" id="contact">
 <h2 style="font-size:30px; font-weight:800;">📩 Contact Us</h2>
 <p style="color:#aaa; margin:10px 0 25px;">Have a question? Talk to us, we reply fast.</p>
@@ -152,13 +228,17 @@
 <p style="color:#888; font-size:13px; margin-top:12px;">📧 <a href="mailto:monerakingofmoney@gmail.com" style="color:#00ff88;text-decoration:none;font-weight:700;">monerakingofmoney@gmail.com</a></p>
 </div>
 </div>
+</div>
+
+<!-- ===== TAB: TERMS ===== -->
+<div id="tab-terms" class="tab-page">
 <div style="text-align:center; padding: 50px 20px;" id="terms">
 <h2 style="font-size:30px; font-weight:800;">📜 Terms and Conditions</h2>
 <p style="color:#aaa; margin:10px 0 25px;">Please read before you join MONÉRA</p>
 <div class="terms-box">
 <b style="color:#ffca28;">1. Welcome to MONÉRA</b><br />By joining MONÉRA, you agree to these terms. MONÉRA is a learning website that teaches money, saving, and business in simple language.<br /><br />
 <b style="color:#ffca28;">2. Your Account - Private & Secure</b><br />You must give true information when you sign up. Keep your password safe. You are responsible for your account. One account belongs to ONE person only. Do NOT share your password. Your account is locked to ONE device. If you share it, the other device will be blocked. Log out on your old phone before logging in on a new phone.<br /><br />
-<b style="color:#ffca28;">3. Login Required</b><br />You must sign in to access MONÉRA. No guest access. No account = No lessons. If you are not logged in, you will be sent to the login page.<br /><br />
+<b style="color:#ffca28;">3. Free Lessons For Everyone</b><br />All lessons on MONÉRA are free to read for everyone, no account needed. Creating an account is optional - it only saves your profile and progress. You can read lessons as a guest. When you create an account, you agree to receive new lesson update messages from MONÉRA.<br /><br />
 <b style="color:#ffca28;">4. Learning Only</b><br />Our lessons are for learning only. We do not promise you will make a certain amount of money. Your results depend on your work.<br /><br />
 <b style="color:#ffca28;">5. Respect</b><br />Be kind in the community. No hate, no spam, no cheating, no account sharing. We can remove accounts that break the rules.<br /><br />
 <b style="color:#ffca28;">6. Adverts</b><br />Advert spaces on MONÉRA are currently unavailable. When we open them, only real verified businesses will be shown.<br /><br />
@@ -166,20 +246,23 @@
 <span style="color:#888; font-size:12px;">Last updated: 2026 • © MONÉRA. All rights reserved.</span>
 </div>
 </div>
+</div>
+
 <div style="text-align:center; padding: 40px; color: #888;">
 <h3 style="color:#ffca28; font-size:24px; font-weight:800;">MONÉRA 👑</h3>
-<p>Where Money Is Born</p>
-<p class="footer-links" style="margin-top:10px; font-size:13px;"><span onclick="goHome()">Home</span> • <span onclick="goToLessonsLocked(event)">Courses</span> • <span onclick="goToContact()">Contact</span> • <span onclick="goToTerms()">Terms</span></p>
+<p>Where Money Is Born • 100% FREE</p>
+<p class="footer-links" style="margin-top:10px; font-size:13px;"><span onclick="showTab('home')">Home</span> • <span onclick="showTab('courses')">Courses</span> • <span onclick="showTab('trust')">Why Trust</span> • <span onclick="showTab('contact')">Contact</span> • <span onclick="showTab('terms')">Terms</span></p>
 <p style="margin-top:10px; font-size:12px;">© 2026 Monéra. All rights reserved.</p>
 </div>
 <div id="signupPopup" class="popup">
 <div class="popup-box">
 <span class="close" onclick="closePopups()">✕</span>
 <h2 style="color:#ffca28;">Join MONÉRA 👑</h2>
-<p style="color:#aaa; font-size:14px;">Create your private account</p>
+<p style="color:#aaa; font-size:14px;">Create your private account • 100% FREE</p>
 <input id="signupName" type="text" placeholder="Your Name" />
 <input id="signupEmail" type="email" placeholder="Email" />
 <input id="signupPassword" type="password" placeholder="Password" />
+<label style="display:flex;gap:8px;align-items:flex-start;color:#aaa;font-size:12px;text-align:left;margin:6px 0;"><input id="notifyCheck" type="checkbox" checked style="width:16px;height:16px;margin-top:2px;"> <span>Yes, send me a message when MONÉRA adds a new lesson 👑</span></label>
 <p id="signupError" style="color:#ff6b6b;font-size:13px;display:none;"></p>
 <button class="play" onclick="handleSignup()">Create Account →</button>
 <p style="color:#888; font-size:12px; margin-top:10px;">Already have account? <span style="color:#ffca28; cursor:pointer;" onclick="openLogin()">Login</span></p>
@@ -189,7 +272,7 @@
 <div class="popup-box">
 <span class="close" onclick="closePopups()">✕</span>
 <h2 style="color:#ffca28;">Welcome Back 👑</h2>
-<p style="color:#aaa; font-size:13px;">Login required to enter MONÉRA</p>
+<p style="color:#aaa; font-size:13px;">Login is optional - lessons are free for everyone 👑</p>
 <input id="loginEmail" type="email" placeholder="Email" />
 <input id="loginPassword" type="password" placeholder="Password" />
 <p id="loginError" style="color:#ff6b6b;font-size:13px;display:none;"></p>
@@ -262,18 +345,68 @@ function moneraGetDeviceIdLocal(){
     return id;
   }catch(e){ return 'dev_unknown'; }
 }
+// ADMIN ONLY
+function isMoneraAdmin(){
+  try{ var u = getLocalUser(); if(!u || !u.email) return false; return u.email.toLowerCase() === 'monerakingofmoney@gmail.com'; }catch(e){ return false; }
+}
+function showAdminBox(){
+  if(!isMoneraAdmin()) return;
+  var box = document.getElementById('adminBox'); if(box) box.style.display = 'block';
+  try{ var list = JSON.parse(localStorage.getItem('monera_notify_list')||'[]'); var c = document.getElementById('adminCount'); if(c) c.textContent = list.length; }catch(e){}
+}
+function adminSendUpdate(){
+  if(!isMoneraAdmin()){ alert('Only Admin King can do this 👑'); return; }
+  var name = prompt('What is the NEW lesson name King?');
+  if(!name) return;
+  moneraNotifyNewLesson(name);
+}
+function moneraSaveNotifyEmail(email, name){
+  try{
+    var list = JSON.parse(localStorage.getItem('monera_notify_list')||'[]');
+    if(!list.find(function(x){return x.email===email;})) list.push({email:email, name:name||'', date:Date.now(), notify:true});
+    localStorage.setItem('monera_notify_list', JSON.stringify(list));
+    if(window.supabaseClient){ window.supabaseClient.from('monera_notify').upsert({email:email, name:name||'', notify:true}).then(function(){}).catch(function(){}); }
+  }catch(e){}
+}
+function handleNotifySignup(){
+  var inp=document.getElementById('notifyEmail'); var email=inp?inp.value.trim().toLowerCase():'';
+  if(!email || !email.includes('@')){ alert('Enter a valid email King 👑'); return; }
+  moneraSaveNotifyEmail(email,'');
+  var d=document.getElementById('notifyDone'); if(d) d.style.display='block';
+  alert('Done King 👑 You will get a message when MONÉRA updates!');
+  setTimeout(function(){ openSignup(); var se=document.getElementById('signupEmail'); if(se) se.value=email; }, 600);
+}
+function moneraNotifyNewLesson(lessonName){
+  try{
+    var list = JSON.parse(localStorage.getItem('monera_notify_list')||'[]');
+    if(!list.length){ alert('No notify emails yet King.'); return; }
+    var emails = list.map(function(x){return x.email;}).join(',');
+    var subject = 'New Lesson On MONÉRA 👑 - ' + (lessonName||'');
+    var body = 'King 👑 New lesson is live on MONÉRA: ' + (lessonName||'') + '\n\nMONÉRA is 100% FREE. Go learn it now: ' + window.location.origin + '/lessons.html\n\n- MONÉRA, Where Money Is Born';
+    window.location.href = 'mailto:' + emails + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }catch(e){}
+}
+// ===== TABS SYSTEM =====
+function showTab(name){
+  closeMobileMenu(); closePopups(); hideProfileView();
+  var tabs = ['home','courses','trust','contact','terms'];
+  tabs.forEach(function(t){
+    var el = document.getElementById('tab-'+t);
+    if(el) el.classList.toggle('active', t===name);
+    var nav = document.getElementById('nav-'+t);
+    if(nav) nav.classList.toggle('active-tab', t===name);
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
 async function goToLessonsLocked(e){
   if(e){ e.preventDefault(); if(e.stopPropagation) e.stopPropagation(); }
   closeMobileMenu();
-  if(typeof moneraRequireLogin === 'function'){
-    var ok = await moneraRequireLogin(true);
-    if(!ok) return;
-  }
   window.location.href='lessons.html';
 }
-function goHome(){ closeMobileMenu(); closePopups(); hideProfileView(); var el=document.getElementById('home'); if(el){ el.scrollIntoView({behavior:'smooth'}); window.scrollTo({top:0,behavior:'smooth'}); } }
-function goToContact(){ closeMobileMenu(); closePopups(); hideProfileView(); var el=document.getElementById('contact'); if(el) el.scrollIntoView({behavior:'smooth'}); }
-function goToTerms(){ closeMobileMenu(); closePopups(); hideProfileView(); var el=document.getElementById('terms'); if(el) el.scrollIntoView({behavior:'smooth'}); }
+function goHome(){ showTab('home'); }
+function goToContact(){ showTab('contact'); }
+function goToTerms(){ showTab('terms'); }
+function goToTrust(){ showTab('trust'); }
 function toggleMobileMenu(){ var m=document.getElementById('mobileMenu'); if(!m) return; m.style.display=(m.style.display==='block'?'none':'block'); }
 function closeMobileMenu(){ var m=document.getElementById('mobileMenu'); if(m) m.style.display='none'; }
 function closePopups(){ ['signupPopup','loginPopup','forgotPopup','resetPopup'].forEach(function(id){ var el=document.getElementById(id); if(el){ el.classList.remove('show'); el.style.display='none'; } }); }
@@ -312,6 +445,7 @@ async function handleSignup(){
   err.style.display='none';
   try{
     if(!window.supabaseClient){ err.style.display='block'; err.textContent='Still loading King 👑 Wait 2 sec and try again.'; return; }
+    var notifyOn = document.getElementById('notifyCheck'); if(!notifyOn || notifyOn.checked) moneraSaveNotifyEmail(email, name);
     var res = await supabaseClient.auth.signUp({ email: email, password: password, options: { data: { full_name: name }, emailRedirectTo: window.location.origin + '/index.html' } });
     if(res.error){ err.style.display='block'; err.textContent=res.error.message; return; }
     try{ localStorage.setItem('monera_user', JSON.stringify({email:email, name:name})); localStorage.removeItem('monera_logged_out'); }catch(e){}
@@ -321,8 +455,8 @@ async function handleSignup(){
       all.push({ name:name, email:email, password:password, device_id: moneraGetDeviceIdLocal(), created: Date.now() });
       moneraSaveAllAccountsLocal(all);
     }catch(e){}
-    if(res.data && !res.data.session){ alert('Account created King 👑 Check your Gmail ( + Spam ) to confirm, then Login!'); closePopups(); openLogin(); document.getElementById('loginEmail').value=email; return; }
-    closePopups(); alert('Welcome King 👑 Account created! Private & Secure.');
+    if(res.data && !res.data.session){ alert('Account created King 👑 Check your Gmail ( + Spam ) to confirm, then Login! You will get new lesson alerts!'); closePopups(); openLogin(); document.getElementById('loginEmail').value=email; return; }
+    closePopups(); alert('Welcome King 👑 Account created! Private & Secure. You will get new lesson alerts!');
     window.location.href='lessons.html';
   }catch(e){ err.style.display='block'; err.textContent='Signup failed King 👑 Try again.'; }
 }
@@ -447,11 +581,8 @@ function nextTip(){
 }
 function openAdLink(){ goToContact(); }
 function nextAd(){ goToContact(); }
-
-// ===== MONERA ADS - LIVE BUT NO FAKE ADVERTS =====
-// Only real MONERA is live. Other slots are nicely UNAVAILABLE.
 var moneraAds=[
-  {title:"Money Mastery 101", sub:"All Lessons • Login To Enter", tag:"PRIVATE", img:"https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=800&q=80", btn:"Enter Monéra →", action:"lessons"},
+  {title:"Money Mastery 101", sub:"All Lessons • Free To Read", tag:"PRIVATE", img:"https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=800&q=80", btn:"Enter Monéra →", action:"lessons"},
   {title:"Advert Space • Available Soon", sub:"Adverts Currently Unavailable • Opening Soon", tag:"COMING SOON", img:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80", btn:"Be The First →", action:"contact"},
   {title:"Advert Space • Available Soon", sub:"Adverts Currently Unavailable • Opening Soon", tag:"COMING SOON", img:"https://images.unsplash.com/photo-1557838923-2985c318be48?w=800&q=80", btn:"Be The First →", action:"contact"},
   {title:"MONERA 👑", sub:"Where Money Is Born • LIVE Now", tag:"LIVE", img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&q=80", btn:"Enter Monéra →", action:"lessons"}
@@ -500,12 +631,16 @@ function updateHomeForLogin(){
     var btn2 = document.getElementById('profileBtn');
     if(btn2){ btn2.textContent='Join Now'; btn2.classList.remove('avatar-mode'); }
   }
+  showAdminBox();
 }
 document.addEventListener('DOMContentLoaded', function(){
   var pt=document.getElementById('pageTransition'); if(pt){ setTimeout(function(){ pt.classList.add('hide'); setTimeout(function(){ pt.style.display='none'; },600); },900); }
   var d=document.getElementById('tipDay'); if(d) d.textContent=moneraDays[new Date().getDay()];
   updateHomeForLogin();
+  showAdminBox();
   showAd(0); startAdTimer();
+  // FREE banner disappears after 15 sec
+  setTimeout(function(){ var b=document.getElementById('freeBanner'); if(b){ b.classList.add('hide-banner'); setTimeout(function(){ b.style.display='none'; }, 900); } }, 15000);
   try{
     var params=new URLSearchParams(window.location.search);
     if(params.get('need_login')==='1'){ setTimeout(openLogin, 800); }

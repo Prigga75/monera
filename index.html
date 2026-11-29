@@ -66,8 +66,10 @@
 <span id="nav-home" class="active-tab" onclick="showTab('home')">Home</span>
 <span id="nav-courses" onclick="showTab('courses')">Courses</span>
 <span id="nav-trust" onclick="showTab('trust')">Why Trust</span>
-<span id="nav-contact" onclick="showTab('contact')">Contact</span>
-<span id="nav-terms" onclick="showTab('terms')">Terms</span>
+<span onclick="window.location.href='about.html'">About</span>
+<span onclick="window.location.href='contact.html'">Contact</span>
+<span onclick="window.location.href='terms.html'">Terms</span>
+<span onclick="window.location.href='privacy.html'">Privacy</span>
 </div>
 <button id="profileBtn" onclick="handleProfileBtn()">Join Now</button>
 <button id="menuBtn" onclick="toggleMobileMenu()">☰</button>
@@ -76,8 +78,10 @@
 <span onclick="showTab('home'); closeMobileMenu();">Home</span>
 <span onclick="showTab('courses'); closeMobileMenu();">Courses</span>
 <span onclick="showTab('trust'); closeMobileMenu();">Why Trust</span>
-<span onclick="showTab('contact'); closeMobileMenu();">Contact</span>
-<span onclick="showTab('terms'); closeMobileMenu();">Terms</span>
+<span onclick="window.location.href='about.html'; closeMobileMenu();">About Us</span>
+<span onclick="window.location.href='contact.html'; closeMobileMenu();">Contact</span>
+<span onclick="window.location.href='terms.html'; closeMobileMenu();">Terms</span>
+<span onclick="window.location.href='privacy.html'; closeMobileMenu();">Privacy Policy</span>
 <span onclick="goToLessonsLocked(event); closeMobileMenu();" style="color:#ffffff;">👑 Enter Monéra</span>
 </div>
 <div id="adminBox" style="display:none; background:#ffffff; color:#000; text-align:center; padding:12px 14px; font-weight:900; font-size:14px;">
@@ -151,13 +155,13 @@
 </div>
 <p class="tip-text" id="adText">No adverts yet King 👑 This space is open.</p>
 <p class="tip-sub" id="adBiz">Adverts are currently unavailable — we are opening spaces for real businesses soon. Be the first.</p>
-<button class="tip-btn" id="adBtn" onclick="showTab('contact')">Be The First Advertiser →</button>
+<button class="tip-btn" id="adBtn" onclick="window.location.href='contact.html'">Be The First Advertiser →</button>
 <div style="text-align:center; margin-top:12px; font-size:11px; color:#777;">Ad spaces • Currently Unavailable • Opening Soon</div>
 </div>
 </div>
 <div style="text-align:center; padding: 0 20px 20px;">
 <button class="play" onclick="showTab('trust')">Why Trust MONÉRA? →</button>
-<button class="ghost" onclick="showTab('contact')">Contact Us →</button>
+<button class="ghost" onclick="window.location.href='contact.html'">Contact Us →</button>
 </div>
 </div>
 <div id="tab-courses" class="tab-page">
@@ -184,7 +188,7 @@
 <p>People on the internet lose a lot of money. People get depressed. Because some people take advantage of them. <b>MONÉRA is here to stop that.</b> Follow MONÉRA, because MONÉRA is here to save you.</p>
 <p style="color:#00ff88;font-weight:800;margin-bottom:0;">✅ 100% Free &nbsp; • &nbsp; ✅ No Payment &nbsp; • &nbsp; ✅ Real Skills &nbsp; • &nbsp; ✅ We Want You To Win</p>
 </div>
-<div style="margin-top:18px;"><button class="play" onclick="goToLessonsLocked(event)">▶ Start Learning For Free →</button> <button class="ghost" onclick="openSignup()">Create Free Account →</button></div>
+<div style="margin-top:18px;"><button class="play" onclick="goToLessonsLocked(event)">▶ Start Learning For Free →</button> <button class="ghost" onclick="openSignup()">Create Free Account →</button> <button class="ghost" onclick="window.location.href='about.html'" style="margin-top:10px;">About MONÉRA →</button></div>
 </div>
 <div style="text-align:center; padding: 40px 20px 20px;" id="notifySection">
 <h2 style="font-size:26px; font-weight:800;">🔔 Get New Lessons First</h2>
@@ -205,11 +209,9 @@
 <h2 style="font-size:30px; font-weight:800;">📩 Contact Us</h2>
 <p style="color:#aaa; margin:10px 0 25px;">Have a question? Talk to us, we reply fast.</p>
 <div class="contact-box">
-<input id="contactName" type="text" placeholder="Your Name" />
-<input id="contactEmail" type="email" placeholder="Your Email" />
-<textarea id="contactMsg" rows="4" placeholder="Your Message..."></textarea>
-<button class="play" style="width:100%;" onclick="sendContact()">Send Message →</button>
-<p id="contactDone" style="display:none; color:#00ff88; font-size:13px; margin-top:12px; font-weight:700;">✅ Opening your email app... Message ready to send to MONÉRA 👑</p>
+<p style="color:#fff; line-height:1.7;">Our full Contact page is now on a separate page for Google AdSense. Click below to contact us.</p>
+<button class="play" style="width:100%; margin-top:12px;" onclick="window.location.href='contact.html'">Go To Contact Page →</button>
+<button class="ghost" style="width:100%; margin-top:10px;" onclick="window.location.href='privacy.html'">Read Privacy Policy →</button>
 <p style="color:#888; font-size:13px; margin-top:12px;">📧 <a href="mailto:monerakingofmoney@gmail.com" style="color:#00ff88;text-decoration:none;font-weight:700;">monerakingofmoney@gmail.com</a></p>
 </div>
 </div>
@@ -219,21 +221,16 @@
 <h2 style="font-size:30px; font-weight:800;">📜 Terms and Conditions</h2>
 <p style="color:#aaa; margin:10px 0 25px;">Please read before you join MONÉRA</p>
 <div class="terms-box">
-<b style="color:#ffffff;">1. Welcome to MONÉRA</b><br />By joining MONÉRA, you agree to these terms. MONÉRA is a learning website that teaches money, saving, and business in simple language.<br /><br />
-<b style="color:#ffffff;">2. Your Account - Private & Secure</b><br />You must give true information when you sign up. Keep your password safe. You are responsible for your account. One account belongs to ONE person only. Do NOT share your password. Your account is locked to ONE device. If you share it, the other device will be blocked. Log out on your old phone before logging in on a new phone.<br /><br />
-<b style="color:#ffffff;">3. Free Lessons For Everyone</b><br />All lessons on MONÉRA are free to read for everyone, no account needed. Creating an account is optional - it only saves your profile and progress. You can read lessons as a guest. When you create an account, you agree to receive new lesson update messages from MONÉRA.<br /><br />
-<b style="color:#ffffff;">4. Learning Only</b><br />Our lessons are for learning only. We do not promise you will make a certain amount of money. Your results depend on your work.<br /><br />
-<b style="color:#ffffff;">5. Respect</b><br />Be kind in the community. No hate, no spam, no cheating, no account sharing. We can remove accounts that break the rules.<br /><br />
-<b style="color:#ffffff;">6. Adverts</b><br />Advert spaces on MONÉRA are currently unavailable. When we open them, only real verified businesses will be shown.<br /><br />
-<b style="color:#ffffff;">7. Contact</b><br />If you have any question, contact us at monerakingofmoney@gmail.com<br /><br />
-<span style="color:#888; font-size:12px;">Last updated: 2026 • © MONÉRA. All rights reserved.</span>
+<p style="color:#fff; line-height:1.7;">Our full Terms are now on a separate page for Google AdSense. Click below to read them.</p>
+<button class="play" style="width:100%; margin-top:12px;" onclick="window.location.href='terms.html'">Read Full Terms →</button>
+<button class="ghost" style="width:100%; margin-top:10px;" onclick="window.location.href='privacy.html'">Read Privacy Policy →</button>
 </div>
 </div>
 </div>
 <div style="text-align:center; padding: 40px; color: #888;">
 <h3 style="color:#ffffff; font-size:24px; font-weight:800;">MONÉRA 👑</h3>
 <p>Where Money Is Born • 100% FREE</p>
-<p class="footer-links" style="margin-top:10px; font-size:13px;"><span onclick="showTab('home')">Home</span> • <span onclick="showTab('courses')">Courses</span> • <span onclick="showTab('trust')">Why Trust</span> • <span onclick="showTab('contact')">Contact</span> • <span onclick="showTab('terms')">Terms</span></p>
+<p class="footer-links" style="margin-top:10px; font-size:13px;"><span onclick="showTab('home')">Home</span> • <span onclick="showTab('courses')">Courses</span> • <span onclick="showTab('trust')">Why Trust</span> • <span onclick="window.location.href='about.html'">About</span> • <span onclick="window.location.href='contact.html'">Contact</span> • <span onclick="window.location.href='terms.html'">Terms</span> • <span onclick="window.location.href='privacy.html'">Privacy Policy</span></p>
 <p style="margin-top:10px; font-size:12px;">© 2026 Monéra. All rights reserved.</p>
 </div>
 <div id="signupPopup" class="popup">
@@ -384,8 +381,8 @@ async function goToLessonsLocked(e){
   window.location.href='lessons.html';
 }
 function goHome(){ showTab('home'); }
-function goToContact(){ showTab('contact'); }
-function goToTerms(){ showTab('terms'); }
+function goToContact(){ window.location.href='contact.html'; }
+function goToTerms(){ window.location.href='terms.html'; }
 function goToTrust(){ showTab('trust'); }
 function toggleMobileMenu(){ var m=document.getElementById('mobileMenu'); if(!m) return; m.style.display=(m.style.display==='block'?'none':'block'); }
 function closeMobileMenu(){ var m=document.getElementById('mobileMenu'); if(m) m.style.display='none'; }

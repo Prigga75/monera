@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Money Will Always Be Relevant | MONÉRA</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#000;color:#fff;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
+  .top-bar{display:flex;justify-content:space-between;max-width:600px;margin:0 auto 14px}
+  .top-bar button{background:none;border:none;color:#e8c97a;font-size:15px;font-weight:700;cursor:pointer}
+  .lesson-head{text-align:center;margin-bottom:6px}
+  .lesson-head h1{font-size:19px;letter-spacing:1px}
+  .lesson-head h1 span{color:#e8c97a}
+  .lesson-meta{text-align:center;color:#888;font-size:12px;margin-bottom:18px}
+  .progress-bar{max-width:600px;margin:0 auto 6px;height:4px;background:#222;border-radius:99px;overflow:hidden}
+  .progress-fill{height:100%;background:#e8c97a;width:11%;transition:width .6s ease}
+  .progress-text{text-align:center;color:#888;font-size:12px;margin-bottom:18px}
+  .stage{max-width:600px;margin:0 auto;position:relative;min-height:440px}
+  .card{background:#0d0d0d;border:1px solid #1a1a1a;border-radius:14px;padding:24px 20px;cursor:pointer;position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px) scale(.98);transition:opacity .6s ease, transform .6s ease, box-shadow .6s ease}
+  .card.active{position:relative;opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .card-head b{color:#e8c97a;font-size:14px;letter-spacing:1px;font-weight:800}
+  .card-head span{color:#888;font-size:12px;letter-spacing:1px}
+  .topic{color:#e8c97a;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:10px}
+  .card h2{font-size:34px;line-height:1.05;font-weight:900;text-transform:uppercase;margin-bottom:16px}
+  .card p.desc{color:#cfcfcf;font-size:16px;line-height:1.6;margin-bottom:22px}
+  .remember{color:#e8c97a;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
+  .remember-text{font-size:17px;line-height:1.55;font-weight:700;margin-bottom:20px}
+  .card-foot{border-top:1px solid #1f1f1f;padding-top:12px;color:#e8c97a;font-size:10px;letter-spacing:1.5px;font-weight:700}
+  .card.clicked{box-shadow:0 0 0 2px #e8c97a, 0 0 60px rgba(232,201,122,.65), 0 0 120px rgba(232,201,122,.35) !important;transform:scale(1.02) !important}
+  .card.fading-out{opacity:0 !important;transform:translateY(-20px) scale(.98) !important;box-shadow:0 0 80px rgba(232,201,122,.85) !important}
+  .tap-hint{text-align:center;color:#888;font-size:13px;margin-top:18px}
+  .done{background:#0d0d0d;border:1px solid #e8c97a;border-radius:14px;padding:30px 20px;text-align:center;display:none;max-width:600px;margin:0 auto}
+  .done.show{display:block}
+  .done button{background:#e8c97a;color:#000;border:none;padding:14px 20px;border-radius:999px;font-weight:900;width:100%;cursor:pointer;margin-top:10px}
+  .done button.secondary{background:#222;color:#fff}
+  #lockOverlay{display:none;position:fixed;inset:0;background:#000;z-index:9999;align-items:center;justify-content:center;text-align:center;padding:20px;}
+  #lockOverlay.show{display:flex;}
+</style>
+</head>
+<body>
+
+<div id="lockOverlay">
+  <div>
+    <div style="font-size:48px;">🔒</div>
+    <h2 style="margin:12px 0;">MONÉRA IS LOCKED</h2>
+    <p style="color:#aaa;line-height:1.6;">Login first King 👑 Members only.</p>
+    <button onclick="window.location.href='index.html?need_login=1'" style="background:#ffca28;color:#000;border:none;padding:14px 24px;border-radius:999px;font-weight:900;cursor:pointer;margin-top:16px;width:100%;">Login To Unlock 👑</button>
+    <button onclick="window.location.href='index.html'" style="background:#fff;color:#000;border:none;padding:14px 24px;border-radius:999px;font-weight:800;cursor:pointer;margin-top:10px;width:100%;">Back Home</button>
+  </div>
+</div>
+
+<div class="top-bar">
+  <button onclick="window.location.href='lessons.html'">← Back</button>
+  <button onclick="window.location.href='index.html'">Home</button>
+</div>
+
+<div class="lesson-head"><h1>MONÉRA — <span>MONEY WILL ALWAYS BE RELEVANT</span></h1></div>
+<p class="lesson-meta">9 cards • Money Will Always Be Relevant</p>
+<div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+<p class="progress-text" id="pText">Card 1 of 9 — Tap card for next 👑</p>
+
+<div class="stage" id="stage">
+
+  <div class="card active">
+    <div class="card-head"><b>MONÉRA</b><span>01 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Money Will Always Be Relevant</h2>
+    <p class="desc">Money will never stop being needed.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Money will always be relevant.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>MONÉRA</b><span>02 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Everyone Found Money</h2>
+    <p class="desc">Everyone alive today found money already here.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">No one was born before money. We all met money here.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>MONÉRA</b><span>03 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Nobody Can Cancel Money</h2>
+    <p class="desc">No one can tell you money will become useless in the next few years.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Do not believe it. Money is not going anywhere.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>MONÉRA</b><span>04 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Your Grandkids Will Need Money</h2>
+    <p class="desc">Even your grandkids will find money relevant.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Money will outlive all of us.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>MONÉRA</b><span>05 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Paper May Change</h2>
+    <p class="desc">Paper money may disappear one day. That is okay.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">The form can change. The need for money will not.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>MONÉRA</b><span>06 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Trading Will Never Die</h2>
+    <p class="desc">We all need to trade. We cannot make everything on our own.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Trading is the most important. Where there is trading, there is money.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>MONÉRA</b><span>07 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>AI Is Not Here To Save You</h2>
+    <p class="desc">AI is not here to save you. The people who built it want the market.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">AI is a business. The makers are chasing money, just like everyone else.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>MONÉRA</b><span>08 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Everyone Has A Strategy</h2>
+    <p class="desc">Everyone is here for themselves. Everyone has their own strategy to make money.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">You must have your own strategy too.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>MONÉRA</b><span>09 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Don't Follow The Crowd</h2>
+    <p class="desc">Do not follow the crowd when someone says money will not be relevant.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Money will always be relevant. Stand on that.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+</div>
+
+<div class="done" id="doneBox">
+  <div style="font-size:40px">👑</div>
+  <h2 style="margin:10px 0">Lesson Complete</h2>
+  <p style="color:#aaa;line-height:1.6;margin-bottom:10px">You finished all 9 cards King.</p>
+  <button onclick="window.location.href='lessons.html'">Done - Back To Lessons →</button>
+  <button class="secondary" onclick="restart()">Replay Lesson ↺</button>
+</div>
+
+<p class="tap-hint" id="tapHint">Tap card to continue →</p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="monera.js"></script>
+<script>
+  var supabaseClient = null;
+  try{
+    supabaseClient = window.supabase.createClient('https://lssnzaokwxwnybqyinqt.supabase.co','sb_publishable_HcHsbZ8CQiRtVp3pHtZ-Gg_eRJXyaHv');
+    window.supabaseClient = supabaseClient;
+  }catch(e){}
+</script>
+<script>
+const cards=document.querySelectorAll('.card');
+let current=0,busy=false;
+function upd(){document.getElementById('fill').style.width=((current+1)/cards.length*100)+'%';document.getElementById('pText').textContent='Card '+(current+1)+' of '+cards.length+' — Tap card for next 👑';}
+upd();
+function show(i){cards.forEach((c,idx)=>{c.classList.remove('active','clicked','fading-out');if(idx===i)c.classList.add('active');});}
+function restart(){document.getElementById('doneBox').classList.remove('show');document.getElementById('tapHint').style.display='block';document.getElementById('stage').style.display='block';current=0;show(0);upd();}
+cards.forEach(card=>{
+  card.addEventListener('click',()=>{
+    if(busy)return;busy=true;
+    card.classList.add('clicked');
+    setTimeout(()=>{
+      card.classList.remove('clicked');
+      card.classList.add('fading-out');
+      setTimeout(()=>{
+        card.classList.remove('fading-out','active');
+        if(current+1<cards.length){current++;show(current);upd();busy=false;}
+        else{document.getElementById('stage').style.display='none';document.getElementById('tapHint').style.display='none';document.getElementById('doneBox').classList.add('show');document.getElementById('fill').style.width='100%';document.getElementById('pText').textContent='Lesson Complete 👑';busy=false;}
+        window.scrollTo({top:0,behavior:'smooth'});
+      },600);
+    },350);
+  });
+});
+(async function(){
+  var overlay = document.getElementById('lockOverlay');
+  try{
+    if(typeof moneraCanAccessLesson === 'function'){
+      var ok = await moneraCanAccessLesson();
+      if(!ok){
+        if(overlay) overlay.classList.add('show');
+        setTimeout(function(){ window.location.href='index.html?need_login=1'; }, 1800);
+        return;
+      }
+      if(overlay) overlay.classList.remove('show');
+    } else {
+      if(overlay) overlay.classList.add('show');
+      setTimeout(function(){ window.location.href='index.html?need_login=1'; }, 1800);
+    }
+  }catch(e){
+    if(overlay) overlay.classList.add('show');
+  }
+})();
+</script>
+</body>
+</html>

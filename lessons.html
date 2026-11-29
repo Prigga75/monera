@@ -33,8 +33,6 @@
   .glass-card .glass-btn-row button{flex:1 !important;background:#ffffff !important;color:#000 !important;font-weight:800 !important;border:none !important;border-radius:999px !important;font-size:12px !important;padding:11px 10px !important;box-shadow:none !important;white-space:nowrap !important;cursor:pointer !important;}
   .glass-card .glass-icons{flex-shrink:0 !important;font-size:12px !important;color:#888 !important;}
   .t1,.t2,.t3,.t4,.t5,.t6,.t7,.t8,.t9,.t10,.t11,.t12,.t13,.t14,.t15,.t16{background:none !important;}
-  #freeBanner{transition:opacity .8s ease, max-height .8s ease, padding .8s ease; overflow:hidden;}
-  #freeBanner.hide-banner{opacity:0; max-height:0 !important; padding-top:0 !important; padding-bottom:0 !important;}
   .search-wrap{max-width:600px;margin:18px auto 4px auto;padding:0 2px;display:flex;align-items:center;gap:0;}
   .search-box{flex:1;display:flex;background:#111;border:2px solid #ffffff;border-radius:999px;overflow:hidden;}
   .search-box input{flex:1;background:transparent;border:none;outline:none;color:#fff;padding:13px 18px;font-size:15px;font-family:Outfit,sans-serif;}
@@ -58,7 +56,6 @@
   👑 ADMIN KING — <span id="adminCount">0</span> people waiting for updates
   <button onclick="adminSendUpdate()" style="background:#000; color:#fff; border:none; padding:10px 16px; border-radius:999px; font-weight:900; margin-left:10px; cursor:pointer; font-size:13px;">📩 Send New Lesson Alert →</button>
 </div>
-<div id="freeBanner" style="background:linear-gradient(90deg,#ffffff,#e8e8e8,#ffffff); color:#000; text-align:center; padding:10px 14px; font-weight:900; font-size:13px; max-height:60px;">👑 MONÉRA IS 100% FREE — YOU PAY NOTHING • Free lessons • No hidden payment</div>
 <div class="wrap">
 <h1>Your Learning Path</h1>
 <p class="sub">Master money management — step by step.<br>20 lessons to build financial confidence.</p>
@@ -186,10 +183,6 @@ function showMotivation(){ document.getElementById('motText').textContent = motT
 function closeMotivation(){ document.getElementById('motivationPopup').classList.remove('show'); }
 function nextMotivation(){ motIndex = (motIndex + 1) % motTips.length; document.getElementById('motText').textContent = motTips[motIndex]; }
 document.addEventListener('DOMContentLoaded', async function(){
-  setTimeout(function(){
-    var b = document.getElementById('freeBanner');
-    if(b){ b.classList.add('hide-banner'); setTimeout(function(){ b.style.display='none'; }, 900); }
-  }, 15000);
   try{
     var grid = document.getElementById('lessonsGrid') || document.querySelector('.grid');
     if(grid){

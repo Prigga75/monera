@@ -217,10 +217,15 @@ async function moneraLogout(){
 }
 if(typeof window !== 'undefined') window.moneraLogout = moneraLogout;
 function showTab(name){
+  // FIXED: About / Contact / Terms / Privacy are now separate pages for AdSense
+  if(name === 'contact'){ window.location.href = 'contact.html'; return; }
+  if(name === 'terms'){ window.location.href = 'terms.html'; return; }
+  if(name === 'about'){ window.location.href = 'about.html'; return; }
+  if(name === 'privacy'){ window.location.href = 'privacy.html'; return; }
   try{
     if(typeof closeMobileMenu === 'function') closeMobileMenu();
     if(typeof closePopups === 'function') closePopups();
-    var tabs = ['home','courses','trust','contact','terms'];
+    var tabs = ['home','courses','trust'];
     var found = false;
     tabs.forEach(function(t){
       var el = document.getElementById('tab-'+t);
@@ -241,25 +246,28 @@ function goHome(){
   if(document.getElementById('tab-home')){ showTab('home'); return; }
   var el=document.getElementById('home'); if(el) el.scrollIntoView({behavior:'smooth'}); else window.location.href='index.html';
 }
-function goToContact(){
-  if(document.getElementById('tab-contact')){ showTab('contact'); return; }
-  var el=document.getElementById('contact'); if(el) el.scrollIntoView({behavior:'smooth'}); else window.location.href='index.html#contact';
-}
-function goToTerms(){
-  if(document.getElementById('tab-terms')){ showTab('terms'); return; }
-  var el=document.getElementById('terms'); if(el) el.scrollIntoView({behavior:'smooth'}); else window.location.href='index.html#terms';
-}
+function goToContact(){ window.location.href='contact.html'; }
+function goToTerms(){ window.location.href='terms.html'; }
+function goToAbout(){ window.location.href='about.html'; }
+function goToPrivacy(){ window.location.href='privacy.html'; }
 function goToTrust(){
   if(document.getElementById('tab-trust')){ showTab('trust'); return; }
   window.location.href='index.html';
 }
-if(typeof window !== 'undefined'){ window.showTab = showTab; window.goHome = goHome; window.goToContact = goToContact; window.goToTerms = goToTerms; window.goToTrust = goToTrust; }
+if(typeof window !== 'undefined'){ window.showTab = showTab; window.goHome = goHome; window.goToContact = goToContact; window.goToTerms = goToTerms; window.goToAbout = goToAbout; window.goToPrivacy = goToPrivacy; window.goToTrust = goToTrust; }
 function closePopups(){ ['signupPopup','loginPopup','forgotPopup','resetPopup'].forEach(function(id){ var el=document.getElementById(id); if(el){ el.classList.remove('show'); el.style.display='none'; } }); }
 function openSignup(){ closePopups(); var el=document.getElementById('signupPopup'); if(el){ el.classList.add('show'); el.style.display='flex'; } }
 function openLogin(){ closePopups(); var el=document.getElementById('loginPopup'); if(el){ el.classList.add('show'); el.style.display='flex'; } }
 function openPayment(){ return; }
 function goBackFromPayment(){ closePopups(); }
-function sendContact(){ var n=document.getElementById('contactName'); var e=document.getElementById('contactEmail'); var m=document.getElementById('contactMsg'); var name=n?n.value:''; var email=e?e.value:''; var msg=m?m.value:''; window.location.href='mailto:monerakingofmoney@gmail.com?subject=MONERA Contact from '+encodeURIComponent(name)+'&body='+encodeURIComponent(msg+'\n\nFrom: '+name+' ('+email+')'); var d=document.getElementById('contactDone'); if(d) d.style.display='block'; }
+function sendContact(){
+  var n=document.getElementById('contactName'); var e=document.getElementById('contactEmail'); var m=document.getElementById('contactMsg');
+  var name=n?n.value.trim():''; var email=e?e.value.trim():''; var msg=m?m.value.trim():'';
+  if(!name || !email || !msg){ alert('Please fill Name, Email and Message King 👑'); return; }
+  if(!email.includes('@')){ alert('Enter a valid email King 👑'); return; }
+  window.location.href='mailto:monerakingofmoney@gmail.com?subject='+encodeURIComponent('MONERA Contact from '+name)+'&body='+encodeURIComponent(msg+'\n\nFrom: '+name+' ('+email+')');
+  var d=document.getElementById('contactDone'); if(d) d.style.display='block';
+}
 var moneraTips=[
 "Money loves speed. The faster you start, the faster it comes.",
 "You don't need a lot of money to start. You need to start to get a lot of money.",

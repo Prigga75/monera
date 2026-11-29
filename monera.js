@@ -1,4 +1,4 @@
-// ===== MONERA.JS - FIXED PUBLIC - NEW SUPABASE - TABS READY =====
+// ===== MONERA.JS - FIXED PUBLIC - NEW SUPABASE - TABS READY - WHITE + NO BANNER =====
 // Lessons are PUBLIC - Login ONLY for Profile, never for reading
 
 var MONERA_SUPABASE_URL = 'https://lssnzaokwxwnybqyinqt.supabase.co';
@@ -55,8 +55,6 @@ function moneraFindAccount(email){
   for(var i=0;i<all.length;i++){ if((all[i].email||'').toLowerCase().trim() === email) return all[i]; }
   return null;
 }
-
-// ===== NEW: MONERA NOTIFY SYSTEM - 100% FREE UPDATES =====
 function moneraGetNotifyList(){
   try{ var raw = localStorage.getItem('monera_notify_list'); if(!raw) return []; var a = JSON.parse(raw); return Array.isArray(a) ? a : []; }catch(e){ return []; }
 }
@@ -96,8 +94,6 @@ function moneraNotifyNewLesson(lessonName){
     window.location.href = 'mailto:' + emails + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }catch(e){ alert('Failed to open email King.'); }
 }
-
-// ===== NEW: ADMIN ONLY - Only YOU see admin box =====
 function isMoneraAdmin(){
   try{
     var u = getMoneraUser();
@@ -130,7 +126,6 @@ if(typeof window !== 'undefined'){
   window.showAdminBox = showAdminBox;
   window.adminSendUpdate = adminSendUpdate;
 }
-
 async function moneraCheckOneDevice(supabaseUser){
   try{
     var sb = moneraGetSupabase(); if(!sb) return true;
@@ -197,7 +192,7 @@ function syncAccountButton(){
   if(profileBtn){ if(user){ profileBtn.textContent = getMoneraLetter(user); profileBtn.classList.add('avatar-mode'); } else{ profileBtn.textContent = 'Join Now'; profileBtn.classList.remove('avatar-mode'); } }
   var btns = document.querySelectorAll('button.join');
   btns.forEach(function(btn){
-    if(user){ btn.textContent = getMoneraLetter(user); btn.classList.add('avatar-btn'); btn.style.cssText = 'width:42px;height:42px;border-radius:50%;background:#ffca28;color:#000;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;padding:0;min-width:42px;cursor:pointer;border:2px solid #fff;'; btn.onclick = function(){ if(typeof showProfileView === 'function'){ moneraSmoothSwitch(function(){ showProfileView(); }); return; } window.location.href = 'lessons.html'; }; }
+    if(user){ btn.textContent = getMoneraLetter(user); btn.classList.add('avatar-btn'); btn.style.cssText = 'width:42px;height:42px;border-radius:50%;background:#ffffff;color:#000;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;padding:0;min-width:42px;cursor:pointer;border:2px solid #fff;'; btn.onclick = function(){ if(typeof showProfileView === 'function'){ moneraSmoothSwitch(function(){ showProfileView(); }); return; } window.location.href = 'lessons.html'; }; }
     else{ btn.textContent = 'Join Now'; btn.classList.remove('avatar-btn'); btn.style.cssText = ''; btn.onclick = function(){ if(typeof openSignup === 'function') openSignup(); }; }
   });
 }
@@ -221,13 +216,10 @@ async function moneraLogout(){
   window.location.href = 'index.html';
 }
 if(typeof window !== 'undefined') window.moneraLogout = moneraLogout;
-
-// ===== TABS SYSTEM - FIXED FOR NEW SHORT HOME =====
 function showTab(name){
   try{
     if(typeof closeMobileMenu === 'function') closeMobileMenu();
     if(typeof closePopups === 'function') closePopups();
-    // If index.html has its own showTab, it will override this one - this is fallback
     var tabs = ['home','courses','trust','contact','terms'];
     var found = false;
     tabs.forEach(function(t){
@@ -237,18 +229,15 @@ function showTab(name){
       if(nav) nav.classList.toggle('active-tab', t===name);
     });
     if(found){
-      // Hide profile if open, show homeView
       var pv = document.getElementById('profileView'); if(pv) pv.style.display='none';
       var hv = document.getElementById('homeView'); if(hv) hv.style.display='block';
       window.scrollTo({top:0, behavior:'smooth'});
       return;
     }
   }catch(e){}
-  // Old fallback - if no tabs on this page, go to index
   window.location.href = 'index.html';
 }
 function goHome(){
-  // If tabs exist, use them - don't scroll long page
   if(document.getElementById('tab-home')){ showTab('home'); return; }
   var el=document.getElementById('home'); if(el) el.scrollIntoView({behavior:'smooth'}); else window.location.href='index.html';
 }
@@ -325,10 +314,5 @@ document.addEventListener('DOMContentLoaded', function(){
   moneraEnforceLock();
   if(typeof updateHomeForLogin === 'function'){ try{ updateHomeForLogin(); }catch(e){} }
   showAdminBox();
-  // FREE banner disappears after 15 sec - works on any page that has it
-  setTimeout(function(){
-    var b = document.getElementById('freeBanner');
-    if(b){ b.classList.add('hide-banner'); setTimeout(function(){ b.style.display='none'; }, 900); }
-  }, 15000);
   try{ var p = new URLSearchParams(window.location.search); if(p.get('need_login') === '1'){ setTimeout(openLogin, 500); } }catch(e){}
 });

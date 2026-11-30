@@ -7,37 +7,46 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#000;color:#fff;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
-  .top-bar{display:flex;justify-content:space-between;max-width:600px;margin:0 auto 14px}
-  .top-bar button{background:none;border:none;color:#e8c97a;font-size:15px;font-weight:700;cursor:pointer}
+  body{background:#08090B;color:#fff;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
+  .top-bar{display:flex;justify-content:space-between;max-width:640px;margin:0 auto 14px}
+  .top-bar button{background:none;border:none;color:#F9D889;font-size:15px;font-weight:700;cursor:pointer}
   .lesson-head{text-align:center;margin-bottom:6px}
-  .lesson-head h1{font-size:19px;letter-spacing:1px}
-  .lesson-head h1 span{color:#e8c97a}
-  .lesson-meta{text-align:center;color:#888;font-size:12px;margin-bottom:18px}
-  .progress-bar{max-width:600px;margin:0 auto 6px;height:4px;background:#222;border-radius:99px;overflow:hidden}
-  .progress-fill{height:100%;background:#e8c97a;width:14%;transition:width .6s ease}
-  .progress-text{text-align:center;color:#888;font-size:12px;margin-bottom:18px}
-  .stage{max-width:600px;margin:0 auto;position:relative;min-height:440px}
-  .card{background:#0d0d0d;border:1px solid #1a1a1a;border-radius:14px;padding:24px 20px;cursor:pointer;position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px) scale(.98);transition:opacity .6s ease, transform .6s ease, box-shadow .6s ease}
+  .lesson-head h1{font-size:19px;letter-spacing:1px;line-height:1.4}
+  .lesson-head h1 span{color:#F9D889}
+  .lesson-meta{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+  .progress-bar{max-width:640px;margin:0 auto 6px;height:6px;background:#222;border-radius:99px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(135deg,#F9D889,#E9B94F);width:14%;transition:width .6s ease}
+  .progress-text{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+  .stage{max-width:640px;margin:0 auto;position:relative;min-height:520px}
+  .card{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),radial-gradient(ellipse at 0% 0%,rgba(48,42,100,.40),transparent 60%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(190,176,220,.24);border-radius:30px;padding:28px 24px;cursor:pointer;position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px) scale(.98);transition:opacity .6s ease, transform .6s ease, box-shadow .6s ease;box-shadow:0 15px 40px rgba(0,0,0,.25)}
   .card.active{position:relative;opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
-  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-  .card-head b{color:#e8c97a;font-size:14px;letter-spacing:1px;font-weight:800}
-  .card-head span{color:#888;font-size:12px;letter-spacing:1px}
-  .topic{color:#e8c97a;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:10px}
-  .card h2{font-size:34px;line-height:1.05;font-weight:900;text-transform:uppercase;margin-bottom:16px}
-  .card p.desc{color:#cfcfcf;font-size:16px;line-height:1.6;margin-bottom:22px}
-  .remember{color:#e8c97a;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
-  .remember-text{font-size:17px;line-height:1.55;font-weight:700;margin-bottom:20px}
-  .card-foot{border-top:1px solid #1f1f1f;padding-top:12px;color:#e8c97a;font-size:10px;letter-spacing:1.5px;font-weight:700}
-  .card.clicked{box-shadow:0 0 0 2px #e8c97a, 0 0 60px rgba(232,201,122,.65), 0 0 120px rgba(232,201,122,.35) !important;transform:scale(1.02) !important}
-  .card.fading-out{opacity:0 !important;transform:translateY(-20px) scale(.98) !important;box-shadow:0 0 80px rgba(232,201,122,.85) !important}
-  .tap-hint{text-align:center;color:#888;font-size:13px;margin-top:18px}
-  .done{background:#0d0d0d;border:1px solid #e8c97a;border-radius:14px;padding:30px 20px;text-align:center;display:none;max-width:600px;margin:0 auto}
+  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+  .card-head b{color:#D5D0E1;font-size:13px;letter-spacing:1px;font-weight:700}
+  .card-head span{color:#A8A5B3;font-size:12px;letter-spacing:1px}
+  .topic{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:12px}
+  .card h2{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.5px;margin-bottom:16px}
+  .card p.desc{color:#D1CFD9;font-size:16px;line-height:1.7;margin-bottom:24px}
+  .remember{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
+  .remember-text{font-size:17px;line-height:1.6;font-weight:700;margin-bottom:20px}
+  .card-foot{border-top:1px solid rgba(255,255,255,.08);padding-top:14px;color:#A8A5B3;font-size:10px;letter-spacing:1.5px;font-weight:700}
+  .card.clicked{box-shadow:0 0 0 2px #F9D889, 0 0 60px rgba(249,216,137,.5) !important;transform:scale(1.01) !important}
+  .card.fading-out{opacity:0 !important;transform:translateY(-20px) scale(.98) !important;box-shadow:0 0 80px rgba(249,216,137,.6) !important}
+  .tap-hint{text-align:center;color:#A8A5B3;font-size:13px;margin-top:18px}
+  .done{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(244,201,107,.5);border-radius:30px;padding:32px 24px;text-align:center;display:none;max-width:640px;margin:0 auto}
   .done.show{display:block}
-  .done button{background:#e8c97a;color:#000;border:none;padding:14px 20px;border-radius:999px;font-weight:900;width:100%;cursor:pointer;margin-top:10px}
-  .done button.secondary{background:#222;color:#fff}
+  .done button{background:#fff;color:#09090D;border:none;padding:16px 20px;border-radius:20px;font-weight:800;font-size:16px;width:100%;cursor:pointer;margin-top:10px}
+  .done button:hover{background:#F4C96B}
+  .done button.secondary{background:rgba(255,255,255,.12);color:#fff}
   #lockOverlay{display:none;position:fixed;inset:0;background:#000;z-index:9999;align-items:center;justify-content:center;text-align:center;padding:20px;}
   #lockOverlay.show{display:flex;}
+  @media(min-width:601px){
+    body{padding:22px 20px 60px}
+    .lesson-head h1{font-size:22px}
+    .card{padding:34px 30px}
+    .card h2{font-size:36px}
+    .card p.desc{font-size:17px}
+    .stage{min-height:480px}
+  }
 </style>
 </head>
 <body>
@@ -65,72 +74,72 @@
 <div class="stage" id="stage">
 
   <div class="card active">
-    <div class="card-head"><b>MONÉRA</b><span>01 / 07</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>01 / 07</span></div>
     <div class="topic">TOPIC</div>
     <h2>Business Is Solving</h2>
-    <p class="desc">When you start, invent, or try to be innovative,</p>
+    <p class="desc">When you start, invent, or try to be innovative, you are coming up with a solution to a problem. That is why we say business is solving. Business is not just selling. Business is not just opening a shop. Business is: "There is a problem. I have a solution. People will pay me for that solution." If you understand this, you will never run out of business ideas — because problems are everywhere.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">you are coming up with a solution to a problem. That is why we say business is solving.</div>
+    <div class="remember-text">Business = Problem + Solution + People willing to pay.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>02 / 07</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>02 / 07</span></div>
     <div class="topic">TOPIC</div>
     <h2>Every Business Solves</h2>
-    <p class="desc">Any business is solving.</p>
+    <p class="desc">Any business is solving. Any restaurant is solving a problem. Any haircut, any salon solves a problem. Any institution is trying to solve another problem. Restaurant solves hunger. Salon solves beauty and confidence. Taxi solves transport. School solves ignorance. Hospital solves sickness. Shop solves distance. Every business you see is just a problem wearing a uniform. Learn to see the problem behind the business.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">Any restaurant is solving a problem. Any haircut, any salon solves a problem. Any institution is trying to solve another problem.</div>
+    <div class="remember-text">Every business is a problem wearing a uniform.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>03 / 07</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>03 / 07</span></div>
     <div class="topic">TOPIC</div>
     <h2>Know What You Are Solving</h2>
-    <p class="desc">When you want to start a business,</p>
+    <p class="desc">When you want to start a business, start by focusing on solving. Know what you are solving. Want to open a health facility? You are solving a problem that is focusing on health. Look at the problem. Don't start with "What can I sell?" Start with "What problem do people complain about every day?" Listen to complaints. Complaints are business ideas in disguise. Where there is pain, there is pay.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">start by focusing on solving. Know what you are solving. Want to open a health facility? You are solving a problem that is focusing on health. Look at the problem.</div>
+    <div class="remember-text">Don't start with what to sell. Start with what to solve.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>04 / 07</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>04 / 07</span></div>
     <div class="topic">TOPIC</div>
-    <h2>Elon Musk Solved Petrol</h2>
-    <p class="desc">Elon Musk solved by making Tesla.</p>
+    <h2>He Solved Petrol</h2>
+    <p class="desc">One man solved by making electric cars. He moved cars into electric. He was solving a problem of petrol. He was trying to protect the environment. People laughed. People said it won't work. But he saw a problem: cars pollute, petrol finishes, petrol is expensive. So he built a solution. Now the whole world is following him. One problem solved = billions made. That is the power of solving.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">He moved cars into electric. He was solving a problem of petrol. He was trying to protect the environment.</div>
+    <div class="remember-text">One problem solved can change the whole world.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>05 / 07</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>05 / 07</span></div>
     <div class="topic">TOPIC</div>
-    <h2>Zuckerberg Solved Communication</h2>
-    <p class="desc">Mark Zuckerberg</p>
+    <h2>He Solved Communication</h2>
+    <p class="desc">Another man made communication so easy. He solved a problem. Before him, to talk to a friend far away was hard, slow, expensive. He built a platform where the whole world could connect in seconds. He didn't sell communication. He solved loneliness. He solved distance. He solved silence. And the world paid him for it. Big money always follows big solving.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">made communication so easy. He solved a problem.</div>
+    <div class="remember-text">He didn't sell communication. He solved loneliness.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>06 / 07</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>06 / 07</span></div>
     <div class="topic">TOPIC</div>
     <h2>Solving Makes You Rich</h2>
-    <p class="desc">Rich people have this mindset:</p>
+    <p class="desc">Rich people have this mindset: When you solve a problem, you make money. You become rich. So solving a problem makes you rich. Poor mindset says: "How can I get money?" Rich mindset says: "Whose problem can I solve?" The bigger the problem, the bigger the pay. The more people you help, the more money you make. Money is just a thank you from people you helped.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">When you solve a problem, you make money. You become rich. So solving a problem makes you rich.</div>
+    <div class="remember-text">Money is just a thank you from people you helped.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>07 / 07</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>07 / 07</span></div>
     <div class="topic">TOPIC</div>
     <h2>Solve Worldwide</h2>
-    <p class="desc">Those at the top</p>
+    <p class="desc">Those at the top solved a problem that is worldwide. That is why they are at the top. Want to be successful? Very rich? Filthy rich? Find a problem that is worldwide to solve. That is why we say business is solving. Start small — solve for your street. Then solve for your town. Then solve for your country. Then solve for the world. Big solving starts with small solving. But it always starts with ONE problem.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">solved a problem that is worldwide. That is why they are at the top. Want to be successful? Very rich? Filthy rich? Find a problem that is worldwide to solve. That is why we say business is solving.</div>
+    <div class="remember-text">Start with one problem. End with the world.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
@@ -139,7 +148,7 @@
 <div class="done" id="doneBox">
   <div style="font-size:40px">👑</div>
   <h2 style="margin:10px 0">Lesson Complete</h2>
-  <p style="color:#aaa;line-height:1.6;margin-bottom:10px">You finished all 7 cards King.</p>
+  <p style="color:#D1CFD9;line-height:1.6;margin-bottom:10px">You finished all 7 cards King. From today, don't chase money — chase problems to solve.</p>
   <button onclick="window.location.href='lessons.html'">Done - Back To Lessons →</button>
   <button class="secondary" onclick="restart()">Replay Lesson ↺</button>
 </div>
@@ -178,7 +187,6 @@ cards.forEach(card=>{
     },350);
   });
 });
-// ===== LOCK CHECK - LOGIN REQUIRED - FIXED =====
 (async function(){
   var overlay = document.getElementById('lockOverlay');
   try{

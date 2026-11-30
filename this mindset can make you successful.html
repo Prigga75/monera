@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>This Mindset Can Make You Successful | MONÉRA</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#08090B;color:#fff;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
+  .top-bar{display:flex;justify-content:space-between;max-width:640px;margin:0 auto 14px}
+  .top-bar button{background:none;border:none;color:#F9D889;font-size:15px;font-weight:700;cursor:pointer}
+  .lesson-head{text-align:center;margin-bottom:6px}
+  .lesson-head h1{font-size:19px;letter-spacing:1px;line-height:1.4}
+  .lesson-head h1 span{color:#F9D889}
+  .lesson-meta{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+  .progress-bar{max-width:640px;margin:0 auto 6px;height:6px;background:#222;border-radius:99px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(135deg,#F9D889,#E9B94F);width:14%;transition:width .6s ease}
+  .progress-text{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+  .stage{max-width:640px;margin:0 auto;position:relative;min-height:520px}
+  .card{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),radial-gradient(ellipse at 0% 0%,rgba(48,42,100,.40),transparent 60%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(190,176,220,.24);border-radius:30px;padding:28px 24px;cursor:pointer;position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px) scale(.98);transition:opacity .6s ease, transform .6s ease, box-shadow .6s ease;box-shadow:0 15px 40px rgba(0,0,0,.25)}
+  .card.active{position:relative;opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+  .card-head b{color:#D5D0E1;font-size:13px;letter-spacing:1px;font-weight:700}
+  .card-head span{color:#A8A5B3;font-size:12px;letter-spacing:1px}
+  .topic{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:12px}
+  .card h2{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.5px;margin-bottom:16px}
+  .card p.desc{color:#D1CFD9;font-size:16px;line-height:1.7;margin-bottom:24px}
+  .remember{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
+  .remember-text{font-size:17px;line-height:1.6;font-weight:700;margin-bottom:20px}
+  .card-foot{border-top:1px solid rgba(255,255,255,.08);padding-top:14px;color:#A8A5B3;font-size:10px;letter-spacing:1.5px;font-weight:700}
+  .card.clicked{box-shadow:0 0 0 2px #F9D889, 0 0 60px rgba(249,216,137,.5) !important;transform:scale(1.01) !important}
+  .card.fading-out{opacity:0 !important;transform:translateY(-20px) scale(.98) !important;box-shadow:0 0 80px rgba(249,216,137,.6) !important}
+  .tap-hint{text-align:center;color:#A8A5B3;font-size:13px;margin-top:18px}
+  .done{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(244,201,107,.5);border-radius:30px;padding:32px 24px;text-align:center;display:none;max-width:640px;margin:0 auto}
+  .done.show{display:block}
+  .done button{background:#fff;color:#09090D;border:none;padding:16px 20px;border-radius:20px;font-weight:800;font-size:16px;width:100%;cursor:pointer;margin-top:10px}
+  .done button:hover{background:#F4C96B}
+  .done button.secondary{background:rgba(255,255,255,.12);color:#fff}
+  #lockOverlay{display:none;position:fixed;inset:0;background:#000;z-index:9999;align-items:center;justify-content:center;text-align:center;padding:20px;}
+  #lockOverlay.show{display:flex;}
+  @media(min-width:601px){
+    body{padding:22px 20px 60px}
+    .lesson-head h1{font-size:22px}
+    .card{padding:34px 30px}
+    .card h2{font-size:36px}
+    .card p.desc{font-size:17px}
+    .stage{min-height:480px}
+  }
+</style>
+</head>
+<body>
+
+<div id="lockOverlay">
+  <div>
+    <div style="font-size:48px;">🔒</div>
+    <h2 style="margin:12px 0;">MONÉRA IS LOCKED</h2>
+    <p style="color:#aaa;line-height:1.6;">Login first King 👑 Members only.</p>
+    <button onclick="window.location.href='index.html?need_login=1'" style="background:#ffca28;color:#000;border:none;padding:14px 24px;border-radius:999px;font-weight:900;cursor:pointer;margin-top:16px;width:100%;">Login To Unlock 👑</button>
+    <button onclick="window.location.href='index.html'" style="background:#fff;color:#000;border:none;padding:14px 24px;border-radius:999px;font-weight:800;cursor:pointer;margin-top:10px;width:100%;">Back Home</button>
+  </div>
+</div>
+
+<div class="top-bar">
+  <button onclick="window.location.href='lessons.html'">← Back</button>
+  <button onclick="window.location.href='index.html'">Home</button>
+</div>
+
+<div class="lesson-head"><h1>MONÉRA — <span>THIS MINDSET CAN MAKE YOU SUCCESSFUL</span></h1></div>
+<p class="lesson-meta">7 cards • This Mindset Can Make You Successful</p>
+<div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+<p class="progress-text" id="pText">Card 1 of 7 — Tap card for next 👑</p>
+
+<div class="stage" id="stage">
+
+  <div class="card active">
+    <div class="card-head"><b>👑 MONÉRA</b><span>01 / 07</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>The Poor Mindset That Makes You Rich</h2>
+    <p class="desc">The mindset that will make you successful in life is this: have the mentality of pretending to be poor. That mentality will take you everywhere. People will look at you as someone who is not rich. Someone who is poor. And that same mentality will make you rich. It sounds strange, but it works. When people think you have nothing, they leave you alone to grow. When people think you have everything, they come to take from you.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Pretend to be poor. It will take you far.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>👑 MONÉRA</b><span>02 / 07</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Don't Show Off, It Kills Dreams</h2>
+    <p class="desc">Do your things privately. Many things will come your way. Don't show off. Showing off kills people's dreams. It kills people's success. It blocks their success. Even if you have money, don't show people that you have money. Even if you run a business and it is doing well, don't tell people, "My business is doing well." Just keep quiet. Run your own strategy. Work hard. Make the best, smartest decisions every day.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Show off kills dreams. Privacy protects them.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>👑 MONÉRA</b><span>03 / 07</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>The Top People Don't Show Off</h2>
+    <p class="desc">Look at the rich people at the top. The very top people — we know they are rich. But they don't show off that they have money. They don't need to prove anything. Their money is quiet. Their life is quiet. Their work is loud. If the richest people in the world don't need to show off, why should you? Real wealth does not shout. Fake wealth shouts.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Real wealth is quiet. Fake wealth shouts.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>👑 MONÉRA</b><span>04 / 07</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Work Together, Stay Simple</h2>
+    <p class="desc">Look at some communities who have money. For example, many Muslim business people. We know they have money, but you will never believe how simply they carry themselves. They wear a simple long white dress. They don't show off. And they have this mindset of working together, more than many other cultures, groups, or tribes. They don't work alone. They work as a group. They support each other. They build together. That is a powerful mindset: stay simple, work together.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Stay simple. Work together. Grow together.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>👑 MONÉRA</b><span>05 / 07</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Humble People Get More</h2>
+    <p class="desc">When you want to be successful, don't pretend to be rich. Don't try to show people you are rich, even if you are not. And even if you are rich, don't show how rich you are. Stay humble. Stay quiet. Just make your money and feed your life. For example, let's say you work at a restaurant. Just be a humble guy, respectful, normal. I am telling you, you will get more tips from customers, because they judge you as someone who is working hard, not someone who has money. Even if you drive a BMW M4 and work in a fancy restaurant, if you show that you are just an average guy, you will make a lot of money.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Stay humble. Humble people get more.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>👑 MONÉRA</b><span>06 / 07</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Pretend To Be Broke, Work Hard</h2>
+    <p class="desc">Even if you don't have money, you should use this mentality. Use this strategy. Don't show people that you have money. Pretend to be broke. But don't look like someone in need. Don't look like a beggar. Look like someone who is just trying to work hard. People like that. People with money like people who work hard. They will give you money. They will give you opportunities. They will trust you. Because hard work attracts help. Showing off attracts jealousy.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Don't look like a beggar. Look like a hard worker.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>👑 MONÉRA</b><span>07 / 07</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>From Zero Is Possible</h2>
+    <p class="desc">To make money from zero, from nothing — it is easy. Very easy. You just need the right mindset and the right plan. You can go and work a 9 to 5 for six months to save money for a short period. Even the little amount you have in a month can start your own thing. It can work for you. But it needs smart thinking and discipline. So the mindset that will take you far is this: don't show people your profit. Don't show off your profit. Don't show how rich you are. Be humble. And you will see. Even in your business, when you are a humble guy who never treats people badly because he is rich, your business will be successful. Trust me.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Don't show your profit. Be humble. Be disciplined. You will go far.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+</div>
+
+<div class="done" id="doneBox">
+  <div style="font-size:40px">👑</div>
+  <h2 style="margin:10px 0">Lesson Complete</h2>
+  <p style="color:#D1CFD9;line-height:1.6;margin-bottom:10px">You finished all 7 cards King. Stay humble. Stay quiet. Work hard. Win privately.</p>
+  <button onclick="window.location.href='lessons.html'">Done - Back To Lessons →</button>
+  <button class="secondary" onclick="restart()">Replay Lesson ↺</button>
+</div>
+
+<p class="tap-hint" id="tapHint">Tap card to continue →</p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="monera.js"></script>
+<script>
+  var supabaseClient = null;
+  try{
+    supabaseClient = window.supabase.createClient('https://lssnzaokwxwnybqyinqt.supabase.co','sb_publishable_HcHsbZ8CQiRtVp3pHtZ-Gg_eRJXyaHv');
+    window.supabaseClient = supabaseClient;
+  }catch(e){}
+</script>
+<script>
+const cards=document.querySelectorAll('.card');
+let current=0,busy=false;
+function upd(){document.getElementById('fill').style.width=((current+1)/cards.length*100)+'%';document.getElementById('pText').textContent='Card '+(current+1)+' of '+cards.length+' — Tap card for next 👑';}
+upd();
+function show(i){cards.forEach((c,idx)=>{c.classList.remove('active','clicked','fading-out');if(idx===i)c.classList.add('active');});}
+function restart(){document.getElementById('doneBox').classList.remove('show');document.getElementById('tapHint').style.display='block';document.getElementById('stage').style.display='block';current=0;show(0);upd();}
+cards.forEach(card=>{
+  card.addEventListener('click',()=>{
+    if(busy)return;busy=true;
+    card.classList.add('clicked');
+    setTimeout(()=>{
+      card.classList.remove('clicked');
+      card.classList.add('fading-out');
+      setTimeout(()=>{
+        card.classList.remove('fading-out','active');
+        if(current+1<cards.length){current++;show(current);upd();busy=false;}
+        else{document.getElementById('stage').style.display='none';document.getElementById('tapHint').style.display='none';document.getElementById('doneBox').classList.add('show');document.getElementById('fill').style.width='100%';document.getElementById('pText').textContent='Lesson Complete 👑';busy=false;}
+        window.scrollTo({top:0,behavior:'smooth'});
+      },600);
+    },350);
+  });
+});
+(async function(){
+  var overlay = document.getElementById('lockOverlay');
+  try{
+    if(typeof moneraCanAccessLesson === 'function'){
+      var ok = await moneraCanAccessLesson();
+      if(!ok){
+        if(overlay) overlay.classList.add('show');
+        setTimeout(function(){ window.location.href='index.html?need_login=1'; }, 1800);
+        return;
+      }
+      if(overlay) overlay.classList.remove('show');
+    } else {
+      if(overlay) overlay.classList.add('show');
+      setTimeout(function(){ window.location.href='index.html?need_login=1'; }, 1800);
+    }
+  }catch(e){
+    if(overlay) overlay.classList.add('show');
+  }
+})();
+</script>
+</body>
+</html>

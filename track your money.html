@@ -7,37 +7,46 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#000;color:#fff;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
-  .top-bar{display:flex;justify-content:space-between;max-width:600px;margin:0 auto 14px}
-  .top-bar button{background:none;border:none;color:#e8c97a;font-size:15px;font-weight:700;cursor:pointer}
+  body{background:#08090B;color:#fff;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
+  .top-bar{display:flex;justify-content:space-between;max-width:640px;margin:0 auto 14px}
+  .top-bar button{background:none;border:none;color:#F9D889;font-size:15px;font-weight:700;cursor:pointer}
   .lesson-head{text-align:center;margin-bottom:6px}
-  .lesson-head h1{font-size:19px;letter-spacing:1px}
-  .lesson-head h1 span{color:#e8c97a}
-  .lesson-meta{text-align:center;color:#888;font-size:12px;margin-bottom:18px}
-  .progress-bar{max-width:600px;margin:0 auto 6px;height:4px;background:#222;border-radius:99px;overflow:hidden}
-  .progress-fill{height:100%;background:#e8c97a;width:14%;transition:width .6s ease}
-  .progress-text{text-align:center;color:#888;font-size:12px;margin-bottom:18px}
-  .stage{max-width:600px;margin:0 auto;position:relative;min-height:440px}
-  .card{background:#0d0d0d;border:1px solid #1a1a1a;border-radius:14px;padding:24px 20px;cursor:pointer;position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px) scale(.98);transition:opacity .6s ease, transform .6s ease, box-shadow .6s ease}
+  .lesson-head h1{font-size:19px;letter-spacing:1px;line-height:1.4}
+  .lesson-head h1 span{color:#F9D889}
+  .lesson-meta{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+  .progress-bar{max-width:640px;margin:0 auto 6px;height:6px;background:#222;border-radius:99px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(135deg,#F9D889,#E9B94F);width:14%;transition:width .6s ease}
+  .progress-text{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+  .stage{max-width:640px;margin:0 auto;position:relative;min-height:520px}
+  .card{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),radial-gradient(ellipse at 0% 0%,rgba(48,42,100,.40),transparent 60%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(190,176,220,.24);border-radius:30px;padding:28px 24px;cursor:pointer;position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px) scale(.98);transition:opacity .6s ease, transform .6s ease, box-shadow .6s ease;box-shadow:0 15px 40px rgba(0,0,0,.25)}
   .card.active{position:relative;opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
-  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-  .card-head b{color:#e8c97a;font-size:14px;letter-spacing:1px;font-weight:800}
-  .card-head span{color:#888;font-size:12px;letter-spacing:1px}
-  .topic{color:#e8c97a;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:10px}
-  .card h2{font-size:34px;line-height:1.05;font-weight:900;text-transform:uppercase;margin-bottom:16px}
-  .card p.desc{color:#cfcfcf;font-size:16px;line-height:1.6;margin-bottom:22px}
-  .remember{color:#e8c97a;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
-  .remember-text{font-size:17px;line-height:1.55;font-weight:700;margin-bottom:20px}
-  .card-foot{border-top:1px solid #1f1f1f;padding-top:12px;color:#e8c97a;font-size:10px;letter-spacing:1.5px;font-weight:700}
-  .card.clicked{box-shadow:0 0 0 2px #e8c97a, 0 0 60px rgba(232,201,122,.65), 0 0 120px rgba(232,201,122,.35) !important;transform:scale(1.02) !important}
-  .card.fading-out{opacity:0 !important;transform:translateY(-20px) scale(.98) !important;box-shadow:0 0 80px rgba(232,201,122,.85) !important}
-  .tap-hint{text-align:center;color:#888;font-size:13px;margin-top:18px}
-  .done{background:#0d0d0d;border:1px solid #e8c97a;border-radius:14px;padding:30px 20px;text-align:center;display:none;max-width:600px;margin:0 auto}
+  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+  .card-head b{color:#D5D0E1;font-size:13px;letter-spacing:1px;font-weight:700}
+  .card-head span{color:#A8A5B3;font-size:12px;letter-spacing:1px}
+  .topic{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:12px}
+  .card h2{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.5px;margin-bottom:16px}
+  .card p.desc{color:#D1CFD9;font-size:16px;line-height:1.7;margin-bottom:24px}
+  .remember{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
+  .remember-text{font-size:17px;line-height:1.6;font-weight:700;margin-bottom:20px}
+  .card-foot{border-top:1px solid rgba(255,255,255,.08);padding-top:14px;color:#A8A5B3;font-size:10px;letter-spacing:1.5px;font-weight:700}
+  .card.clicked{box-shadow:0 0 0 2px #F9D889, 0 0 60px rgba(249,216,137,.5) !important;transform:scale(1.01) !important}
+  .card.fading-out{opacity:0 !important;transform:translateY(-20px) scale(.98) !important;box-shadow:0 0 80px rgba(249,216,137,.6) !important}
+  .tap-hint{text-align:center;color:#A8A5B3;font-size:13px;margin-top:18px}
+  .done{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(244,201,107,.5);border-radius:30px;padding:32px 24px;text-align:center;display:none;max-width:640px;margin:0 auto}
   .done.show{display:block}
-  .done button{background:#e8c97a;color:#000;border:none;padding:14px 20px;border-radius:999px;font-weight:900;width:100%;cursor:pointer;margin-top:10px}
-  .done button.secondary{background:#222;color:#fff}
+  .done button{background:#fff;color:#09090D;border:none;padding:16px 20px;border-radius:20px;font-weight:800;font-size:16px;width:100%;cursor:pointer;margin-top:10px}
+  .done button:hover{background:#F4C96B}
+  .done button.secondary{background:rgba(255,255,255,.12);color:#fff}
   #lockOverlay{display:none;position:fixed;inset:0;background:#000;z-index:9999;align-items:center;justify-content:center;text-align:center;padding:20px;}
   #lockOverlay.show{display:flex;}
+  @media(min-width:601px){
+    body{padding:22px 20px 60px}
+    .lesson-head h1{font-size:22px}
+    .card{padding:34px 30px}
+    .card h2{font-size:36px}
+    .card p.desc{font-size:17px}
+    .stage{min-height:480px}
+  }
 </style>
 </head>
 <body>
@@ -65,72 +74,72 @@
 <div class="stage" id="stage">
 
   <div class="card active">
-    <div class="card-head"><b>MONÉRA</b><span>01 / 07</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>01 / 07</span></div>
     <div class="topic">TOPIC</div>
     <h2>Know Where Your Money Went</h2>
-    <p class="desc">Track your money. That means know where your money went.</p>
+    <p class="desc">Track your money. That means know where your money went. How did you lose your money? That is what tracking means. Most people know how much they got. Very few know where it went. Money doesn't just disappear. It leaks. It walks. It follows your habits. If you don't track it, you can't control it. Tracking is not punishment — it's power.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">How did you lose your money? That is what tracking means.</div>
+    <div class="remember-text">If you don't track it, you can't control it.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>02 / 07</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>02 / 07</span></div>
     <div class="topic">TOPIC</div>
     <h2>Buying = Losing Money</h2>
-    <p class="desc">Buying something from someone is losing money from yourself, then gaining the product.</p>
+    <p class="desc">Buying something from someone is losing money from yourself, then gaining the product. When you buy something you are losing money. No matter how important it is, but you are losing money. Your money goes down, their money goes up. That is the trade. So before you buy, ask: "Is this product worth my money going down?" If yes, buy. If no, keep your money.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">When you buy something you are losing money. No matter how important it is, but you are losing money.</div>
+    <div class="remember-text">Every buy is money going down. Is it worth it?</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>03 / 07</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>03 / 07</span></div>
     <div class="topic">TOPIC</div>
     <h2>Don't Buy Because You Feel Like Buying</h2>
-    <p class="desc">Don't buy anything because you feel like buying. No, you don't need to do that.</p>
+    <p class="desc">Don't buy anything because you feel like buying. No, you don't need to do that. You are passing by a fast-food shop or whatever pizza shop you see, then you feel like smelling, you feel like, ah, I feel like eating pizza, just because you have the mind that you can buy. No. Feeling is not a reason. Smell is not a reason. "I can afford it" is not a reason. Hunger passes. Regret stays.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">You are passing by a McDonald's or whatever pizza shop you see, then you feel like smelling, you feel like, ah, I feel like eating pizza, just because you have the mind that you can buy. No.</div>
+    <div class="remember-text">Feeling is not a reason to buy.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>04 / 07</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>04 / 07</span></div>
     <div class="topic">TOPIC</div>
     <h2>Learn To Budget, Learn To Save</h2>
-    <p class="desc">Learn to budget. Learn to save.</p>
+    <p class="desc">Learn to budget. Learn to save. Those are the most important things. Budget means: tell your money where to go, before it goes. Save means: pay yourself first, before you pay others. If you don't budget, shops will budget for you. If you don't save, life will save nothing for you. Budget is your map. Saving is your safety.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">Those are the most important things.</div>
+    <div class="remember-text">Tell your money where to go, before it goes.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>05 / 07</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>05 / 07</span></div>
     <div class="topic">TOPIC</div>
     <h2>Buy Something Meaningful</h2>
-    <p class="desc">If you want to buy something, buy something that is meaningful.</p>
+    <p class="desc">If you want to buy something, buy something that is meaningful. You lost, but you know it might return your money. Investing. That is the most thing we can go for. Don't buy to impress. Buy to grow. Buy a tool, not a toy. Buy knowledge, not noise. Buy something that can bring money back to you. That is the difference between spending and investing.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">You lost, but you know it might return your money. Investing. That is the most thing we can go for.</div>
+    <div class="remember-text">Don't buy to impress. Buy to grow.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>06 / 07</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>06 / 07</span></div>
     <div class="topic">TOPIC</div>
     <h2>Analyse Every Day</h2>
-    <p class="desc">Every day, at the end of the day, try to analyse.</p>
+    <p class="desc">Every day, at the end of the day, try to analyse. How you lost your money and how you gained. Know where your money went. Sit for 5 minutes at night. Where did my money go today? What was worth it? What was waste? What will I do different tomorrow? 5 minutes a day will change your whole year. Small review, big results.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">How you lost your money and how you gained. Know where your money went.</div>
+    <div class="remember-text">5 minutes a night will change your whole year.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>07 / 07</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>07 / 07</span></div>
     <div class="topic">TOPIC</div>
     <h2>How You Gained Is More Important</h2>
-    <p class="desc">How you gained is more important also, because you will have skills.</p>
+    <p class="desc">How you gained is more important also, because you will have skills. So tracking your money is important. Don't only track what you lost. Track how you gained. Did you sell something? Did you work? Did you learn a skill? That is your money-making skill. When you know how you gained, you can do it again. And again. And again.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">So tracking your money is important.</div>
+    <div class="remember-text">Know how you gained, so you can do it again.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
@@ -139,7 +148,7 @@
 <div class="done" id="doneBox">
   <div style="font-size:40px">👑</div>
   <h2 style="margin:10px 0">Lesson Complete</h2>
-  <p style="color:#aaa;line-height:1.6;margin-bottom:10px">You finished all 7 cards King.</p>
+  <p style="color:#D1CFD9;line-height:1.6;margin-bottom:10px">You finished all 7 cards King. From today, every coin has a name and a job.</p>
   <button onclick="window.location.href='lessons.html'">Done - Back To Lessons →</button>
   <button class="secondary" onclick="restart()">Replay Lesson ↺</button>
 </div>
@@ -178,7 +187,6 @@ cards.forEach(card=>{
     },350);
   });
 });
-// ===== LOCK CHECK - LOGIN REQUIRED - FIXED =====
 (async function(){
   var overlay = document.getElementById('lockOverlay');
   try{

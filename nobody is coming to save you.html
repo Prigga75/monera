@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,37 +7,46 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#000;color:#fff;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
-  .top-bar{display:flex;justify-content:space-between;max-width:600px;margin:0 auto 14px}
-  .top-bar button{background:none;border:none;color:#e8c97a;font-size:15px;font-weight:700;cursor:pointer}
+  body{background:#08090B;color:#fff;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
+  .top-bar{display:flex;justify-content:space-between;max-width:640px;margin:0 auto 14px}
+  .top-bar button{background:none;border:none;color:#F9D889;font-size:15px;font-weight:700;cursor:pointer}
   .lesson-head{text-align:center;margin-bottom:6px}
-  .lesson-head h1{font-size:19px;letter-spacing:1px}
-  .lesson-head h1 span{color:#e8c97a}
-  .lesson-meta{text-align:center;color:#888;font-size:12px;margin-bottom:18px}
-  .progress-bar{max-width:600px;margin:0 auto 6px;height:4px;background:#222;border-radius:99px;overflow:hidden}
-  .progress-fill{height:100%;background:#e8c97a;width:11%;transition:width .6s ease}
-  .progress-text{text-align:center;color:#888;font-size:12px;margin-bottom:18px}
-  .stage{max-width:600px;margin:0 auto;position:relative;min-height:440px}
-  .card{background:#0d0d0d;border:1px solid #1a1a1a;border-radius:14px;padding:24px 20px;cursor:pointer;position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px) scale(.98);transition:opacity .6s ease, transform .6s ease, box-shadow .6s ease}
+  .lesson-head h1{font-size:19px;letter-spacing:1px;line-height:1.4}
+  .lesson-head h1 span{color:#F9D889}
+  .lesson-meta{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+  .progress-bar{max-width:640px;margin:0 auto 6px;height:6px;background:#222;border-radius:99px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(135deg,#F9D889,#E9B94F);width:11%;transition:width .6s ease}
+  .progress-text{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+  .stage{max-width:640px;margin:0 auto;position:relative;min-height:520px}
+  .card{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),radial-gradient(ellipse at 0% 0%,rgba(48,42,100,.40),transparent 60%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(190,176,220,.24);border-radius:30px;padding:28px 24px;cursor:pointer;position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px) scale(.98);transition:opacity .6s ease, transform .6s ease, box-shadow .6s ease;box-shadow:0 15px 40px rgba(0,0,0,.25)}
   .card.active{position:relative;opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
-  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-  .card-head b{color:#e8c97a;font-size:14px;letter-spacing:1px;font-weight:800}
-  .card-head span{color:#888;font-size:12px;letter-spacing:1px}
-  .topic{color:#e8c97a;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:10px}
-  .card h2{font-size:34px;line-height:1.05;font-weight:900;text-transform:uppercase;margin-bottom:16px}
-  .card p.desc{color:#cfcfcf;font-size:16px;line-height:1.6;margin-bottom:22px}
-  .remember{color:#e8c97a;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
-  .remember-text{font-size:17px;line-height:1.55;font-weight:700;margin-bottom:20px}
-  .card-foot{border-top:1px solid #1f1f1f;padding-top:12px;color:#e8c97a;font-size:10px;letter-spacing:1.5px;font-weight:700}
-  .card.clicked{box-shadow:0 0 0 2px #e8c97a, 0 0 60px rgba(232,201,122,.65), 0 0 120px rgba(232,201,122,.35) !important;transform:scale(1.02) !important}
-  .card.fading-out{opacity:0 !important;transform:translateY(-20px) scale(.98) !important;box-shadow:0 0 80px rgba(232,201,122,.85) !important}
-  .tap-hint{text-align:center;color:#888;font-size:13px;margin-top:18px}
-  .done{background:#0d0d0d;border:1px solid #e8c97a;border-radius:14px;padding:30px 20px;text-align:center;display:none;max-width:600px;margin:0 auto}
+  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+  .card-head b{color:#D5D0E1;font-size:13px;letter-spacing:1px;font-weight:700}
+  .card-head span{color:#A8A5B3;font-size:12px;letter-spacing:1px}
+  .topic{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:12px}
+  .card h2{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.5px;margin-bottom:16px}
+  .card p.desc{color:#D1CFD9;font-size:16px;line-height:1.7;margin-bottom:24px}
+  .remember{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
+  .remember-text{font-size:17px;line-height:1.6;font-weight:700;margin-bottom:20px}
+  .card-foot{border-top:1px solid rgba(255,255,255,.08);padding-top:14px;color:#A8A5B3;font-size:10px;letter-spacing:1.5px;font-weight:700}
+  .card.clicked{box-shadow:0 0 0 2px #F9D889, 0 0 60px rgba(249,216,137,.5) !important;transform:scale(1.01) !important}
+  .card.fading-out{opacity:0 !important;transform:translateY(-20px) scale(.98) !important;box-shadow:0 0 80px rgba(249,216,137,.6) !important}
+  .tap-hint{text-align:center;color:#A8A5B3;font-size:13px;margin-top:18px}
+  .done{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(244,201,107,.5);border-radius:30px;padding:32px 24px;text-align:center;display:none;max-width:640px;margin:0 auto}
   .done.show{display:block}
-  .done button{background:#e8c97a;color:#000;border:none;padding:14px 20px;border-radius:999px;font-weight:900;width:100%;cursor:pointer;margin-top:10px}
-  .done button.secondary{background:#222;color:#fff}
+  .done button{background:#fff;color:#09090D;border:none;padding:16px 20px;border-radius:20px;font-weight:800;font-size:16px;width:100%;cursor:pointer;margin-top:10px}
+  .done button:hover{background:#F4C96B}
+  .done button.secondary{background:rgba(255,255,255,.12);color:#fff}
   #lockOverlay{display:none;position:fixed;inset:0;background:#000;z-index:9999;align-items:center;justify-content:center;text-align:center;padding:20px;}
   #lockOverlay.show{display:flex;}
+  @media(min-width:601px){
+    body{padding:22px 20px 60px}
+    .lesson-head h1{font-size:22px}
+    .card{padding:34px 30px}
+    .card h2{font-size:36px}
+    .card p.desc{font-size:17px}
+    .stage{min-height:480px}
+  }
 </style>
 </head>
 <body>
@@ -66,90 +74,90 @@
 <div class="stage" id="stage">
 
   <div class="card active">
-    <div class="card-head"><b>MONÉRA</b><span>01 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>01 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Nobody Is Coming To Save You</h2>
-    <p class="desc">Nobody is coming. You must save yourself.</p>
+    <p class="desc">This is the hardest truth you will ever hear King, but it will set you free. Nobody is coming. No hero. No rich uncle. No government. No lucky break. No one is coming to knock on your door and hand you the life you want. You must save yourself.</p>
     <div class="remember">REMEMBER</div>
     <div class="remember-text">You are your own rescue.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>02 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>02 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Everyone Is Feeding Themselves</h2>
-    <p class="desc">Everyone is here to satisfy their own needs and wants. Everyone is watching their own stomach.</p>
+    <p class="desc">Look around. Everyone is here to satisfy their own needs and wants. Everyone is watching their own stomach. Your mother loves you, your friends like you — but at the end of the day, everyone is trying to survive. They are not evil. They are just busy with their own life. You cannot wait for them to pause their life to fix yours.</p>
     <div class="remember">REMEMBER</div>
     <div class="remember-text">Everyone is trying to survive. Remember that.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>03 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>03 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>The Paid Course Trap</h2>
-    <p class="desc">They say, "I teach you to make money" then ask you to pay for the website. That is survival for them.</p>
+    <p class="desc">Now watch this trap King. Someone says, "I will teach you to make money." Then they say, "But first, pay for the website. Pay for access. Pay for the course." Think about it. If they really wanted to teach you, why do they need your money first? That is not teaching. That is survival for them. They are feeding themselves with your money.</p>
     <div class="remember">REMEMBER</div>
     <div class="remember-text">If they ask for money first, be careful.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>04 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>04 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Believe The Free Teacher</h2>
-    <p class="desc">Believe the one who wants nothing from you. He wants you to understand money, not take your money.</p>
+    <p class="desc">Believe the one who wants nothing from you. The one who says, "Learn first. Understand first. Build skills first." He does not want your money. He wants you to understand money. A real teacher gives you skills, not a price tag. A real teacher wants you to win, not to pay.</p>
     <div class="remember">REMEMBER</div>
     <div class="remember-text">A real teacher gives you skills, not a price.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>05 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>05 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>School Never Taught Money</h2>
-    <p class="desc">At school, money was never introduced. That is why we must learn it now.</p>
+    <p class="desc">Think back King. At school, they taught you maths, science, history, languages. They taught you everything — except money. Nobody taught you how to earn it, how to keep it, how to grow it, how to protect it. That is why we are here now. That is why we must learn it ourselves, late but not too late.</p>
     <div class="remember">REMEMBER</div>
     <div class="remember-text">School taught everything except money.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>06 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>06 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Never Pay To Learn To Make Money</h2>
-    <p class="desc">Never pay for a course that says you will make money inside it.</p>
+    <p class="desc">Make this your rule for life King. Never pay for a course that says you will make money inside it. Never. If the course is truly about making money, the money should come AFTER you learn, not BEFORE. If they ask you to pay to learn how to make money, stop immediately. Do not pay. Walk away.</p>
     <div class="remember">REMEMBER</div>
     <div class="remember-text">Stop immediately. Do not pay.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>07 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>07 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>You Are Working For Them</h2>
-    <p class="desc">If you make money inside their website, you are working for them, not learning from them.</p>
+    <p class="desc">Here is what they don't tell you. If you make money inside their website, you are not learning from them — you are working for them. You are bringing them traffic. You are bringing them new members. You are doing the work. They sit back and collect. They are not teaching you. You are working for them, for free.</p>
     <div class="remember">REMEMBER</div>
     <div class="remember-text">They are not teaching you. You are working for them.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>08 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>08 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>They Win Even If You Lose</h2>
-    <p class="desc">If you make money, they get something. If you fail, they already got your access fee.</p>
+    <p class="desc">This is their strategy King, and it is clever. If you make money, they get a cut. If you fail, they already got your access fee. If you quit, they already got your money. They win if you win, and they win if you lose. That is not teaching. That is a trap where only one side can win — and it is not you.</p>
     <div class="remember">REMEMBER</div>
     <div class="remember-text">That is their strategy. They win either way.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>09 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>09 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>MONÉRA Is Free</h2>
-    <p class="desc">MONÉRA is free. Learn the skills here. Focus on MONÉRA.</p>
+    <p class="desc">That is why MONÉRA is free. No access fee. No hidden price. No "pay first to learn." Learn the skills here. Learn how money works. Learn how to market, how to sell, how to think. Focus on MONÉRA. Focus on building yourself. The skills are free — the work is yours.</p>
     <div class="remember">REMEMBER</div>
     <div class="remember-text">MONÉRA is here to help you. Learn the skills for free.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
@@ -160,7 +168,7 @@
 <div class="done" id="doneBox">
   <div style="font-size:40px">👑</div>
   <h2 style="margin:10px 0">Lesson Complete</h2>
-  <p style="color:#aaa;line-height:1.6;margin-bottom:10px">You finished all 9 cards King.</p>
+  <p style="color:#D1CFD9;line-height:1.6;margin-bottom:10px">You finished all 9 cards King. Now you know the truth: nobody is coming. So from today, you stop waiting. You start moving.</p>
   <button onclick="window.location.href='lessons.html'">Done - Back To Lessons →</button>
   <button class="secondary" onclick="restart()">Replay Lesson ↺</button>
 </div>

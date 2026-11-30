@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,37 +7,46 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#000;color:#fff;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
-  .top-bar{display:flex;justify-content:space-between;max-width:600px;margin:0 auto 14px}
-  .top-bar button{background:none;border:none;color:#e8c97a;font-size:15px;font-weight:700;cursor:pointer}
+  body{background:#08090B;color:#fff;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
+  .top-bar{display:flex;justify-content:space-between;max-width:640px;margin:0 auto 14px}
+  .top-bar button{background:none;border:none;color:#F9D889;font-size:15px;font-weight:700;cursor:pointer}
   .lesson-head{text-align:center;margin-bottom:6px}
-  .lesson-head h1{font-size:19px;letter-spacing:1px}
-  .lesson-head h1 span{color:#e8c97a}
-  .lesson-meta{text-align:center;color:#888;font-size:12px;margin-bottom:18px}
-  .progress-bar{max-width:600px;margin:0 auto 6px;height:4px;background:#222;border-radius:99px;overflow:hidden}
-  .progress-fill{height:100%;background:#e8c97a;width:11%;transition:width .6s ease}
-  .progress-text{text-align:center;color:#888;font-size:12px;margin-bottom:18px}
-  .stage{max-width:600px;margin:0 auto;position:relative;min-height:440px}
-  .card{background:#0d0d0d;border:1px solid #1a1a1a;border-radius:14px;padding:24px 20px;cursor:pointer;position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px) scale(.98);transition:opacity .6s ease, transform .6s ease, box-shadow .6s ease}
+  .lesson-head h1{font-size:19px;letter-spacing:1px;line-height:1.4}
+  .lesson-head h1 span{color:#F9D889}
+  .lesson-meta{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+  .progress-bar{max-width:640px;margin:0 auto 6px;height:6px;background:#222;border-radius:99px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(135deg,#F9D889,#E9B94F);width:11%;transition:width .6s ease}
+  .progress-text{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+  .stage{max-width:640px;margin:0 auto;position:relative;min-height:520px}
+  .card{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),radial-gradient(ellipse at 0% 0%,rgba(48,42,100,.40),transparent 60%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(190,176,220,.24);border-radius:30px;padding:28px 24px;cursor:pointer;position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px) scale(.98);transition:opacity .6s ease, transform .6s ease, box-shadow .6s ease;box-shadow:0 15px 40px rgba(0,0,0,.25)}
   .card.active{position:relative;opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
-  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-  .card-head b{color:#e8c97a;font-size:14px;letter-spacing:1px;font-weight:800}
-  .card-head span{color:#888;font-size:12px;letter-spacing:1px}
-  .topic{color:#e8c97a;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:10px}
-  .card h2{font-size:34px;line-height:1.05;font-weight:900;text-transform:uppercase;margin-bottom:16px}
-  .card p.desc{color:#cfcfcf;font-size:16px;line-height:1.6;margin-bottom:22px}
-  .remember{color:#e8c97a;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
-  .remember-text{font-size:17px;line-height:1.55;font-weight:700;margin-bottom:20px}
-  .card-foot{border-top:1px solid #1f1f1f;padding-top:12px;color:#e8c97a;font-size:10px;letter-spacing:1.5px;font-weight:700}
-  .card.clicked{box-shadow:0 0 0 2px #e8c97a, 0 0 60px rgba(232,201,122,.65), 0 0 120px rgba(232,201,122,.35) !important;transform:scale(1.02) !important}
-  .card.fading-out{opacity:0 !important;transform:translateY(-20px) scale(.98) !important;box-shadow:0 0 80px rgba(232,201,122,.85) !important}
-  .tap-hint{text-align:center;color:#888;font-size:13px;margin-top:18px}
-  .done{background:#0d0d0d;border:1px solid #e8c97a;border-radius:14px;padding:30px 20px;text-align:center;display:none;max-width:600px;margin:0 auto}
+  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+  .card-head b{color:#D5D0E1;font-size:13px;letter-spacing:1px;font-weight:700}
+  .card-head span{color:#A8A5B3;font-size:12px;letter-spacing:1px}
+  .topic{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:12px}
+  .card h2{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.5px;margin-bottom:16px}
+  .card p.desc{color:#D1CFD9;font-size:16px;line-height:1.7;margin-bottom:24px}
+  .remember{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
+  .remember-text{font-size:17px;line-height:1.6;font-weight:700;margin-bottom:20px}
+  .card-foot{border-top:1px solid rgba(255,255,255,.08);padding-top:14px;color:#A8A5B3;font-size:10px;letter-spacing:1.5px;font-weight:700}
+  .card.clicked{box-shadow:0 0 0 2px #F9D889, 0 0 60px rgba(249,216,137,.5) !important;transform:scale(1.01) !important}
+  .card.fading-out{opacity:0 !important;transform:translateY(-20px) scale(.98) !important;box-shadow:0 0 80px rgba(249,216,137,.6) !important}
+  .tap-hint{text-align:center;color:#A8A5B3;font-size:13px;margin-top:18px}
+  .done{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(244,201,107,.5);border-radius:30px;padding:32px 24px;text-align:center;display:none;max-width:640px;margin:0 auto}
   .done.show{display:block}
-  .done button{background:#e8c97a;color:#000;border:none;padding:14px 20px;border-radius:999px;font-weight:900;width:100%;cursor:pointer;margin-top:10px}
-  .done button.secondary{background:#222;color:#fff}
+  .done button{background:#fff;color:#09090D;border:none;padding:16px 20px;border-radius:20px;font-weight:800;font-size:16px;width:100%;cursor:pointer;margin-top:10px}
+  .done button:hover{background:#F4C96B}
+  .done button.secondary{background:rgba(255,255,255,.12);color:#fff}
   #lockOverlay{display:none;position:fixed;inset:0;background:#000;z-index:9999;align-items:center;justify-content:center;text-align:center;padding:20px;}
   #lockOverlay.show{display:flex;}
+  @media(min-width:601px){
+    body{padding:22px 20px 60px}
+    .lesson-head h1{font-size:22px}
+    .card{padding:34px 30px}
+    .card h2{font-size:36px}
+    .card p.desc{font-size:17px}
+    .stage{min-height:480px}
+  }
 </style>
 </head>
 <body>
@@ -66,90 +74,90 @@
 <div class="stage" id="stage">
 
   <div class="card active">
-    <div class="card-head"><b>MONÉRA</b><span>01 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>01 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Your Phone Is Your First Business</h2>
-    <p class="desc">Not the phone itself. It is your access to the market.</p>
+    <p class="desc">When I say your phone is your first business, I don't mean the phone itself. I don't mean you should sell your phone. I mean your phone is your access. It is your door to the market. Most people use their phone to waste time. A King uses his phone to make money.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">Your phone is your first business.</div>
+    <div class="remember-text">Your phone is your first business. Not a toy — a tool.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>02 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>02 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>The Market Is On The Internet</h2>
-    <p class="desc">The market is not only in your street. The market is on the internet.</p>
+    <p class="desc">Long ago, to sell something, you had to stand in the street and shout. Today, the market is not only in your street. The market is on the internet. Millions of people are scrolling right now, looking to buy, looking to learn, looking for someone like you. And your phone takes you straight to them.</p>
     <div class="remember">REMEMBER</div>
     <div class="remember-text">The market is online. Your phone takes you there.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>03 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>03 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Market Worldwide</h2>
-    <p class="desc">With your phone or laptop, you can reach the whole world.</p>
+    <p class="desc">With your phone or laptop, you can reach the whole world. You don't need a passport. You don't need a shop. You don't need millions. A boy in a small town can sell to someone in a big city far away. A girl in a village can teach someone on the other side of the world. Your phone removed the borders.</p>
     <div class="remember">REMEMBER</div>
     <div class="remember-text">You can market abroad. You can market worldwide.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>04 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>04 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>No Business Without Marketing</h2>
-    <p class="desc">If you want a business, you must market. You market with your phone.</p>
+    <p class="desc">Listen King, if you want a business, you must market. It doesn't matter how good your product is. If nobody knows about it, nobody will buy it. And how do you market today? With your phone. Your phone is your shop, your poster, your advert, your voice — all in one.</p>
     <div class="remember">REMEMBER</div>
     <div class="remember-text">No marketing, no business.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>05 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>05 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Change Your Mentality</h2>
-    <p class="desc">Do not think the phone is here to disturb your mind. It is a tool.</p>
+    <p class="desc">Many people were taught that the phone is here to disturb your mind. To waste your time. To make you lazy. Stop that old mentality. The phone is not the problem — how you use it is the problem. In the wrong hands, it is a distraction. In a King's hands, it is a tool.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">Stop the old mentality. Your phone is a tool, not a distraction.</div>
+    <div class="remember-text">Your phone is a tool, not a distraction.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>06 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>06 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Don't Rely, Use</h2>
-    <p class="desc">Rely means it works for you and you don't know how. Use means you understand how it works.</p>
+    <p class="desc">Remember Lesson 2 King. Rely means it works for you and you don't know how. Use means you understand how it works. Don't just rely on your phone and AI to do everything while you sit and watch. Learn how marketing works. Learn how selling works. Learn how the phone actually makes money for you.</p>
     <div class="remember">REMEMBER</div>
     <div class="remember-text">Do not rely. Use it and understand it.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>07 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>07 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Get Your Own Information</h2>
-    <p class="desc">Learn to get information yourself. Do not just wait for answers.</p>
+    <p class="desc">Learn to get information yourself. Do not just wait for answers to fall in your lap. Search. Read. Watch. Ask questions. Test things. If someone tells you something, go and verify it. A King does not just copy what he hears — he knows what is happening behind it.</p>
     <div class="remember">REMEMBER</div>
     <div class="remember-text">Learn. Do not just copy. Know what is happening behind it.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>08 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>08 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Everything Is On Your Phone</h2>
-    <p class="desc">Research, marketing, everything happens on your phone.</p>
+    <p class="desc">Research happens on your phone. Marketing happens on your phone. Learning happens on your phone. Talking to customers happens on your phone. Getting paid happens on your phone. Everything you need to start is already in your hand. You are not broke because you have nothing — you are broke because you are not using what you have.</p>
     <div class="remember">REMEMBER</div>
     <div class="remember-text">Your phone can give you a way to succeed.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>09 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>09 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Keep The Skills</h2>
-    <p class="desc">Even if you lose your phone one day, the skills will stay with you.</p>
+    <p class="desc">Even if you lose your phone one day, even if it breaks, even if it is stolen — the skills will stay with you. A phone can be replaced. Money can be lost and made again. But skills? Once you learn how to market, how to sell, how to think — nobody can take that from you. That is why you learn the skill, not just the app.</p>
     <div class="remember">REMEMBER</div>
     <div class="remember-text">Learn the skills. Phones can be replaced. Skills cannot.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
@@ -160,7 +168,7 @@
 <div class="done" id="doneBox">
   <div style="font-size:40px">👑</div>
   <h2 style="margin:10px 0">Lesson Complete</h2>
-  <p style="color:#aaa;line-height:1.6;margin-bottom:10px">You finished all 9 cards King.</p>
+  <p style="color:#D1CFD9;line-height:1.6;margin-bottom:10px">You finished all 9 cards King. You are holding your first business in your hand right now. The question is: will you use it to scroll, or to sell?</p>
   <button onclick="window.location.href='lessons.html'">Done - Back To Lessons →</button>
   <button class="secondary" onclick="restart()">Replay Lesson ↺</button>
 </div>

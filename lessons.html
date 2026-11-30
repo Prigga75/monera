@@ -42,14 +42,79 @@
   #searchCount{text-align:center;color:#aaa;font-size:13px;margin:8px 0 4px 0;min-height:18px;}
   #noResults{display:none;text-align:center;color:#fff;font-size:18px;padding:50px 15px;line-height:1.6;}
   @media (max-width: 900px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
-  @media (max-width: 620px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 11px !important; } .glass-card { min-height:265px !important; } .glass-card h2{font-size:16px !important;min-height:40px !important;} }
+  /* ===== 19. PREMIUM MOBILE - UNCHANGED ===== */
+  @media screen and (max-width: 600px) {
+    body{background:#08090B !important;}
+    nav{padding:22px 22px !important;background:#08090B !important;border-bottom:none !important;}
+    .logo{font-size:27px !important;letter-spacing:1px !important;}
+    .wrap{padding:28px 20px 50px !important;}
+    .wrap h1{font-family:'Outfit',sans-serif !important;font-size:clamp(34px,9vw,43px) !important;font-weight:700 !important;line-height:1.2 !important;letter-spacing:-1.5px !important;text-align:left !important;}
+    .wrap .sub{color:#B6B6BE !important;font-size:15px !important;line-height:1.7 !important;text-align:left !important;margin:12px 0 0 0 !important;}
+    .search-wrap{max-width:100% !important;margin:35px 0 28px !important;padding:0 !important;}
+    .search-box{height:64px !important;background:#FFFFFF !important;border:none !important;border-radius:23px !important;padding:5px !important;overflow:hidden !important;}
+    .search-box input{color:#171717 !important;font-size:14px !important;padding-left:15px !important;background:transparent !important;}
+    .search-box input::placeholder{color:#696969 !important;}
+    .search-box button{width:52px !important;height:52px !important;min-width:52px !important;border-radius:50% !important;background:#17182D !important;color:#FFFFFF !important;padding:0 !important;}
+    .search-box button svg{stroke:#FFFFFF !important;}
+    .search-clear{background:#17182D !important;color:#fff !important;}
+    .grid{grid-template-columns:minmax(0,1fr) !important;gap:23px !important;}
+    .glass-card{min-height:365px !important;width:100% !important;padding:29px 25px !important;border-radius:30px !important;overflow:hidden !important;background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),radial-gradient(ellipse at 0% 0%,rgba(48,42,100,.40),transparent 60%),linear-gradient(145deg,#171629,#101019 65%,#171326) !important;border:1px solid rgba(190,176,220,.24) !important;box-shadow:0 15px 40px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.04) !important;}
+    .glass-card:hover{transform:translateY(-3px) !important;border-color:rgba(244,201,107,.55) !important;}
+    .glass-card .glass-top{margin-bottom:53px !important;}
+    .glass-logo{color:#D5D0E1 !important;font-size:13px !important;letter-spacing:1px !important;font-weight:700 !important;}
+    .glass-pill{background:linear-gradient(135deg,#F9D889,#E9B94F) !important;color:#17120A !important;border:none !important;border-radius:13px !important;padding:10px 19px !important;font-size:12px !important;font-weight:800 !important;}
+    .glass-card h2{color:#FFFFFF !important;font-size:31px !important;font-weight:700 !important;line-height:1.35 !important;letter-spacing:-1px !important;margin-bottom:30px !important;min-height:auto !important;}
+    .glass-card .desc{color:#D1CFD9 !important;font-size:16px !important;line-height:1.65 !important;min-height:auto !important;}
+    .glass-card .desc2{color:#A8A5B3 !important;font-size:15px !important;line-height:1.7 !important;min-height:auto !important;}
+    .glass-tags{gap:9px !important;margin:25px 0 30px !important;}
+    .glass-tags span{background:rgba(255,255,255,.17) !important;border:none !important;border-radius:9px !important;padding:9px 12px !important;color:#FFFFFF !important;font-size:13px !important;}
+    .glass-card .glass-btn-row{padding-top:12px !important;}
+    .glass-card .glass-btn-row button{width:100% !important;min-height:65px !important;justify-content:center !important;background:#FFFFFF !important;color:#09090D !important;border-radius:20px !important;font-size:20px !important;font-weight:750 !important;padding:0 12px !important;}
+    .glass-card .glass-btn-row button:hover{background:#F4C96B !important;}
+    .glass-card .glass-icons{display:none !important;}
+  }
+  /* ===== 20. LAPTOP TOP FIX - DESKTOP ONLY - MUST BE LAST ===== */
+  .more-wrap{position:relative !important;display:inline-block !important;}
+  .more-btn{cursor:pointer !important;padding-bottom:5px !important;white-space:nowrap !important;color:#ccc !important;font-weight:600 !important;}
+  .more-menu{display:none !important;position:absolute !important;top:28px !important;right:0 !important;background:#17171F !important;border:1px solid rgba(255,255,255,.15) !important;border-radius:14px !important;padding:6px !important;min-width:160px !important;box-shadow:0 15px 40px rgba(0,0,0,.6) !important;z-index:999 !important;}
+  .more-menu.show{display:block !important;}
+  .more-menu span{display:block !important;padding:11px 12px !important;border-radius:10px !important;color:#eee !important;font-size:13px !important;}
+  .more-menu span:hover{background:rgba(255,255,255,.1) !important;color:#fff !important;}
+  .more-menu span::after{display:none !important;}
+  @media screen and (min-width: 601px) {
+    nav{padding:14px 28px !important;flex-wrap:nowrap !important;gap:20px !important;background:rgba(17,17,22,.9) !important;}
+    nav .logo{font-size:24px !important;flex-shrink:0 !important;}
+    nav .links{display:flex !important;gap:22px !important;font-size:13.5px !important;flex:1 !important;justify-content:center !important;flex-wrap:nowrap !important;align-items:center !important;}
+    nav .links span{padding-bottom:2px !important;white-space:nowrap !important;}
+    nav .avatar{flex-shrink:0 !important;width:38px !important;height:38px !important;}
+    #adminBox{max-width:720px !important;margin:14px auto 0 auto !important;border-radius:999px !important;padding:10px 10px 10px 20px !important;font-size:13px !important;display:flex !important;align-items:center !important;justify-content:space-between !important;gap:12px !important;box-shadow:0 8px 25px rgba(0,0,0,.3) !important;text-align:left !important;}
+    #adminBox button{margin-left:0 !important;flex-shrink:0 !important;padding:9px 16px !important;font-size:12px !important;}
+    .wrap{padding:28px 28px 80px !important;}
+    .wrap h1{font-size:36px !important;text-align:left !important;}
+    .wrap .sub{text-align:left !important;}
+    .search-wrap{max-width:600px !important;margin:22px auto 6px auto !important;padding:0 !important;}
+    .search-box{height:58px !important;background:#FFFFFF !important;border:none !important;border-radius:23px !important;padding:5px !important;overflow:hidden !important;}
+    .search-box input{color:#171717 !important;font-size:15px !important;padding-left:16px !important;}
+    .search-box input::placeholder{color:#696969 !important;}
+    .search-box button{width:48px !important;height:48px !important;min-width:48px !important;border-radius:50% !important;background:#17182D !important;color:#FFFFFF !important;padding:0 !important;}
+    .search-box button svg{stroke:#FFFFFF !important;}
+    .search-clear{background:#17182D !important;color:#fff !important;}
+    /* Laptop cards stay premium-ish but 4-col */
+    .glass-card{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.28),transparent 55%),radial-gradient(ellipse at 0% 0%,rgba(48,42,100,.30),transparent 60%),linear-gradient(145deg,#171629,#101019 65%,#171326) !important;border:1px solid rgba(190,176,220,.22) !important;border-radius:22px !important;padding:22px 20px !important;}
+    .glass-card h2{font-size:21px !important;min-height:56px !important;}
+    .glass-card .desc{font-size:14px !important;}
+    .glass-card .desc2{font-size:13px !important;}
+    .glass-card .glass-tags span{background:rgba(255,255,255,.14) !important;border:none !important;color:#fff !important;}
+    .glass-card .glass-btn-row button{border-radius:14px !important;font-size:14px !important;padding:13px 10px !important;}
+    .glass-pill{background:linear-gradient(135deg,#F9D889,#E9B94F) !important;color:#17120A !important;border:none !important;border-radius:10px !important;padding:7px 12px !important;font-size:11px !important;}
+  }
 </style>
 </head>
 <body>
 <div id="lessonsView">
 <nav>
 <div class="logo" onclick="window.location.href='index.html'">MONÉRA</div>
-<div class="links"><span onclick="window.location.href='index.html'">Home</span><span class="active">Lessons</span><span onclick="showMotivation()" style="cursor:pointer;">Motivation</span><span onclick="showProfileView()" style="cursor:pointer;">Account</span><span onclick="window.location.href='about.html'" style="cursor:pointer;">About</span><span onclick="window.location.href='contact.html'" style="cursor:pointer;">Contact</span><span onclick="window.location.href='terms.html'" style="cursor:pointer;">Terms</span><span onclick="window.location.href='privacy.html'" style="cursor:pointer;">Privacy</span></div>
+<div class="links"><span onclick="window.location.href='index.html'">Home</span><span class="active">Lessons</span><span onclick="showMotivation()" style="cursor:pointer;">Motivation</span><span onclick="showProfileView()" style="cursor:pointer;">Account</span><div class="more-wrap"><span class="more-btn" onclick="event.stopPropagation(); document.getElementById('moreMenu').classList.toggle('show')">••• More ▾</span><div class="more-menu" id="moreMenu"><span onclick="window.location.href='about.html'">About</span><span onclick="window.location.href='contact.html'">Contact</span><span onclick="window.location.href='terms.html'">Terms</span><span onclick="window.location.href='privacy.html'">Privacy</span></div></div></div>
 <div class="avatar" id="lessonsAvatar" onclick="showProfileView()" style="cursor:pointer;">M</div>
 </nav>
 <div id="adminBox" style="display:none; background:#ffffff; color:#000; text-align:center; padding:12px 14px; font-weight:900; font-size:14px;">
@@ -58,7 +123,6 @@
 </div>
 <div class="wrap">
 <h1>Your Learning Path</h1>
-<p class="sub">Master money management — step by step.<br>20 lessons to build financial confidence.</p>
 <div class="search-wrap">
   <div class="search-box">
     <input id="searchInput" type="text" placeholder="Search lessons... e.g. money, trading, phone" oninput="searchLessons()" autocomplete="off" />
@@ -67,6 +131,7 @@
   </div>
 </div>
 <p id="searchCount"></p>
+<p class="sub">Master money management — step by step.<br>20 lessons to build financial confidence.</p>
 <div id="noResults">😔 No lessons found.<br><span style="color:#aaa;font-size:14px;">Try "money" or "trading" or "phone" or "sales"</span></div>
 <div class="grid" id="lessonsGrid">
 <div class="glass-card" data-date="2026-12-04" onclick="goToLesson('money will always be relevant.html')"><div class="glass-top"><div class="glass-logo"><span>👑</span> MONERA</div><div class="glass-pill">NEW</div></div><h2>Money Will Always Be Relevant</h2><p class="desc">Money will never die - learn how it works</p><p class="desc2">Money is forever. Learn it.</p><div class="glass-tags"><span>Money</span><span>Mindset</span><span>Beginner</span></div><div class="glass-btn-row"><button onclick="event.stopPropagation(); goToLesson('money will always be relevant.html')">Start Lesson →</button><div class="glass-icons">↗ 🔖</div></div></div>
@@ -195,6 +260,7 @@ var motIndex = 0;
 function showMotivation(){ document.getElementById('motText').textContent = motTips[motIndex]; document.getElementById('motivationPopup').classList.add('show'); }
 function closeMotivation(){ document.getElementById('motivationPopup').classList.remove('show'); }
 function nextMotivation(){ motIndex = (motIndex + 1) % motTips.length; document.getElementById('motText').textContent = motTips[motIndex]; }
+document.addEventListener('click', function(e){ var m=document.getElementById('moreMenu'); if(m && !e.target.closest('.more-wrap')) m.classList.remove('show'); });
 document.addEventListener('DOMContentLoaded', async function(){
   try{
     var grid = document.getElementById('lessonsGrid') || document.querySelector('.grid');

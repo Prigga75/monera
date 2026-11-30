@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="monera.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7633073703354601"
+     crossorigin="anonymous"></script>
 <style>
   #profileBtn{background:#fff;color:#000;border:none;padding:12px 22px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-width:100px;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,.4);transition:transform .25s ease, box-shadow .25s ease;}
   #profileBtn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(0,0,0,.5), 0 0 20px rgba(255,255,255,.35);}
@@ -52,7 +54,6 @@
   nav .links span.active-tab{color:#ffffff !important;}
   nav .links span{cursor:pointer;}
   #adminBox{display:none !important;}
-  /* ===== MORE DROPDOWN - SAME AS LESSONS ===== */
   .more-wrap{position:relative !important;display:inline-block !important;}
   .more-btn{cursor:pointer !important;padding-bottom:5px !important;white-space:nowrap !important;color:#ccc !important;font-weight:600 !important;}
   .more-menu{display:none !important;position:absolute !important;top:28px !important;right:0 !important;background:#17171F !important;border:1px solid rgba(255,255,255,.15) !important;border-radius:14px !important;padding:6px !important;min-width:160px !important;box-shadow:0 15px 40px rgba(0,0,0,.6) !important;z-index:999 !important;}
@@ -97,7 +98,6 @@
 <span onclick="window.location.href='privacy.html'; closeMobileMenu();">Privacy Policy</span>
 <span onclick="goToLessonsLocked(event); closeMobileMenu();" style="color:#ffffff;">👑 Enter Monéra</span>
 </div>
-<!-- ADMIN KING BAR REMOVED - IT DESTROYED THE STYLE -->
 <div id="tab-home" class="tab-page active">
 <header class="hero" id="home">
   <div id="guestHero">
@@ -337,7 +337,7 @@ function moneraGetDeviceIdLocal(){
 function isMoneraAdmin(){
   try{ var u = getLocalUser(); if(!u || !u.email) return false; return u.email.toLowerCase() === 'monerakingofmoney@gmail.com'; }catch(e){ return false; }
 }
-function showAdminBox(){ /* ADMIN BAR REMOVED - KEEPS STYLE CLEAN */ return; }
+function showAdminBox(){ return; }
 function adminSendUpdate(){ return; }
 function moneraSaveNotifyEmail(email, name){
   try{

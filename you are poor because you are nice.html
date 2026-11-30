@@ -7,37 +7,46 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#000;color:#fff;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
-  .top-bar{display:flex;justify-content:space-between;max-width:600px;margin:0 auto 14px}
-  .top-bar button{background:none;border:none;color:#e8c97a;font-size:15px;font-weight:700;cursor:pointer}
+  body{background:#08090B;color:#fff;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
+  .top-bar{display:flex;justify-content:space-between;max-width:640px;margin:0 auto 14px}
+  .top-bar button{background:none;border:none;color:#F9D889;font-size:15px;font-weight:700;cursor:pointer}
   .lesson-head{text-align:center;margin-bottom:6px}
-  .lesson-head h1{font-size:19px;letter-spacing:1px}
-  .lesson-head h1 span{color:#e8c97a}
-  .lesson-meta{text-align:center;color:#888;font-size:12px;margin-bottom:18px}
-  .progress-bar{max-width:600px;margin:0 auto 6px;height:4px;background:#222;border-radius:99px;overflow:hidden}
-  .progress-fill{height:100%;background:#e8c97a;width:11%;transition:width .6s ease}
-  .progress-text{text-align:center;color:#888;font-size:12px;margin-bottom:18px}
-  .stage{max-width:600px;margin:0 auto;position:relative;min-height:440px}
-  .card{background:#0d0d0d;border:1px solid #1a1a1a;border-radius:14px;padding:24px 20px;cursor:pointer;position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px) scale(.98);transition:opacity .6s ease, transform .6s ease, box-shadow .6s ease}
+  .lesson-head h1{font-size:19px;letter-spacing:1px;line-height:1.4}
+  .lesson-head h1 span{color:#F9D889}
+  .lesson-meta{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+  .progress-bar{max-width:640px;margin:0 auto 6px;height:6px;background:#222;border-radius:99px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(135deg,#F9D889,#E9B94F);width:11%;transition:width .6s ease}
+  .progress-text{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+  .stage{max-width:640px;margin:0 auto;position:relative;min-height:520px}
+  .card{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),radial-gradient(ellipse at 0% 0%,rgba(48,42,100,.40),transparent 60%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(190,176,220,.24);border-radius:30px;padding:28px 24px;cursor:pointer;position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px) scale(.98);transition:opacity .6s ease, transform .6s ease, box-shadow .6s ease;box-shadow:0 15px 40px rgba(0,0,0,.25)}
   .card.active{position:relative;opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
-  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-  .card-head b{color:#e8c97a;font-size:14px;letter-spacing:1px;font-weight:800}
-  .card-head span{color:#888;font-size:12px;letter-spacing:1px}
-  .topic{color:#e8c97a;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:10px}
-  .card h2{font-size:34px;line-height:1.05;font-weight:900;text-transform:uppercase;margin-bottom:16px}
-  .card p.desc{color:#cfcfcf;font-size:16px;line-height:1.6;margin-bottom:22px}
-  .remember{color:#e8c97a;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
-  .remember-text{font-size:17px;line-height:1.55;font-weight:700;margin-bottom:20px}
-  .card-foot{border-top:1px solid #1f1f1f;padding-top:12px;color:#e8c97a;font-size:10px;letter-spacing:1.5px;font-weight:700}
-  .card.clicked{box-shadow:0 0 0 2px #e8c97a, 0 0 60px rgba(232,201,122,.65), 0 0 120px rgba(232,201,122,.35) !important;transform:scale(1.02) !important}
-  .card.fading-out{opacity:0 !important;transform:translateY(-20px) scale(.98) !important;box-shadow:0 0 80px rgba(232,201,122,.85) !important}
-  .tap-hint{text-align:center;color:#888;font-size:13px;margin-top:18px}
-  .done{background:#0d0d0d;border:1px solid #e8c97a;border-radius:14px;padding:30px 20px;text-align:center;display:none;max-width:600px;margin:0 auto}
+  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+  .card-head b{color:#D5D0E1;font-size:13px;letter-spacing:1px;font-weight:700}
+  .card-head span{color:#A8A5B3;font-size:12px;letter-spacing:1px}
+  .topic{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:12px}
+  .card h2{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.5px;margin-bottom:16px}
+  .card p.desc{color:#D1CFD9;font-size:16px;line-height:1.7;margin-bottom:24px}
+  .remember{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
+  .remember-text{font-size:17px;line-height:1.6;font-weight:700;margin-bottom:20px}
+  .card-foot{border-top:1px solid rgba(255,255,255,.08);padding-top:14px;color:#A8A5B3;font-size:10px;letter-spacing:1.5px;font-weight:700}
+  .card.clicked{box-shadow:0 0 0 2px #F9D889, 0 0 60px rgba(249,216,137,.5) !important;transform:scale(1.01) !important}
+  .card.fading-out{opacity:0 !important;transform:translateY(-20px) scale(.98) !important;box-shadow:0 0 80px rgba(249,216,137,.6) !important}
+  .tap-hint{text-align:center;color:#A8A5B3;font-size:13px;margin-top:18px}
+  .done{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(244,201,107,.5);border-radius:30px;padding:32px 24px;text-align:center;display:none;max-width:640px;margin:0 auto}
   .done.show{display:block}
-  .done button{background:#e8c97a;color:#000;border:none;padding:14px 20px;border-radius:999px;font-weight:900;width:100%;cursor:pointer;margin-top:10px}
-  .done button.secondary{background:#222;color:#fff}
+  .done button{background:#fff;color:#09090D;border:none;padding:16px 20px;border-radius:20px;font-weight:800;font-size:16px;width:100%;cursor:pointer;margin-top:10px}
+  .done button:hover{background:#F4C96B}
+  .done button.secondary{background:rgba(255,255,255,.12);color:#fff}
   #lockOverlay{display:none;position:fixed;inset:0;background:#000;z-index:9999;align-items:center;justify-content:center;text-align:center;padding:20px;}
   #lockOverlay.show{display:flex;}
+  @media(min-width:601px){
+    body{padding:22px 20px 60px}
+    .lesson-head h1{font-size:22px}
+    .card{padding:34px 30px}
+    .card h2{font-size:36px}
+    .card p.desc{font-size:17px}
+    .stage{min-height:480px}
+  }
 </style>
 </head>
 <body>
@@ -65,92 +74,92 @@
 <div class="stage" id="stage">
 
   <div class="card active">
-    <div class="card-head"><b>MONÉRA</b><span>01 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>01 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>You Are Poor Because You Are Nice</h2>
-    <p class="desc">You are poor because you are nice.</p>
+    <p class="desc">You are poor because you are nice. Read that again King. It does not mean you must be arrogant or evil. It does not mean you must hurt people. It means you are afraid to ask for money. You are afraid to convince someone to pay you. You are afraid to say, "My work is worth this." And that fear is keeping you poor.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">It does not mean you must be arrogant or evil. It means you are afraid to ask for money. You are afraid to convince someone to pay you.</div>
+    <div class="remember-text">It does not mean be evil. It means stop being afraid to ask.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>02 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>02 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Money Goes With Selling</h2>
-    <p class="desc">Money goes hand in hand with selling.</p>
+    <p class="desc">Money goes hand in hand with selling. You cannot separate them. To make money, you must try to gain. You must convince someone to give you money. In exchange for a good or a service. That is the game. If you refuse to play the game, you will never win the game.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">To make money, you must try to gain. You must convince someone to give you money. In exchange for a good or a service.</div>
+    <div class="remember-text">To make money, you must convince someone to pay you.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>03 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>03 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Nice People Are Afraid To Benefit</h2>
-    <p class="desc">When you are too nice, you are afraid to benefit.</p>
+    <p class="desc">When you are too nice, you are afraid to benefit. You feel bad to charge. You feel bad to ask for profit. You do the work, you help the person, then you say, "Ah, it's fine, don't worry, pay me whatever." So you stay poor, even when you work hard. Hard work without charging is just free labour.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">You feel bad to charge. You feel bad to ask for profit. So you stay poor, even when you work hard.</div>
+    <div class="remember-text">You feel bad to charge. So you stay poor, even when you work hard.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>04 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>04 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Rich People Are Not Afraid To Ask</h2>
-    <p class="desc">Rich people are not afraid to ask for money.</p>
+    <p class="desc">Rich people are not afraid to ask for money. They are not afraid to sell. They always try to gain from every deal. They walk into a room and say, "This is my price. This is what I offer. Take it or leave it." That is why they grow, and nice people stay behind. Not because they are smarter — because they are bolder.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">They are not afraid to sell. They always try to gain from every deal. That is why they grow, and nice people stay behind.</div>
+    <div class="remember-text">They are not afraid to sell. That is why they grow.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>05 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>05 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>They Value Money More Than Service</h2>
-    <p class="desc">Many rich people value money more than the service.</p>
+    <p class="desc">Many rich people value money more than the service. They value money more than the goods they sell. They think about profit first. They think about the sale first. Is that always right? No. But look at the result — they are not broke. They understand that business is business. Feeling good is not the same as getting paid.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">They value money more than the goods they sell. They think about profit first. They think about the sale first.</div>
+    <div class="remember-text">They think about profit first. They think about the sale first.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>06 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>06 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Nice People Fear God Watching</h2>
-    <p class="desc">Nice people are afraid to do some things.</p>
+    <p class="desc">Nice people are afraid to do some things. They feel it does not sit well with their soul. They know God is watching. So they hold back, and they stay poor. King, listen — God is not against you earning. God is not against you charging for your work. Earning honestly is not a sin. Being afraid to earn is not holiness — it is fear.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">They feel it does not sit well with their soul. They know God is watching. So they hold back, and they stay poor.</div>
+    <div class="remember-text">Earning honestly is not a sin. Don't let fear dress up as goodness.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>07 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>07 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Life Is About Surviving</h2>
-    <p class="desc">Life is all about trying to make things and survive.</p>
+    <p class="desc">Life is all about trying to make things and survive. You must find ways to survive. Being too nice will not pay your bills. Being too nice will not feed your family. Being too nice will not build your future. You must learn to sell and to earn. Kindness without money is just good intentions.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">You must find ways to survive. Being too nice will not pay your bills. You must learn to sell and to earn.</div>
+    <div class="remember-text">Being too nice will not pay your bills. Learn to sell and to earn.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>08 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>08 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Some People Sell What Hurts People</h2>
-    <p class="desc">Some businesses just try to benefit.</p>
+    <p class="desc">Now be careful King, because there is a dark side. Some businesses just try to benefit. They sell things that don't really help people. They sell things that promise energy or weight loss. They do it only to gain money. They don't care if it works. They don't care if it hurts. That is NOT what MONÉRA teaches. We will learn to sell with honesty — to gain, yes, but without lying.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">They sell things that don't really help people. They sell things that promise energy or weight loss. They do it only to gain money.</div>
+    <div class="remember-text">Don't sell lies to gain money. Sell real value.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>09 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>09 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Don't Be Too Nice To Sell</h2>
-    <p class="desc">You don't need to be evil to be rich.</p>
+    <p class="desc">You don't need to be evil to be rich. You don't need to lie, cheat, or hurt people. But you cannot be too nice to sell. Learn to ask, learn to convince, learn to charge. If you never ask for money, money will never come to you. Be kind in your heart, but be bold in your business.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">But you cannot be too nice to sell. Learn to ask, learn to convince, learn to charge. If you never ask for money, money will never come to you.</div>
+    <div class="remember-text">If you never ask for money, money will never come to you.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
@@ -159,7 +168,7 @@
 <div class="done" id="doneBox">
   <div style="font-size:40px">👑</div>
   <h2 style="margin:10px 0">Lesson Complete</h2>
-  <p style="color:#aaa;line-height:1.6;margin-bottom:10px">You finished all 9 cards King.</p>
+  <p style="color:#D1CFD9;line-height:1.6;margin-bottom:10px">You finished all 9 cards King. From today, you stop apologising for charging. Your work has value. Say your price with confidence.</p>
   <button onclick="window.location.href='lessons.html'">Done - Back To Lessons →</button>
   <button class="secondary" onclick="restart()">Replay Lesson ↺</button>
 </div>
@@ -198,7 +207,6 @@ cards.forEach(card=>{
     },350);
   });
 });
-// ===== LOCK CHECK - LOGIN REQUIRED - FIXED =====
 (async function(){
   var overlay = document.getElementById('lockOverlay');
   try{

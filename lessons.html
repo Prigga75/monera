@@ -41,8 +41,8 @@
   .search-clear{background:#222 !important;color:#fff !important;padding:0 12px !important;font-size:16px !important;display:none;}
   #searchCount{text-align:center;color:#aaa;font-size:13px;margin:8px 0 4px 0;min-height:18px;}
   #noResults{display:none;text-align:center;color:#fff;font-size:18px;padding:50px 15px;line-height:1.6;}
+  #adminBox{display:none !important;}
   @media (max-width: 900px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
-  /* ===== 19. PREMIUM MOBILE - UNCHANGED ===== */
   @media screen and (max-width: 600px) {
     body{background:#08090B !important;}
     nav{padding:22px 22px !important;background:#08090B !important;border-bottom:none !important;}
@@ -73,7 +73,6 @@
     .glass-card .glass-btn-row button:hover{background:#F4C96B !important;}
     .glass-card .glass-icons{display:none !important;}
   }
-  /* ===== 20. LAPTOP TOP FIX - DESKTOP ONLY - MUST BE LAST ===== */
   .more-wrap{position:relative !important;display:inline-block !important;}
   .more-btn{cursor:pointer !important;padding-bottom:5px !important;white-space:nowrap !important;color:#ccc !important;font-weight:600 !important;}
   .more-menu{display:none !important;position:absolute !important;top:28px !important;right:0 !important;background:#17171F !important;border:1px solid rgba(255,255,255,.15) !important;border-radius:14px !important;padding:6px !important;min-width:160px !important;box-shadow:0 15px 40px rgba(0,0,0,.6) !important;z-index:999 !important;}
@@ -87,8 +86,6 @@
     nav .links{display:flex !important;gap:22px !important;font-size:13.5px !important;flex:1 !important;justify-content:center !important;flex-wrap:nowrap !important;align-items:center !important;}
     nav .links span{padding-bottom:2px !important;white-space:nowrap !important;}
     nav .avatar{flex-shrink:0 !important;width:38px !important;height:38px !important;}
-    #adminBox{max-width:720px !important;margin:14px auto 0 auto !important;border-radius:999px !important;padding:10px 10px 10px 20px !important;font-size:13px !important;display:flex !important;align-items:center !important;justify-content:space-between !important;gap:12px !important;box-shadow:0 8px 25px rgba(0,0,0,.3) !important;text-align:left !important;}
-    #adminBox button{margin-left:0 !important;flex-shrink:0 !important;padding:9px 16px !important;font-size:12px !important;}
     .wrap{padding:28px 28px 80px !important;}
     .wrap h1{font-size:36px !important;text-align:left !important;}
     .wrap .sub{text-align:left !important;}
@@ -99,7 +96,6 @@
     .search-box button{width:48px !important;height:48px !important;min-width:48px !important;border-radius:50% !important;background:#17182D !important;color:#FFFFFF !important;padding:0 !important;}
     .search-box button svg{stroke:#FFFFFF !important;}
     .search-clear{background:#17182D !important;color:#fff !important;}
-    /* Laptop cards stay premium-ish but 4-col */
     .glass-card{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.28),transparent 55%),radial-gradient(ellipse at 0% 0%,rgba(48,42,100,.30),transparent 60%),linear-gradient(145deg,#171629,#101019 65%,#171326) !important;border:1px solid rgba(190,176,220,.22) !important;border-radius:22px !important;padding:22px 20px !important;}
     .glass-card h2{font-size:21px !important;min-height:56px !important;}
     .glass-card .desc{font-size:14px !important;}
@@ -117,10 +113,7 @@
 <div class="links"><span onclick="window.location.href='index.html'">Home</span><span class="active">Lessons</span><span onclick="showMotivation()" style="cursor:pointer;">Motivation</span><span onclick="showProfileView()" style="cursor:pointer;">Account</span><div class="more-wrap"><span class="more-btn" onclick="event.stopPropagation(); document.getElementById('moreMenu').classList.toggle('show')">••• More ▾</span><div class="more-menu" id="moreMenu"><span onclick="window.location.href='about.html'">About</span><span onclick="window.location.href='contact.html'">Contact</span><span onclick="window.location.href='terms.html'">Terms</span><span onclick="window.location.href='privacy.html'">Privacy</span></div></div></div>
 <div class="avatar" id="lessonsAvatar" onclick="showProfileView()" style="cursor:pointer;">M</div>
 </nav>
-<div id="adminBox" style="display:none; background:#ffffff; color:#000; text-align:center; padding:12px 14px; font-weight:900; font-size:14px;">
-  👑 ADMIN KING — <span id="adminCount">0</span> people waiting for updates
-  <button onclick="adminSendUpdate()" style="background:#000; color:#fff; border:none; padding:10px 16px; border-radius:999px; font-weight:900; margin-left:10px; cursor:pointer; font-size:13px;">📩 Send New Lesson Alert →</button>
-</div>
+<!-- ADMIN KING BAR REMOVED - IT DESTROYED THE STYLE -->
 <div class="wrap">
 <h1>Your Learning Path</h1>
 <div class="search-wrap">
@@ -255,6 +248,8 @@ function clearSearch(){
   searchLessons();
   document.getElementById('searchInput').focus();
 }
+function showAdminBox(){ /* ADMIN BAR REMOVED */ return; }
+function adminSendUpdate(){ return; }
 var motTips = ["A King does not wait for motivation. He moves, and motivation follows him.","Small money saved every day becomes big money. Start today, King.","Don't compare your Chapter 1 to someone else's Chapter 10.","Discipline beats motivation. Do it even when you don't feel like it.","Your future self is watching what you do today. Make him proud."];
 var motIndex = 0;
 function showMotivation(){ document.getElementById('motText').textContent = motTips[motIndex]; document.getElementById('motivationPopup').classList.add('show'); }

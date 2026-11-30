@@ -7,37 +7,46 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#000;color:#fff;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
-  .top-bar{display:flex;justify-content:space-between;max-width:600px;margin:0 auto 14px}
-  .top-bar button{background:none;border:none;color:#e8c97a;font-size:15px;font-weight:700;cursor:pointer}
+  body{background:#08090B;color:#fff;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
+  .top-bar{display:flex;justify-content:space-between;max-width:640px;margin:0 auto 14px}
+  .top-bar button{background:none;border:none;color:#F9D889;font-size:15px;font-weight:700;cursor:pointer}
   .lesson-head{text-align:center;margin-bottom:6px}
-  .lesson-head h1{font-size:19px;letter-spacing:1px}
-  .lesson-head h1 span{color:#e8c97a}
-  .lesson-meta{text-align:center;color:#888;font-size:12px;margin-bottom:18px}
-  .progress-bar{max-width:600px;margin:0 auto 6px;height:4px;background:#222;border-radius:99px;overflow:hidden}
-  .progress-fill{height:100%;background:#e8c97a;width:11%;transition:width .6s ease}
-  .progress-text{text-align:center;color:#888;font-size:12px;margin-bottom:18px}
-  .stage{max-width:600px;margin:0 auto;position:relative;min-height:440px}
-  .card{background:#0d0d0d;border:1px solid #1a1a1a;border-radius:14px;padding:24px 20px;cursor:pointer;position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px) scale(.98);transition:opacity .6s ease, transform .6s ease, box-shadow .6s ease}
+  .lesson-head h1{font-size:19px;letter-spacing:1px;line-height:1.4}
+  .lesson-head h1 span{color:#F9D889}
+  .lesson-meta{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+  .progress-bar{max-width:640px;margin:0 auto 6px;height:6px;background:#222;border-radius:99px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(135deg,#F9D889,#E9B94F);width:11%;transition:width .6s ease}
+  .progress-text{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+  .stage{max-width:640px;margin:0 auto;position:relative;min-height:520px}
+  .card{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),radial-gradient(ellipse at 0% 0%,rgba(48,42,100,.40),transparent 60%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(190,176,220,.24);border-radius:30px;padding:28px 24px;cursor:pointer;position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px) scale(.98);transition:opacity .6s ease, transform .6s ease, box-shadow .6s ease;box-shadow:0 15px 40px rgba(0,0,0,.25)}
   .card.active{position:relative;opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
-  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-  .card-head b{color:#e8c97a;font-size:14px;letter-spacing:1px;font-weight:800}
-  .card-head span{color:#888;font-size:12px;letter-spacing:1px}
-  .topic{color:#e8c97a;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:10px}
-  .card h2{font-size:34px;line-height:1.05;font-weight:900;text-transform:uppercase;margin-bottom:16px}
-  .card p.desc{color:#cfcfcf;font-size:16px;line-height:1.6;margin-bottom:22px}
-  .remember{color:#e8c97a;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
-  .remember-text{font-size:17px;line-height:1.55;font-weight:700;margin-bottom:20px}
-  .card-foot{border-top:1px solid #1f1f1f;padding-top:12px;color:#e8c97a;font-size:10px;letter-spacing:1.5px;font-weight:700}
-  .card.clicked{box-shadow:0 0 0 2px #e8c97a, 0 0 60px rgba(232,201,122,.65), 0 0 120px rgba(232,201,122,.35) !important;transform:scale(1.02) !important}
-  .card.fading-out{opacity:0 !important;transform:translateY(-20px) scale(.98) !important;box-shadow:0 0 80px rgba(232,201,122,.85) !important}
-  .tap-hint{text-align:center;color:#888;font-size:13px;margin-top:18px}
-  .done{background:#0d0d0d;border:1px solid #e8c97a;border-radius:14px;padding:30px 20px;text-align:center;display:none;max-width:600px;margin:0 auto}
+  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+  .card-head b{color:#D5D0E1;font-size:13px;letter-spacing:1px;font-weight:700}
+  .card-head span{color:#A8A5B3;font-size:12px;letter-spacing:1px}
+  .topic{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:12px}
+  .card h2{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.5px;margin-bottom:16px}
+  .card p.desc{color:#D1CFD9;font-size:16px;line-height:1.7;margin-bottom:24px}
+  .remember{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
+  .remember-text{font-size:17px;line-height:1.6;font-weight:700;margin-bottom:20px}
+  .card-foot{border-top:1px solid rgba(255,255,255,.08);padding-top:14px;color:#A8A5B3;font-size:10px;letter-spacing:1.5px;font-weight:700}
+  .card.clicked{box-shadow:0 0 0 2px #F9D889, 0 0 60px rgba(249,216,137,.5) !important;transform:scale(1.01) !important}
+  .card.fading-out{opacity:0 !important;transform:translateY(-20px) scale(.98) !important;box-shadow:0 0 80px rgba(249,216,137,.6) !important}
+  .tap-hint{text-align:center;color:#A8A5B3;font-size:13px;margin-top:18px}
+  .done{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(244,201,107,.5);border-radius:30px;padding:32px 24px;text-align:center;display:none;max-width:640px;margin:0 auto}
   .done.show{display:block}
-  .done button{background:#e8c97a;color:#000;border:none;padding:14px 20px;border-radius:999px;font-weight:900;width:100%;cursor:pointer;margin-top:10px}
-  .done button.secondary{background:#222;color:#fff}
+  .done button{background:#fff;color:#09090D;border:none;padding:16px 20px;border-radius:20px;font-weight:800;font-size:16px;width:100%;cursor:pointer;margin-top:10px}
+  .done button:hover{background:#F4C96B}
+  .done button.secondary{background:rgba(255,255,255,.12);color:#fff}
   #lockOverlay{display:none;position:fixed;inset:0;background:#000;z-index:9999;align-items:center;justify-content:center;text-align:center;padding:20px;}
   #lockOverlay.show{display:flex;}
+  @media(min-width:601px){
+    body{padding:22px 20px 60px}
+    .lesson-head h1{font-size:22px}
+    .card{padding:34px 30px}
+    .card h2{font-size:36px}
+    .card p.desc{font-size:17px}
+    .stage{min-height:480px}
+  }
 </style>
 </head>
 <body>
@@ -65,92 +74,92 @@
 <div class="stage" id="stage">
 
   <div class="card active">
-    <div class="card-head"><b>MONÉRA</b><span>01 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>01 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Money Is Not Paper, Money Is People</h2>
-    <p class="desc">Money is not paper. Money is people.</p>
+    <p class="desc">Money is not paper. Money is people. Don't focus on paper. Focus on people. We get money from people. People are the real money. Paper is just the receipt. People are the source. If you understand this one lesson, you will never chase money the wrong way again.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">Don't focus on paper. Focus on people. We get money from people. People are the real money.</div>
+    <div class="remember-text">Don't focus on paper. Focus on people.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>02 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>02 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>We Don't Print Money</h2>
-    <p class="desc">We are not the bank. We don't print money.</p>
+    <p class="desc">We are not the bank. We don't print money. We take money from other people. That means people are the ones we need most. Without people, there is no money. Without customers, there is no business. Without people trusting you, there is no sale. So stop asking "How do I get money?" Start asking "How do I serve people?"</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">We take money from other people. That means people are the ones we need most. Without people, there is no money.</div>
+    <div class="remember-text">Without people, there is no money.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>03 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>03 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Trade Is About People</h2>
-    <p class="desc">Even if we didn't use cash as trade.</p>
+    <p class="desc">Even if we didn't use cash as trade, people would still trade to get what they want. To get what we need, we go to people. Everything we need comes from people. Food comes from people. Clothes come from people. Houses are built by people. Money is just the middleman. People were the trade before paper, and people will be the trade after paper.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">People would still trade to get what they want. To get what we need, we go to people. Everything we need comes from people.</div>
+    <div class="remember-text">Everything we need comes from people.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>04 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>04 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Don't Chase Money First</h2>
-    <p class="desc">When you start a business, don't focus on getting money.</p>
+    <p class="desc">When you start a business, don't focus on getting money. If you only chase money, it will ruin everything for you. Money will run away from you. Because people can feel when you only want their money. They can feel when you don't care about them. And when people feel used, they leave. Focus on people first, money will follow.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">If you only chase money, it will ruin everything for you. Money will run away from you. Focus on people first, money will follow.</div>
+    <div class="remember-text">Focus on people first, money will follow.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>05 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>05 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Focus On The Customer</h2>
-    <p class="desc">Your customers are the ones you need to focus on.</p>
+    <p class="desc">Your customers are the ones you need to focus on. Focus on making customers come back next time. Focus on making more customers come to your shop. Customers are your business. Not your logo. Not your shop. Not your product. Your customers. Lose your customers, you lose everything. Keep your customers, you keep everything.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">Focus on making customers come back next time. Focus on making more customers come to your shop. Customers are your business.</div>
+    <div class="remember-text">Customers are your business.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>06 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>06 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>What Does The Customer Want?</h2>
-    <p class="desc">Ask yourself what the customer wants.</p>
+    <p class="desc">Ask yourself what the customer wants. Ask how the customer wants to be treated. Listen to what they want. Give them what they want. Most business owners never ask. They just sell what THEY want to sell. But the King asks. The King listens. The King serves. And the people reward the King who listens.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">Ask how the customer wants to be treated. Listen to what they want. Give them what they want.</div>
+    <div class="remember-text">Listen to what they want. Give them what they want.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>07 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>07 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Treat People Well</h2>
-    <p class="desc">How you treat people decides if they come back.</p>
+    <p class="desc">How you treat people decides if they come back. Treat them well and they will bring others. Treat them badly and they will never return. Good treatment brings good money. One rude moment can kill a customer forever. One kind moment can keep a customer for life. Your character is your marketing.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">Treat them well and they will bring others. Treat them badly and they will never return. Good treatment brings good money.</div>
+    <div class="remember-text">Good treatment brings good money.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>08 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>08 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>More People, More Money</h2>
-    <p class="desc">More happy customers means more money.</p>
+    <p class="desc">More happy customers means more money. One happy customer tells another customer. That is how a small shop grows big. People bring people, and people bring money. You don't need a big advert. You need happy people. Happy people ARE the advert. Happy people are the best marketing in the world, and it's free.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">One happy customer tells another customer. That is how a small shop grows big. People bring people, and people bring money.</div>
+    <div class="remember-text">People bring people, and people bring money.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
   <div class="card">
-    <div class="card-head"><b>MONÉRA</b><span>09 / 09</span></div>
+    <div class="card-head"><b>👑 MONÉRA</b><span>09 / 09</span></div>
     <div class="topic">TOPIC</div>
     <h2>Money Is People</h2>
-    <p class="desc">So remember this always.</p>
+    <p class="desc">So remember this always. Money is not paper. Money is people. Take care of people, and people will take care of you. Focus on people first. When you wake up, think about people. When you build, build for people. When you sell, serve people. The paper will follow the people.</p>
     <div class="remember">REMEMBER</div>
-    <div class="remember-text">Money is not paper. Money is people. Take care of people, and people will take care of you. Focus on people first.</div>
+    <div class="remember-text">Take care of people, and people will take care of you.</div>
     <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
   </div>
 
@@ -159,7 +168,7 @@
 <div class="done" id="doneBox">
   <div style="font-size:40px">👑</div>
   <h2 style="margin:10px 0">Lesson Complete</h2>
-  <p style="color:#aaa;line-height:1.6;margin-bottom:10px">You finished all 9 cards King.</p>
+  <p style="color:#D1CFD9;line-height:1.6;margin-bottom:10px">You finished all 9 cards King. From today, you don't chase paper — you serve people.</p>
   <button onclick="window.location.href='lessons.html'">Done - Back To Lessons →</button>
   <button class="secondary" onclick="restart()">Replay Lesson ↺</button>
 </div>
@@ -198,7 +207,6 @@ cards.forEach(card=>{
     },350);
   });
 });
-// ===== LOCK CHECK - LOGIN REQUIRED - FIXED =====
 (async function(){
   var overlay = document.getElementById('lockOverlay');
   try{

@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Money-Making Strategy | MONÉRA</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#08090B;color:#fff;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
+.top-bar{display:flex;justify-content:space-between;max-width:640px;margin:0 auto 14px}
+.top-bar button{background:none;border:none;color:#F9D889;font-size:15px;font-weight:700;cursor:pointer}
+.lesson-head{text-align:center;margin-bottom:6px}
+.lesson-head h1{font-size:19px;letter-spacing:1px;line-height:1.4}
+.lesson-head h1 span{color:#F9D889}
+.lesson-meta{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+.progress-bar{max-width:640px;margin:0 auto 6px;height:6px;background:#222;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(135deg,#F9D889,#E9B94F);width:9%;transition:width .6s ease}
+.progress-text{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+.stage{max-width:640px;margin:0 auto;position:relative;min-height:520px}
+.card{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),radial-gradient(ellipse at 0% 0%,rgba(48,42,100,.40),transparent 60%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(190,176,220,.24);border-radius:30px;padding:28px 24px;cursor:pointer;position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px) scale(.98);transition:opacity .6s ease, transform .6s ease, box-shadow .6s ease;box-shadow:0 15px 40px rgba(0,0,0,.25)}
+.card.active{position:relative;opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.card-head b{color:#D5D0E1;font-size:13px;letter-spacing:1px;font-weight:700}
+.card-head span{color:#A8A5B3;font-size:12px;letter-spacing:1px}
+.topic{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:12px}
+.card h2{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.5px;margin-bottom:16px;color:#FFFFFF}
+.card p.desc{color:#D1CFD9;font-size:16px;line-height:1.7;margin-bottom:24px}
+.remember{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
+.remember-text{font-size:17px;line-height:1.6;font-weight:700;margin-bottom:20px;color:#FFFFFF}
+.card-foot{border-top:1px solid rgba(255,255,255,.08);padding-top:14px;color:#A8A5B3;font-size:10px;letter-spacing:1.5px;font-weight:700}
+.card.clicked{box-shadow:0 0 0 2px #F9D889, 0 0 60px rgba(249,216,137,.5) !important;transform:scale(1.01) !important}
+.card.fading-out{opacity:0 !important;transform:translateY(-20px) scale(.98) !important;box-shadow:0 0 80px rgba(249,216,137,.6) !important}
+.tap-hint{text-align:center;color:#A8A5B3;font-size:13px;margin-top:18px}
+.done{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(244,201,107,.5);border-radius:30px;padding:32px 24px;text-align:center;display:none;max-width:640px;margin:0 auto}
+.done.show{display:block}
+.done h2{color:#FFFFFF}
+.done button{background:#FFFFFF;color:#09090D;border:none;padding:16px 20px;border-radius:20px;font-weight:800;font-size:16px;width:100%;cursor:pointer;margin-top:10px}
+.done button:hover{background:#F4C96B}
+.done button.secondary{background:rgba(255,255,255,.12);color:#fff}
+#lockOverlay{display:none;position:fixed;inset:0;background:#08090B;z-index:9999;align-items:center;justify-content:center;text-align:center;padding:20px;}
+#lockOverlay.show{display:flex;}
+#lockOverlay h2{color:#FFFFFF}
+#lockOverlay p{color:#A8A5B3 !important}
+@media(min-width:601px){
+body{padding:22px 20px 60px}
+.lesson-head h1{font-size:22px}
+.card{padding:34px 30px}
+.card h2{font-size:36px}
+.card p.desc{font-size:17px}
+.stage{min-height:480px}
+}
+</style>
+</head>
+<body>
+
+<div id="lockOverlay">
+<div>
+<div style="font-size:48px;">🔒</div>
+<h2 style="margin:12px 0;">MONÉRA IS LOCKED</h2>
+<p style="color:#aaa;line-height:1.6;">Login first King 👑 Members only.</p>
+<button onclick="window.location.href='index.html?need_login=1'" style="background:#F9D889;color:#000;border:none;padding:14px 24px;border-radius:999px;font-weight:900;cursor:pointer;margin-top:16px;width:100%;">Login To Unlock 👑</button>
+<button onclick="window.location.href='index.html'" style="background:#fff;color:#000;border:none;padding:14px 24px;border-radius:999px;font-weight:800;cursor:pointer;margin-top:10px;width:100%;">Back Home</button>
+</div>
+</div>
+
+<div class="top-bar">
+<button onclick="window.location.href='lessons.html'">← Back</button>
+<button onclick="window.location.href='index.html'">Home</button>
+</div>
+
+<div class="lesson-head"><h1>MONÉRA — <span>THE MONEY-MAKING STRATEGY</span></h1></div>
+<p class="lesson-meta">11 cards • The Money-Making Strategy</p>
+<div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+<p class="progress-text" id="pText">Card 1 of 11 — Tap card for next 👑</p>
+
+<div class="stage" id="stage">
+
+<div class="card active">
+<div class="card-head"><b>👑 MONÉRA</b><span>01 / 11</span></div>
+<div class="topic">TOPIC</div>
+<h2>Money Is In People</h2>
+<p class="desc">When you want to make money, you go for people. Okay? This is the one I was saying. When you want to make money, you go for people. You meet people's needs. You solve problems. Let's start from zero. Money is not in a button. Money is not in the air. Money is in people. People have money. The same people have money.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">Money is in people. Go to people.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>02 / 11</span></div>
+<div class="topic">TOPIC</div>
+<h2>Ask The Right Question</h2>
+<p class="desc">Go to someone and say, "What can I do for you, sir?" Then you just say, "Give me this amount, or I will do something for free so you can see my work." Maybe go to a garden and clean the garden, or what? That's from nothing. You do something. If you want to make money, you have to do something. If you are starting from zero, you go to people's houses. You meet people.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">Don't ask for money first. Ask how you can help first.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>03 / 11</span></div>
+<div class="topic">TOPIC</div>
+<h2>Don't Eat Your Seed</h2>
+<p class="desc">Try to come up with something you can help them with, so they can give you the small thing they have. And what you do? You don't eat it. What you do, you try to double it. You can go and buy something to sell. Then stand by the road. Sell. Sell. That's where you start. The first money is not for enjoying. The first money is for growing.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">First money is seed. Don't eat your seed. Plant it.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>04 / 11</span></div>
+<div class="topic">TOPIC</div>
+<h2>A Job Is A Start, Not The End</h2>
+<p class="desc">Or if you truly don't mind, you can go and find a job. And when you find a job, don't relax. You shouldn't relax. Try to figure out a way how you are going to make things up. Okay? The salary you get can make you rich. Even those people who are at the shop, they started somewhere. You don't just wake up and say, "I want money, where can I press?" You don't press anywhere. There is no way to press. You need to work.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">A job is a starting line, not a resting place.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>05 / 11</span></div>
+<div class="topic">TOPIC</div>
+<h2>There Is No Button To Press</h2>
+<p class="desc">Don't believe people telling you that you press this, go and buy and buy. No. That's not true. That's nonsense. So when you try to make money, you go for people. You don't go for some technical things, technology telling you people they use technology because technology is high, something you cannot understand. They even take advantage of people who don't know how technology works, because they tell you, "When you do these things, this is where I get money." No, they get money from you.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">If they say press a button to get rich, they are pressing YOUR button.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>06 / 11</span></div>
+<div class="topic">TOPIC</div>
+<h2>Analyse Everything You Lost</h2>
+<p class="desc">Look, before you do something, analyse everything you have. Everything you did, where you lost your money. Did they ask for your money? Yes, they asked for your money. So remember that. When you make money, you go for people. Smart people look back before they go forward. If every time you lost money, someone asked you to pay first, then you have learned the lesson.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">Check your past losses. The pattern will teach you.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>07 / 11</span></div>
+<div class="topic">TOPIC</div>
+<h2>Convince People Honestly</h2>
+<p class="desc">Try to find a way to convince people to give you money. Convince, not lie. Convince, not trick. Everyone is here to survive. So don't pay, don't be fooled, try this strategy. This mindset works. Money is on people. That's where the money is. You don't make money by praising this and that. Those people on those things, they are taking money from you in an advanced way. So go to people. Try to figure something that you can convince people about. You can help them. That is a way of surviving.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">Convince by helping. Lying gives you once. Helping gives you forever.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>08 / 11</span></div>
+<div class="topic">TOPIC</div>
+<h2>This Trick Works — Because It Is Real Work</h2>
+<p class="desc">Everyone who is in MONÉRA, they will know that this works. It is not like I am saying go and knock and beg. Everyone wants to see that convincing people is a way of making money. And it is true — when you solve a problem, people pay you happily. That is not a trick. That is business. That is the oldest business in the world: find a need, fill the need.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">Find a need. Fill the need. Get paid.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>09 / 11</span></div>
+<div class="topic">TOPIC</div>
+<h2>Start From Zero With Your Hands</h2>
+<p class="desc">Common sense, King. You don't need money to start. You need hands, legs, mouth, and courage. You can clean. You can carry. You can sell. You can help. You can talk. That is your starting capital. Most people wait for money to start. Smart people start, then money comes. Don't wait for perfect. Start with what you have, where you are.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">You don't need money to start. You need to start to get money.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>10 / 11</span></div>
+<div class="topic">TOPIC</div>
+<h2>Use Technology, Don't Be Used By It</h2>
+<p class="desc">Technology is good when YOU use it. Technology is bad when IT uses you. Use your phone to find people. Use your phone to show your work. Use your phone to sell. Don't use your phone to send your money to strangers who promise you will press and get rich. If you don't understand it, don't pay for it. Ask someone you trust. Learn first, pay never.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">If you don't understand it, don't pay for it.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>11 / 11</span></div>
+<div class="topic">TOPIC</div>
+<h2>The Strategy: People, Problem, Proof, Pay</h2>
+<p class="desc">Here is the strategy, King. One line. People — go to people. Problem — find their problem. Proof — do it for free or cheap first, show your work. Pay — then they will pay you willingly. Then double it. Then repeat. That is it. That is the money-making strategy. No button. No paying to make money. Just people, problem, proof, pay.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">People. Problem. Proof. Pay. Repeat.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+</div>
+
+<div class="done" id="doneBox">
+<div style="font-size:40px">👑</div>
+<h2 style="margin:10px 0">Lesson Complete</h2>
+<p style="color:#D1CFD9;line-height:1.6;margin-bottom:10px">You finished all 11 cards King. Money is in people. Go to people, solve their problem, show your work, get paid, don't eat your seed — double it. No button. No trick. Just work.</p>
+<button onclick="window.location.href='lessons.html'">Done - Back To Lessons →</button>
+<button class="secondary" onclick="restart()">Replay Lesson ↺</button>
+</div>
+
+<p class="tap-hint" id="tapHint">Tap card to continue →</p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="monera.js"></script>
+<script>
+var supabaseClient = null;
+try{
+supabaseClient = window.supabase.createClient('https://lssnzaokwxwnybqyinqt.supabase.co','sb_publishable_HcHsbZ8CQiRtVp3pHtZ-Gg_eRJXyaHv');
+window.supabaseClient = supabaseClient;
+}catch(e){}
+</script>
+<script>
+const cards=document.querySelectorAll('.card');
+let current=0,busy=false;
+function upd(){document.getElementById('fill').style.width=((current+1)/cards.length*100)+'%';document.getElementById('pText').textContent='Card '+(current+1)+' of '+cards.length+' — Tap card for next 👑';}
+upd();
+function show(i){cards.forEach((c,idx)=>{c.classList.remove('active','clicked','fading-out');if(idx===i)c.classList.add('active');});}
+function restart(){document.getElementById('doneBox').classList.remove('show');document.getElementById('tapHint').style.display='block';document.getElementById('stage').style.display='block';current=0;show(0);upd();}
+cards.forEach(card=>{
+card.addEventListener('click',()=>{
+if(busy)return;busy=true;
+card.classList.add('clicked');
+setTimeout(()=>{
+card.classList.remove('clicked');
+card.classList.add('fading-out');
+setTimeout(()=>{
+card.classList.remove('fading-out','active');
+if(current+1<cards.length){current++;show(current);upd();busy=false;}
+else{document.getElementById('stage').style.display='none';document.getElementById('tapHint').style.display='none';document.getElementById('doneBox').classList.add('show');document.getElementById('fill').style.width='100%';document.getElementById('pText').textContent='Lesson Complete 👑';busy=false;}
+window.scrollTo({top:0,behavior:'smooth'});
+},600);
+},350);
+});
+});
+(async function(){
+var overlay = document.getElementById('lockOverlay');
+try{
+if(typeof moneraCanAccessLesson === 'function'){
+var ok = await moneraCanAccessLesson();
+if(!ok){
+if(overlay) overlay.classList.add('show');
+setTimeout(function(){ window.location.href='index.html?need_login=1'; }, 1800);
+return;
+}
+if(overlay) overlay.classList.remove('show');
+} else {
+if(overlay) overlay.classList.add('show');
+setTimeout(function(){ window.location.href='index.html?need_login=1'; }, 1800);
+}
+}catch(e){
+if(overlay) overlay.classList.add('show');
+}
+})();
+</script>
+</body>
+</html>

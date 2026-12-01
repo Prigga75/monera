@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Hidden Value of Skills Nobody Wants to Sell | MONÉRA</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#08090B;color:#fff;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
+.top-bar{display:flex;justify-content:space-between;max-width:640px;margin:0 auto 14px}
+.top-bar button{background:none;border:none;color:#F9D889;font-size:15px;font-weight:700;cursor:pointer}
+.lesson-head{text-align:center;margin-bottom:6px}
+.lesson-head h1{font-size:19px;letter-spacing:1px;line-height:1.4}
+.lesson-head h1 span{color:#F9D889}
+.lesson-meta{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+.progress-bar{max-width:640px;margin:0 auto 6px;height:6px;background:#222;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(135deg,#F9D889,#E9B94F);width:10%;transition:width .6s ease}
+.progress-text{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+.stage{max-width:640px;margin:0 auto;position:relative;min-height:520px}
+.card{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),radial-gradient(ellipse at 0% 0%,rgba(48,42,100,.40),transparent 60%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(190,176,220,.24);border-radius:30px;padding:28px 24px;cursor:pointer;position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px) scale(.98);transition:opacity .6s ease, transform .6s ease, box-shadow .6s ease;box-shadow:0 15px 40px rgba(0,0,0,.25)}
+.card.active{position:relative;opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.card-head b{color:#D5D0E1;font-size:13px;letter-spacing:1px;font-weight:700}
+.card-head span{color:#A8A5B3;font-size:12px;letter-spacing:1px}
+.topic{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:12px}
+.card h2{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.5px;margin-bottom:16px;color:#FFFFFF}
+.card p.desc{color:#D1CFD9;font-size:16px;line-height:1.7;margin-bottom:24px}
+.remember{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
+.remember-text{font-size:17px;line-height:1.6;font-weight:700;margin-bottom:20px;color:#FFFFFF}
+.card-foot{border-top:1px solid rgba(255,255,255,.08);padding-top:14px;color:#A8A5B3;font-size:10px;letter-spacing:1.5px;font-weight:700}
+.card.clicked{box-shadow:0 0 0 2px #F9D889, 0 0 60px rgba(249,216,137,.5) !important;transform:scale(1.01) !important}
+.card.fading-out{opacity:0 !important;transform:translateY(-20px) scale(.98) !important;box-shadow:0 0 80px rgba(249,216,137,.6) !important}
+.tap-hint{text-align:center;color:#A8A5B3;font-size:13px;margin-top:18px}
+.done{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(244,201,107,.5);border-radius:30px;padding:32px 24px;text-align:center;display:none;max-width:640px;margin:0 auto}
+.done.show{display:block}
+.done h2{color:#FFFFFF}
+.done button{background:#FFFFFF;color:#09090D;border:none;padding:16px 20px;border-radius:20px;font-weight:800;font-size:16px;width:100%;cursor:pointer;margin-top:10px}
+.done button:hover{background:#F4C96B}
+.done button.secondary{background:rgba(255,255,255,.12);color:#fff}
+#lockOverlay{display:none;position:fixed;inset:0;background:#08090B;z-index:9999;align-items:center;justify-content:center;text-align:center;padding:20px;}
+#lockOverlay.show{display:flex;}
+#lockOverlay h2{color:#FFFFFF}
+#lockOverlay p{color:#A8A5B3 !important}
+@media(min-width:601px){
+body{padding:22px 20px 60px}
+.lesson-head h1{font-size:22px}
+.card{padding:34px 30px}
+.card h2{font-size:36px}
+.card p.desc{font-size:17px}
+.stage{min-height:480px}
+}
+</style>
+</head>
+<body>
+
+<div id="lockOverlay">
+<div>
+<div style="font-size:48px;">🔒</div>
+<h2 style="margin:12px 0;">MONÉRA IS LOCKED</h2>
+<p style="color:#aaa;line-height:1.6;">Login first King 👑 Members only.</p>
+<button onclick="window.location.href='index.html?need_login=1'" style="background:#F9D889;color:#000;border:none;padding:14px 24px;border-radius:999px;font-weight:900;cursor:pointer;margin-top:16px;width:100%;">Login To Unlock 👑</button>
+<button onclick="window.location.href='index.html'" style="background:#fff;color:#000;border:none;padding:14px 24px;border-radius:999px;font-weight:800;cursor:pointer;margin-top:10px;width:100%;">Back Home</button>
+</div>
+</div>
+
+<div class="top-bar">
+<button onclick="window.location.href='lessons.html'">← Back</button>
+<button onclick="window.location.href='index.html'">Home</button>
+</div>
+
+<div class="lesson-head"><h1>MONÉRA — <span>THE HIDDEN VALUE OF SKILLS NOBODY WANTS TO SELL</span></h1></div>
+<p class="lesson-meta">10 cards • The Hidden Value of Skills Nobody Wants to Sell</p>
+<div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+<p class="progress-text" id="pText">Card 1 of 10 — Tap card for next 👑</p>
+
+<div class="stage" id="stage">
+
+<div class="card active">
+<div class="card-head"><b>👑 MONÉRA</b><span>01 / 10</span></div>
+<div class="topic">TOPIC</div>
+<h2>The Hidden Value Nobody Sees</h2>
+<p class="desc">To be rich, you need different traits. It is not only about money. It is about how you handle yourself and how you control yourself. We are not the same people. We have different behaviours and different beliefs. But there is a skill you are born with that can help you make money.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">Rich is not only money. Rich is how you handle yourself.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>02 / 10</span></div>
+<div class="topic">TOPIC</div>
+<h2>Don't Overreact. Sell That Skill.</h2>
+<p class="desc">The first skill is: don't overreact. That is a skill. You can sell that skill. Even if a rude customer comes to you, don't react badly. Always try to handle your emotions and control your emotions. That is the number one skill when you run a business or when you are trying to make money.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">Don't overreact. Control yourself.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>03 / 10</span></div>
+<div class="topic">TOPIC</div>
+<h2>The Drink Seller Test</h2>
+<p class="desc">Imagine you are selling drinks. You walk to a customer and say, "I am selling drinks, would you like one?" The customer answers you in a rude way. You don't shout back. You control yourself. You reply with respect and you ignore the insult. That is how you keep the sale.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">Rude customer? Reply with respect.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>04 / 10</span></div>
+<div class="topic">TOPIC</div>
+<h2>Don't Let Them Disturb Your Feelings</h2>
+<p class="desc">The second skill is: don't let people disturb your feelings. Don't let your emotions change because of how someone treats you. Control your feelings. Control your emotions. That is a skill.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">Control your feelings. Don't let them change you.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>05 / 10</span></div>
+<div class="topic">TOPIC</div>
+<h2>Money Is Where People Are</h2>
+<p class="desc">Money is where people are. And where people are, there are different behaviours. You need to control yourself. You need to be able to handle every situation and every behaviour. Don't react. Because when they give you money, they lose money. When you get money, you gain money.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">Money is where people are. Learn to handle people.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>06 / 10</span></div>
+<div class="topic">TOPIC</div>
+<h2>Money Is Always Above The Product</h2>
+<p class="desc">Money is always above the product or the service. First we charge money, then we give the product. The money you charge is more important than how valuable the product looks. I guarantee that. So you must stay calm to get the money.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">Stay calm to get the money.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>07 / 10</span></div>
+<div class="topic">TOPIC</div>
+<h2>Control, No Matter What</h2>
+<p class="desc">No matter how someone treats you, you need the skill of controlling yourself. Don't let their behaviour become your behaviour. You stay calm. You stay respectful. You stay in control. That is the skill that makes money.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">No matter how they treat you, you control you.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>08 / 10</span></div>
+<div class="topic">TOPIC</div>
+<h2>Learn To Talk To People</h2>
+<p class="desc">Another skill is good communication. When you are good at that, you are rich. If you know how to talk to people, you are rich. You can have a YouTube channel. You can have Instagram. But if you know how to handle yourself in front of people, you will get more customers.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">If you know how to talk to people, you are rich.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>09 / 10</span></div>
+<div class="topic">TOPIC</div>
+<h2>Rude Never Sells</h2>
+<p class="desc">You will never see a rude person succeed in selling. People don't like rude sellers. Even on social media, people who try to vlog need to be respected. If you want people to listen to you and buy from you, you must be respectful.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">Rude never sells. Respect always sells.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+<div class="card">
+<div class="card-head"><b>👑 MONÉRA</b><span>10 / 10</span></div>
+<div class="topic">TOPIC</div>
+<h2>These Skills Are The Real Money</h2>
+<p class="desc">Here is the lesson, King. The hidden skills are not in a shop. They are inside you. Don't overreact. Don't let people disturb you. Control your emotions. Learn good communication. Handle every type of person. Nobody wants to sell these skills, but these are the skills that make money.</p>
+<div class="remember">REMEMBER</div>
+<div class="remember-text">Your calm is money. Your talk is money. Sell them.</div>
+<div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+</div>
+
+</div>
+
+<div class="done" id="doneBox">
+<div style="font-size:40px">👑</div>
+<h2 style="margin:10px 0">Lesson Complete</h2>
+<p style="color:#D1CFD9;line-height:1.6;margin-bottom:10px">You finished all 10 cards King. To be rich you need different traits. Don't overreact. Don't let people disturb you. Control your emotions. Learn to talk to people. Money is where people are. Rude never sells. Respect always sells.</p>
+<button onclick="window.location.href='lessons.html'">Done - Back To Lessons →</button>
+<button class="secondary" onclick="restart()">Replay Lesson ↺</button>
+</div>
+
+<p class="tap-hint" id="tapHint">Tap card to continue →</p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="monera.js"></script>
+<script>
+var supabaseClient = null;
+try{
+supabaseClient = window.supabase.createClient('https://lssnzaokwxwnybqyinqt.supabase.co','sb_publishable_HcHsbZ8CQiRtVp3pHtZ-Gg_eRJXyaHv');
+window.supabaseClient = supabaseClient;
+}catch(e){}
+</script>
+<script>
+const cards=document.querySelectorAll('.card');
+let current=0,busy=false;
+function upd(){document.getElementById('fill').style.width=((current+1)/cards.length*100)+'%';document.getElementById('pText').textContent='Card '+(current+1)+' of '+cards.length+' — Tap card for next 👑';}
+upd();
+function show(i){cards.forEach((c,idx)=>{c.classList.remove('active','clicked','fading-out');if(idx===i)c.classList.add('active');});}
+function restart(){document.getElementById('doneBox').classList.remove('show');document.getElementById('tapHint').style.display='block';document.getElementById('stage').style.display='block';current=0;show(0);upd();}
+cards.forEach(card=>{
+card.addEventListener('click',()=>{
+if(busy)return;busy=true;
+card.classList.add('clicked');
+setTimeout(()=>{
+card.classList.remove('clicked');
+card.classList.add('fading-out');
+setTimeout(()=>{
+card.classList.remove('fading-out','active');
+if(current+1<cards.length){current++;show(current);upd();busy=false;}
+else{document.getElementById('stage').style.display='none';document.getElementById('tapHint').style.display='none';document.getElementById('doneBox').classList.add('show');document.getElementById('fill').style.width='100%';document.getElementById('pText').textContent='Lesson Complete 👑';busy=false;}
+window.scrollTo({top:0,behavior:'smooth'});
+},600);
+},350);
+});
+});
+(async function(){
+var overlay = document.getElementById('lockOverlay');
+try{
+if(typeof moneraCanAccessLesson === 'function'){
+var ok = await moneraCanAccessLesson();
+if(!ok){
+if(overlay) overlay.classList.add('show');
+setTimeout(function(){ window.location.href='index.html?need_login=1'; }, 1800);
+return;
+}
+if(overlay) overlay.classList.remove('show');
+} else {
+if(overlay) overlay.classList.add('show');
+setTimeout(function(){ window.location.href='index.html?need_login=1'; }, 1800);
+}
+}catch(e){
+if(overlay) overlay.classList.add('show');
+}
+})();
+</script>
+</body>
+</html>

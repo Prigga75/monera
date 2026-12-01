@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Salary Trap | MONÉRA</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#08090B;color:#fff;font-family:'Outfit',sans-serif;padding:16px 14px 40px;min-height:100vh}
+  .top-bar{display:flex;justify-content:space-between;max-width:640px;margin:0 auto 14px}
+  .top-bar button{background:none;border:none;color:#F9D889;font-size:15px;font-weight:700;cursor:pointer}
+  .lesson-head{text-align:center;margin-bottom:6px}
+  .lesson-head h1{font-size:19px;letter-spacing:1px;line-height:1.4}
+  .lesson-head h1 span{color:#F9D889}
+  .lesson-meta{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+  .progress-bar{max-width:640px;margin:0 auto 6px;height:6px;background:#222;border-radius:99px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(135deg,#F9D889,#E9B94F);width:11%;transition:width .6s ease}
+  .progress-text{text-align:center;color:#A8A5B3;font-size:12px;margin-bottom:18px}
+  .stage{max-width:640px;margin:0 auto;position:relative;min-height:520px}
+  .card{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),radial-gradient(ellipse at 0% 0%,rgba(48,42,100,.40),transparent 60%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(190,176,220,.24);border-radius:30px;padding:28px 24px;cursor:pointer;position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(20px) scale(.98);transition:opacity .6s ease, transform .6s ease, box-shadow .6s ease;box-shadow:0 15px 40px rgba(0,0,0,.25)}
+  .card.active{position:relative;opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+  .card-head b{color:#D5D0E1;font-size:13px;letter-spacing:1px;font-weight:700}
+  .card-head span{color:#A8A5B3;font-size:12px;letter-spacing:1px}
+  .topic{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:12px}
+  .card h2{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.5px;margin-bottom:16px;color:#FFFFFF}
+  .card p.desc{color:#D1CFD9;font-size:16px;line-height:1.7;margin-bottom:24px}
+  .remember{color:#F9D889;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
+  .remember-text{font-size:17px;line-height:1.6;font-weight:700;margin-bottom:20px;color:#FFFFFF}
+  .card-foot{border-top:1px solid rgba(255,255,255,.08);padding-top:14px;color:#A8A5B3;font-size:10px;letter-spacing:1.5px;font-weight:700}
+  .card.clicked{box-shadow:0 0 0 2px #F9D889, 0 0 60px rgba(249,216,137,.5) !important;transform:scale(1.01) !important}
+  .card.fading-out{opacity:0 !important;transform:translateY(-20px) scale(.98) !important;box-shadow:0 0 80px rgba(249,216,137,.6) !important}
+  .tap-hint{text-align:center;color:#A8A5B3;font-size:13px;margin-top:18px}
+  .done{background:radial-gradient(ellipse at 100% 100%,rgba(91,45,153,.38),transparent 55%),linear-gradient(145deg,#171629,#101019 65%,#171326);border:1px solid rgba(244,201,107,.5);border-radius:30px;padding:32px 24px;text-align:center;display:none;max-width:640px;margin:0 auto}
+  .done.show{display:block}
+  .done h2{color:#FFFFFF}
+  .done button{background:#FFFFFF;color:#09090D;border:none;padding:16px 20px;border-radius:20px;font-weight:800;font-size:16px;width:100%;cursor:pointer;margin-top:10px}
+  .done button:hover{background:#F4C96B}
+  .done button.secondary{background:rgba(255,255,255,.12);color:#fff}
+  #lockOverlay{display:none;position:fixed;inset:0;background:#08090B;z-index:9999;align-items:center;justify-content:center;text-align:center;padding:20px;}
+  #lockOverlay.show{display:flex;}
+  #lockOverlay h2{color:#FFFFFF}
+  #lockOverlay p{color:#A8A5B3 !important}
+  @media(min-width:601px){
+    body{padding:22px 20px 60px}
+    .lesson-head h1{font-size:22px}
+    .card{padding:34px 30px}
+    .card h2{font-size:36px}
+    .card p.desc{font-size:17px}
+    .stage{min-height:480px}
+  }
+</style>
+</head>
+<body>
+
+<div id="lockOverlay">
+  <div>
+    <div style="font-size:48px;">🔒</div>
+    <h2 style="margin:12px 0;">MONÉRA IS LOCKED</h2>
+    <p style="color:#aaa;line-height:1.6;">Login first King 👑 Members only.</p>
+    <button onclick="window.location.href='index.html?need_login=1'" style="background:#F9D889;color:#000;border:none;padding:14px 24px;border-radius:999px;font-weight:900;cursor:pointer;margin-top:16px;width:100%;">Login To Unlock 👑</button>
+    <button onclick="window.location.href='index.html'" style="background:#fff;color:#000;border:none;padding:14px 24px;border-radius:999px;font-weight:800;cursor:pointer;margin-top:10px;width:100%;">Back Home</button>
+  </div>
+</div>
+
+<div class="top-bar">
+  <button onclick="window.location.href='lessons.html'">← Back</button>
+  <button onclick="window.location.href='index.html'">Home</button>
+</div>
+
+<div class="lesson-head"><h1>MONÉRA — <span>THE SALARY TRAP</span></h1></div>
+<p class="lesson-meta">9 cards • The Salary Trap</p>
+<div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+<p class="progress-text" id="pText">Card 1 of 9 — Tap card for next 👑</p>
+
+<div class="stage" id="stage">
+
+  <div class="card active">
+    <div class="card-head"><b>👑 MONÉRA</b><span>01 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>The Trap Most People Don't See</h2>
+    <p class="desc">The salary trap is where most people don't see or don't recognise. Most people go through life without observing, without analysing, without studying. They just want to wake up and have money. They never stop to think: where is this money really coming from? And who is really benefiting?</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Most people never see the trap. You must see it.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>👑 MONÉRA</b><span>02 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Fear Makes You Work For Others</h2>
+    <p class="desc">Most people have fear of starting their own business or doing their own thing to survive. So they go to someone else's business and work for them because they have fear. But the person you are working for also had fear — the difference is, they took the risk anyway. They decided to take their own risk.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Your boss felt fear too. He just moved with it.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>👑 MONÉRA</b><span>03 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Risk Does Not Kill You, It Teaches You</h2>
+    <p class="desc">Risking does not kill you. It does not take everything from you. It teaches you the most important thing. When you risk, you might lose money. But what is guaranteed is that you will learn. Or you might win. Or you might be successful. So learn to take risk. Don't jump straight to a 9 to 5.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Risk teaches. Fear keeps you stuck.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>👑 MONÉRA</b><span>04 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>You Don't Deserve Where You Are</h2>
+    <p class="desc">Yes, we cannot all be rich. But some of you, you don't deserve to be where you are. Most of you have the potential. It is not that you lack motivation. You discourage yourself. You have low self-esteem. You look down on yourself. You are bigger than the place you are sitting in right now.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">You have potential. Don't look down on yourself.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>👑 MONÉRA</b><span>05 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>You Work Hard For Small Money</h2>
+    <p class="desc">A 9 to 5 is easy because you are guaranteed to be given some money, a salary. But look at the benefit: you work hard, but the results are low. You work hard for peanuts. For a small amount of money. The hard work you give to someone else's business, you could have invested it in your own. And you could be rich.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Don't work hard to make someone else rich.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>👑 MONÉRA</b><span>06 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Don't Go To Your Grave With Potential</h2>
+    <p class="desc">Most of you have the potential, but don't die with the potential. Don't go to your grave with potential. So many potentials went to the grave. There are so many potentials inside the graveyard. Please, don't be one of them. Try by owning. Try by starting. Your potential must live before you die.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Don't take your potential to the grave. Use it now.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>👑 MONÉRA</b><span>07 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Salary Is Comfort, Comfort Is A Trap</h2>
+    <p class="desc">The salary trap means this: you are guaranteed this amount, it covers your bills, and you say, "If I live like this, I'm okay. I'm saving this much." But you need to make more money. Why? Because when money moves, there is a high chance that more money will be printed. When more money is printed, there will be more money in the country. When there is more money, there will be more demand for things. And when there is more demand, the supply has to meet the demand. So the supply increases the prices. This is what we call inflation. So your salary stays the same, but prices keep going up. That is why when you go for a salary only, you will end up being a depressed person. You work the same, you earn the same, but life gets more expensive.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Salary stays the same. Prices go up. That is inflation. That is the trap.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>👑 MONÉRA</b><span>08 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Money Is A Game</h2>
+    <p class="desc">Money is a game where you wake up in the morning and when you sleep, if you truly want to be rich, when you sleep you think, "What am I going to do tomorrow? This is my plan. I am going to try this plan. It is a risk. I am going to roll this dice." Then tomorrow you wake up, you go and try to roll the dice. If it lands on one, you learn the problem. If it lands on six, you have the money.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Every day you roll the dice. Play the game.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>👑 MONÉRA</b><span>09 / 09</span></div>
+    <div class="topic">TOPIC</div>
+    <h2>Suffer To Grow</h2>
+    <p class="desc">Learn to take risk. Don't try to be comfortable because salary trap is comfort. But suffer. Suffer now to grow. Suffer now to build. The man who chooses comfort today will suffer for life. The man who chooses to suffer today will live in comfort tomorrow.</p>
+    <div class="remember">REMEMBER</div>
+    <div class="remember-text">Don't choose comfort. Choose growth. Suffer now, enjoy later.</div>
+    <div class="card-foot">MONÉRA • FINANCIAL EDUCATION</div>
+  </div>
+
+</div>
+
+<div class="done" id="doneBox">
+  <div style="font-size:40px">👑</div>
+  <h2 style="margin:10px 0">Lesson Complete</h2>
+  <p style="color:#D1CFD9;line-height:1.6;margin-bottom:10px">You finished all 9 cards King. The salary trap is comfort. Don't die with potential. Roll the dice. Start your own. Your future self is watching.</p>
+  <button onclick="window.location.href='lessons.html'">Done - Back To Lessons →</button>
+  <button class="secondary" onclick="restart()">Replay Lesson ↺</button>
+</div>
+
+<p class="tap-hint" id="tapHint">Tap card to continue →</p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="monera.js"></script>
+<script>
+  var supabaseClient = null;
+  try{
+    supabaseClient = window.supabase.createClient('https://lssnzaokwxwnybqyinqt.supabase.co','sb_publishable_HcHsbZ8CQiRtVp3pHtZ-Gg_eRJXyaHv');
+    window.supabaseClient = supabaseClient;
+  }catch(e){}
+</script>
+<script>
+const cards=document.querySelectorAll('.card');
+let current=0,busy=false;
+function upd(){document.getElementById('fill').style.width=((current+1)/cards.length*100)+'%';document.getElementById('pText').textContent='Card '+(current+1)+' of '+cards.length+' — Tap card for next 👑';}
+upd();
+function show(i){cards.forEach((c,idx)=>{c.classList.remove('active','clicked','fading-out');if(idx===i)c.classList.add('active');});}
+function restart(){document.getElementById('doneBox').classList.remove('show');document.getElementById('tapHint').style.display='block';document.getElementById('stage').style.display='block';current=0;show(0);upd();}
+cards.forEach(card=>{
+  card.addEventListener('click',()=>{
+    if(busy)return;busy=true;
+    card.classList.add('clicked');
+    setTimeout(()=>{
+      card.classList.remove('clicked');
+      card.classList.add('fading-out');
+      setTimeout(()=>{
+        card.classList.remove('fading-out','active');
+        if(current+1<cards.length){current++;show(current);upd();busy=false;}
+        else{document.getElementById('stage').style.display='none';document.getElementById('tapHint').style.display='none';document.getElementById('doneBox').classList.add('show');document.getElementById('fill').style.width='100%';document.getElementById('pText').textContent='Lesson Complete 👑';busy=false;}
+        window.scrollTo({top:0,behavior:'smooth'});
+      },600);
+    },350);
+  });
+});
+(async function(){
+  var overlay = document.getElementById('lockOverlay');
+  try{
+    if(typeof moneraCanAccessLesson === 'function'){
+      var ok = await moneraCanAccessLesson();
+      if(!ok){
+        if(overlay) overlay.classList.add('show');
+        setTimeout(function(){ window.location.href='index.html?need_login=1'; }, 1800);
+        return;
+      }
+      if(overlay) overlay.classList.remove('show');
+    } else {
+      if(overlay) overlay.classList.add('show');
+      setTimeout(function(){ window.location.href='index.html?need_login=1'; }, 1800);
+    }
+  }catch(e){
+    if(overlay) overlay.classList.add('show');
+  }
+})();
+</script>
+</body>
+</html>

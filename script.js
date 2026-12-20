@@ -76,7 +76,7 @@ function openEditor(){document.getElementById('editorModal').classList.add('show
 document.getElementById('editorModal').addEventListener('click',function(e){if(e.target===this)closeEditor()});
 var articleForm=document.getElementById('articleForm');
 if(articleForm){articleForm.addEventListener('submit',function(e){e.preventDefault();var t=document.getElementById('postTitle').value.trim();var ex=document.getElementById('postExcerpt').value.trim();var body=document.getElementById('postBody').value.trim();if(!t||!ex||!body)return;var cat=document.getElementById('postCategory').value;var img=document.getElementById('postImage').value.trim()||fallback;var arr=[t,cat,ex,img,body];seed.unshift(arr);articles.unshift({title:t,category:cat,description:ex,image:img,content:body,body:body.split("||"),time:"6 min read",icon:icons[cat]||"✦",author:"MONÉRA Editorial Team",date:"Dec 2026"});closeEditor();applyFilter();showToast("Published ✅")})}
-// SUPABASE - FIXED: Register does NOT start quiz
+// SUPABASE
 const SUPABASE_URL="https://jwstegdlxfwbuohpqlyk.supabase.co";
 const SUPABASE_KEY="sb_publishable_K2nnpZcRCdmtyXcKH6-Ogw_W5RkLQ5G";
 const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -90,7 +90,6 @@ if(!ex) await supabaseClient.from('leaderboard').insert([{name,email,total_score
 else await supabaseClient.from('leaderboard').update({name}).eq('email',email);
 moneraUser={name,email};localStorage.setItem('monera_user',JSON.stringify(moneraUser));
 moneraShowUser();loadSupabaseBoard();showToast('Welcome '+name+' 👑');
-// FIXED: NO renderQuizOnly() here - Register must NOT start quiz
 }
 function moneraShowUser(){
 if(!moneraUser)return;
@@ -110,13 +109,18 @@ return `<div style="display:flex;justify-content:space-between;padding:12px;bord
 }).join('');
 if(moneraUser){const me=data.find(p=>p.email===moneraUser.email);if(me)document.getElementById('myStats').textContent=`Total: ${me.total_score} pts • Games: ${me.games_played} • Best: ${me.best_score}`;}
 }
-async function moneraSaveScore(score){
+async function moneraSaveDelta(score,isPause){
 if(!moneraUser){alert('Please register first with Name + Email');return false;}
+var delta = score - savedScore;
+if(delta<0) delta=0;
+if(delta===0 && isPause){ showToast('Already saved 👑 — continue at Q'+(qi+1)); return true; }
 const {data:cur}=await supabaseClient.from('leaderboard').select('*').eq('email',moneraUser.email).single();
-if(cur){await supabaseClient.from('leaderboard').update({total_score:(cur.total_score||0)+score,games_played:(cur.games_played||0)+1,best_score:Math.max(cur.best_score||0,score),last_played:new Date().toISOString(),name:moneraUser.name}).eq('email',moneraUser.email);}
+if(cur){await supabaseClient.from('leaderboard').update({total_score:(cur.total_score||0)+delta,games_played:isPause?(cur.games_played||0):(cur.games_played||0)+1,best_score:Math.max(cur.best_score||0,score),last_played:new Date().toISOString(),name:moneraUser.name}).eq('email',moneraUser.email);}
+savedScore = score; saveQuiz();
 loadSupabaseBoard();return true;
 }
-// QUIZ - FIXED: Does NOT auto-start
+async function moneraSaveScore(score){ return moneraSaveDelta(score,false); }
+// QUIZ - NO auto-start, Pause saves, Auto-Next ON
 var questions=[
 {q:"What does profit mean in a business?",a:["All the money customers pay","Money remaining after costs are deducted","Money borrowed from a bank","The number of products sold"],correct:1,why:"Profit is what remains after costs."},
 {q:"What is revenue?",a:["Money left after costs","Total money from sales before costs","Money saved in bank"],correct:1,why:"Revenue is total sales before costs."},
@@ -149,13 +153,14 @@ var questions=[
 {q:"What is a clear offer?",a:["Vague promise","Clear result + price + timeline + how to buy","Long list of skills","No price"],correct:1,why:"Clear result, price, timeline makes buying easy."},
 {q:"What is the value of a small start?",a:["Nothing","Small start beats perfect plan never started","Waste of time","Only for poor"],correct:1,why:"Rough start today beats perfect plan next year."}
 ];
-var qi=0,qs=0,answered=false,quizTimer=null,quizTimeLeft=15,quizStarted=false;
-try{var sp=JSON.parse(localStorage.getItem("moneraQuiz")||"{}");if(typeof sp.qi==="number")qi=sp.qi;if(typeof sp.qs==="number")qs=sp.qs;}catch(e){}
-function saveQuiz(){localStorage.setItem("moneraQuiz",JSON.stringify({qi:qi,qs:qs}))}
+var qi=0,qs=0,answered=false,quizTimer=null,quizTimeLeft=15,quizStarted=false,savedScore=0,autoNextTimer=null;
+try{var sp=JSON.parse(localStorage.getItem("moneraQuiz")||"{}");if(typeof sp.qi==="number")qi=sp.qi;if(typeof sp.qs==="number")qs=sp.qs;if(typeof sp.savedScore==="number")savedScore=sp.savedScore;}catch(e){}
+function saveQuiz(){localStorage.setItem("moneraQuiz",JSON.stringify({qi:qi,qs:qs,savedScore:savedScore}))}
 function startQuizNow(){
 quizStarted=true;
 document.getElementById('quizStartBox').style.display='none';
 document.getElementById('quizPlayBox').style.display='block';
+if(qi>0||qs>0){ document.getElementById('feedback').textContent="Welcome back 👑 — Continuing at Q"+(qi+1)+" • Score: "+qs; }
 renderQuizOnly();
 }
 function renderQuizOnly(){
@@ -166,7 +171,8 @@ document.getElementById('scoreText').textContent="SCORE: "+qs;
 document.getElementById('questionText').textContent=q.q;
 document.getElementById('answerList').innerHTML=q.a.map((x,i)=>'<button class="answer" onclick="answerQuiz('+i+')">'+esc(x)+'</button>').join("");
 document.getElementById('feedback').textContent="Choose the answer you think is correct.";
-document.getElementById('nextQuestion').disabled=true;answered=false;
+var nx=document.getElementById('nextQuestion'); if(nx){ nx.disabled=true; nx.style.display='none'; }
+answered=false;
 startQuizTimer();
 }
 function startQuizTimer(){
@@ -179,36 +185,52 @@ if(!answered){
 answered=true;var q=questions[qi];
 document.getElementById('feedback').textContent="⏱ Time up! Auto-next. Correct: "+q.a[q.correct];
 document.querySelectorAll('#answerList .answer').forEach((b,i)=>{if(i===q.correct)b.classList.add("correct");b.disabled=true;});
-setTimeout(()=>{qi++;if(qi>=questions.length)qi=0;saveQuiz();renderQuizOnly();},900);
+setTimeout(()=>{ if(!quizStarted) return; qi++;if(qi>=questions.length)qi=0;saveQuiz();renderQuizOnly();},900);
 }
 }
 },1000);
 }
 function updateQuizBar(){var b=document.getElementById('quizBar');if(b)b.style.width=(quizTimeLeft/15*100)+'%';var t=document.getElementById('timeText');if(t)t.textContent=quizTimeLeft;}
 function answerQuiz(n){
-if(answered)return;answered=true;clearInterval(quizTimer);
+if(answered)return;answered=true;clearInterval(quizTimer);clearTimeout(autoNextTimer);
 var q=questions[qi];var btns=document.querySelectorAll('#answerList .answer');
 btns.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add("correct");else if(i===n)b.classList.add("wrong")});
 if(n===q.correct)qs+=10;
-document.getElementById('feedback').textContent=(n===q.correct?"Correct! ":"Not quite. ")+q.why+" Score: "+qs;
+document.getElementById('feedback').textContent=(n===q.correct?"Correct! ":"Not quite. ")+q.why+" Score: "+qs+" • Next coming...";
 document.getElementById('scoreText').textContent="SCORE: "+qs;
-document.getElementById('nextQuestion').disabled=false;saveQuiz();
+saveQuiz();
+// AUTO-NEXT: No need to press Next
+autoNextTimer=setTimeout(function(){
+if(!quizStarted) return;
+qi++;if(qi>=questions.length)qi=0;saveQuiz();renderQuizOnly();
+},1200);
 }
-document.getElementById('nextQuestion').addEventListener('click',function(){if(!answered)return;qi++;if(qi>=questions.length)qi=0;saveQuiz();renderQuizOnly();});
-document.getElementById('finishQuiz').addEventListener('click',async function(){
-clearInterval(quizTimer);
-var ok=await moneraSaveScore(qs);
-if(ok){showToast("🏆 Saved! Total: "+qs+" points");qi=0;qs=0;saveQuiz();quizStarted=false;document.getElementById('quizStartBox').style.display='block';document.getElementById('quizPlayBox').style.display='none';document.getElementById('leaderboardSection').scrollIntoView({behavior:'smooth'});}
-});
-// FIXED INIT: Do NOT auto-start quiz on load, or after Register
+var nxBtn=document.getElementById('nextQuestion'); if(nxBtn){ nxBtn.style.display='none'; }
+var pauseBtn=document.getElementById('pauseQuiz');
+if(pauseBtn){ pauseBtn.addEventListener('click',async function(){
+clearInterval(quizTimer); clearTimeout(autoNextTimer); quizStarted=false;
+var ok=await moneraSaveDelta(qs,true);
+saveQuiz();
+document.getElementById('quizStartBox').style.display='block';
+document.getElementById('quizPlayBox').style.display='none';
+if(ok) showToast("⏸ Paused at Q"+(qi+1)+" • "+qs+" pts saved to leaderboard 👑");
+document.getElementById('leaderboardSection').scrollIntoView({behavior:'smooth'});
+});}
+document.addEventListener('visibilitychange',function(){ if(document.hidden && quizStarted && qs>savedScore){ moneraSaveDelta(qs,true); saveQuiz(); } });
+var finBtn=document.getElementById('finishQuiz');
+if(finBtn){ finBtn.addEventListener('click',async function(){
+clearInterval(quizTimer); clearTimeout(autoNextTimer);
+var ok=await moneraSaveDelta(qs,false);
+if(ok){showToast("🏆 Saved! Total this run: "+qs+" points");qi=0;qs=0;savedScore=0;saveQuiz();quizStarted=false;document.getElementById('quizStartBox').style.display='block';document.getElementById('quizPlayBox').style.display='none';document.getElementById('leaderboardSection').scrollIntoView({behavior:'smooth'});}
+});}
 applyFilter();moneraShowUser();loadSupabaseBoard();
 document.getElementById('year').textContent=new Date().getFullYear();
-document.getElementById('questionCount').textContent="QUESTION 1 OF "+questions.length;
+document.getElementById('questionCount').textContent="QUESTION "+(qi+1)+" OF "+questions.length;
 document.getElementById('scoreText').textContent="SCORE: "+qs;
-document.getElementById('questionText').textContent="Press Start Quiz when you are ready 👑";
+document.getElementById('questionText').textContent= qi>0 ? "Press Start Quiz to continue at Q"+(qi+1)+" 👑" : "Press Start Quiz when you are ready 👑";
 document.getElementById('answerList').innerHTML="";
-document.getElementById('feedback').textContent="Nothing will move until you press Start.";
+document.getElementById('feedback').textContent= qi>0 ? "Paused at Q"+(qi+1)+" • Score: "+qs+" • Nothing will move until you press Start." : "Nothing will move until you press Start.";
 document.getElementById('timeText').textContent="15";
 document.getElementById('quizBar').style.width="100%";
 homePage.style.display="block";reader.classList.remove("show");
-window.addEventListener('scroll',function(){var d=document.documentElement;var p=d.scrollHeight-innerHeight;var bar=document.getElementById('readingProgress');if(bar)bar.style.width=(p>0?scrollY/p*100:0)+"%"});
+window.addEventListener('scroll',function(){var d=document.documentElement;var p=d.scrollHeight-innerHeight;var bar=document.getElementById('readingProgress');if(bar)bar.style.width=(p>0?scrollY/p*100:0)+"%"}); 

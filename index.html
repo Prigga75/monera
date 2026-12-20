@@ -38,14 +38,13 @@ main{margin-left:238px;max-width:1500px;padding:26px 38px 70px}.topbar{display:f
 @media(max-width:800px){.reading-layout{grid-template-columns:1fr}.reading-sidebar{position:relative;top:auto;order:-1}.article-hero{min-height:400px}.article-hero-content{padding:25px}}
 @media(max-width:760px){.sidebar{width:100%;height:64px;inset:auto 0 0;padding:7px 8px;border-right:0;border-top:1px solid var(--line);background:rgba(9,11,18,.96)}.brand,.nav-label,.side-note{display:none}.nav{display:flex;justify-content:space-around}.nav a,.nav button{flex-direction:column;gap:3px;padding:7px 8px;margin:0;font-size:9px}.nav a span:first-child,.nav button span:first-child{font-size:16px}main{margin:0;padding:19px 16px 92px}.topbar{margin-bottom:23px}.top-actions .pill{display:none}.search{width:100%}.hero{display:flex;flex-direction:column;gap:14px;margin-bottom:20px}.hero-copy{padding:12px 0}.hero h1{letter-spacing:-2px}.hero-art{min-height:190px}.crown{font-size:78px}.stats{gap:16px}.section{margin:34px 0}.cards{grid-template-columns:1fr 1fr;gap:10px}.thumb{height:115px}.article-content{padding:12px}.article-content h3{font-size:14px}.feature-row{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.filters{overflow:auto;flex-wrap:nowrap;width:100%}.filter{white-space:nowrap}.footer{padding-bottom:8px}}
 @media(max-width:390px){.cards{grid-template-columns:1fr}.thumb{height:145px}.stats{gap:12px}}
-/* FIX: Never hide home / articles - King CSS fix */
-#homePage{display:block !important}
-#articleGrid{display:grid !important;visibility:visible !important;opacity:1 !important}
-.article-card{display:block !important;visibility:visible !important;opacity:1 !important}
-.reader{display:none !important}
-.reader.show{display:block !important}
-.static-page{display:none !important}
-.static-page.show{display:block !important}
+/* FIXED: Articles visible, Home CAN hide when Reader opens - NO !important on home */
+#articleGrid{display:grid;visibility:visible;opacity:1}
+.article-card{display:block;visibility:visible;opacity:1}
+.reader{display:none}
+.reader.show{display:block}
+.static-page{display:none}
+.static-page.show{display:block}
 </style>
 </head>
 <body>

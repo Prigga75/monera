@@ -76,54 +76,80 @@ function openEditor(){document.getElementById('editorModal').classList.add('show
 document.getElementById('editorModal').addEventListener('click',function(e){if(e.target===this)closeEditor()});
 var articleForm=document.getElementById('articleForm');
 if(articleForm){articleForm.addEventListener('submit',function(e){e.preventDefault();var t=document.getElementById('postTitle').value.trim();var ex=document.getElementById('postExcerpt').value.trim();var body=document.getElementById('postBody').value.trim();if(!t||!ex||!body)return;var cat=document.getElementById('postCategory').value;var img=document.getElementById('postImage').value.trim()||fallback;var arr=[t,cat,ex,img,body];seed.unshift(arr);articles.unshift({title:t,category:cat,description:ex,image:img,content:body,body:body.split("||"),time:"6 min read",icon:icons[cat]||"✦",author:"MONÉRA Editorial Team",date:"Dec 2026"});closeEditor();applyFilter();showToast("Published ✅")})}
-// SUPABASE
+
+// ===== SUPABASE - FIXED =====
 const SUPABASE_URL="https://jwstegdlxfwbuohpqlyk.supabase.co";
 const SUPABASE_KEY="sb_publishable_K2nnpZcRCdmtyXcKH6-Ogw_W5RkLQ5G";
 const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let moneraUser=JSON.parse(localStorage.getItem('monera_user')||'null');
+let isSaving=false;
+
 async function moneraRegister(){
-const name=document.getElementById('regName').value.trim();
-const email=document.getElementById('regEmail').value.trim().toLowerCase();
-if(!name||!email||!email.includes('@')){alert('Enter Name + valid Email');return;}
-const {data:ex}=await supabaseClient.from('leaderboard').select('*').eq('email',email).single();
-if(!ex) await supabaseClient.from('leaderboard').insert([{name,email,total_score:0,games_played:0,best_score:0}]);
-else await supabaseClient.from('leaderboard').update({name}).eq('email',email);
-moneraUser={name,email};localStorage.setItem('monera_user',JSON.stringify(moneraUser));
-moneraShowUser();loadSupabaseBoard();showToast('Welcome '+name+' 👑');
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim().toLowerCase();
+  if(!name||!email||!email.includes('@')){alert('Enter Name + valid Email');return;}
+  try{
+    // FIX: maybeSingle() instead of single() - does NOT crash when new player
+    const {data:ex} = await supabaseClient.from('leaderboard').select('*').eq('email',email).maybeSingle();
+    if(!ex){
+      const {error:insErr} = await supabaseClient.from('leaderboard').insert([{name,email,total_score:0,games_played:0,best_score:0}]);
+      if(insErr) throw insErr;
+    } else {
+      await supabaseClient.from('leaderboard').update({name}).eq('email',email);
+    }
+    moneraUser={name,email};localStorage.setItem('monera_user',JSON.stringify(moneraUser));
+    moneraShowUser();loadSupabaseBoard();showToast('Welcome '+name+' 👑');
+  }catch(e){ console.log("Register failed:",e); alert("Register failed: "+(e.message||e)+"\nCheck Supabase Policies"); }
 }
 function moneraShowUser(){
-if(!moneraUser)return;
-document.getElementById('moneraRegister').style.display='none';
-document.getElementById('moneraWelcome').style.display='block';
-document.getElementById('welcomeText').textContent='Welcome back, '+moneraUser.name+' 👑';
+  if(!moneraUser)return;
+  document.getElementById('moneraRegister').style.display='none';
+  document.getElementById('moneraWelcome').style.display='block';
+  document.getElementById('welcomeText').textContent='Welcome back, '+moneraUser.name+' 👑';
 }
 function moneraLogout(){localStorage.removeItem('monera_user');location.reload();}
 async function loadSupabaseBoard(){
-const {data}=await supabaseClient.from('leaderboard').select('*').order('total_score',{ascending:false}).limit(50);
-const el=document.getElementById('leaderboardList');if(!el)return;
-if(!data||!data.length){el.innerHTML='<p style="color:var(--muted);font-size:13px">No scores yet. Be the first King / Queen on the board.</p>';return;}
-el.innerHTML=data.map((p,i)=>{
-const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.';
-const isMe=moneraUser&&p.email===moneraUser.email;
-return `<div style="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px;${isMe?'background:rgba(127,212,255,.08);border-radius:8px':''}"><span>${medal} ${esc(p.name)} ${isMe?'(YOU)':''}</span><span><b>${p.total_score}</b> pts • ${p.games_played} games</span></div>`;
-}).join('');
-if(moneraUser){const me=data.find(p=>p.email===moneraUser.email);if(me)document.getElementById('myStats').textContent=`Total: ${me.total_score} pts • Games: ${me.games_played} • Best: ${me.best_score}`;}
+  const el=document.getElementById('leaderboardList');if(!el)return;
+  try{
+    const {data,error} = await supabaseClient.from('leaderboard').select('*').order('total_score',{ascending:false}).limit(50);
+    if(error) throw error;
+    if(!data||!data.length){el.innerHTML='<p style="color:var(--muted);font-size:13px">No scores yet. Be the first King / Queen on the board.</p>';return;}
+    el.innerHTML=data.map((p,i)=>{
+      const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.';
+      const isMe=moneraUser&&p.email===moneraUser.email;
+      return `<div style="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px;${isMe?'background:rgba(127,212,255,.08);border-radius:8px':''}"><span>${medal} ${esc(p.name)} ${isMe?'(YOU)':''}</span><span><b>${p.total_score}</b> pts • ${p.games_played} games</span></div>`;
+    }).join('');
+    if(moneraUser){const me=data.find(p=>p.email===moneraUser.email);if(me)document.getElementById('myStats').textContent=`Total: ${me.total_score} pts • Games: ${me.games_played} • Best: ${me.best_score}`;}
+  }catch(e){ console.log("Board failed:",e); el.innerHTML='<p style="color:var(--muted)">Leaderboard loading... Check connection</p>'; }
 }
 async function moneraSaveDelta(score,isPause){
-if(!moneraUser){alert('Please register first with Name + Email');return false;}
-var delta = score - savedScore;
-if(delta<0) delta=0;
-if(delta===0 && isPause){ showToast('Already saved 👑 — continue at Q'+(qi+1)); return true; }
-const {data:cur}=await supabaseClient.from('leaderboard').select('*').eq('email',moneraUser.email).single();
-if(cur){await supabaseClient.from('leaderboard').update({total_score:(cur.total_score||0)+delta,games_played:isPause?(cur.games_played||0):(cur.games_played||0)+1,best_score:Math.max(cur.best_score||0,score),last_played:new Date().toISOString(),name:moneraUser.name}).eq('email',moneraUser.email);}
-savedScore = score; saveQuiz();
-loadSupabaseBoard();return true;
+  if(!moneraUser){alert('Please register first with Name + Email');return false;}
+  if(isSaving){ console.log("Already saving, skip double"); return false; }
+  isSaving=true;
+  try{
+    var delta = score - savedScore;
+    if(delta<0) delta=0;
+    if(delta===0 && isPause){ showToast('Already saved 👑 — continue at Q'+(qi+1)); isSaving=false; return true; }
+    // FIX: maybeSingle() - no crash for new player
+    const {data:cur} = await supabaseClient.from('leaderboard').select('*').eq('email',moneraUser.email).maybeSingle();
+    if(!cur){
+      // Player missing in DB - recreate them with this score
+      const {error} = await supabaseClient.from('leaderboard').insert([{name:moneraUser.name,email:moneraUser.email,total_score:delta,games_played:isPause?0:1,best_score:score}]);
+      if(error) throw error;
+    } else {
+      const {error} = await supabaseClient.from('leaderboard').update({total_score:(cur.total_score||0)+delta,games_played:isPause?(cur.games_played||0):(cur.games_played||0)+1,best_score:Math.max(cur.best_score||0,score),last_played:new Date().toISOString(),name:moneraUser.name}).eq('email',moneraUser.email);
+      if(error) throw error;
+    }
+    savedScore = score; saveQuiz();
+    loadSupabaseBoard(); isSaving=false; return true;
+  }catch(e){ isSaving=false; console.log("Save failed:",e); alert("Save failed: "+(e.message||e)); return false; }
 }
 async function moneraSaveScore(score){ return moneraSaveDelta(score,false); }
+
 // QUIZ - NO auto-start, Pause saves, Auto-Next ON
 var questions=[
 {q:"What does profit mean in a business?",a:["All the money customers pay","Money remaining after costs are deducted","Money borrowed from a bank","The number of products sold"],correct:1,why:"Profit is what remains after costs."},
-{q:"What is revenue?",a:["Money left after costs","Total money from sales before costs","Money saved in bank"],correct:1,why:"Revenue is total sales before costs."},
+{q:"What is revenue?",a:["Money left after costs","Total money from sales before costs","Money saved in bank","Money paid to workers"],correct:1,why:"Revenue is total sales before costs."},
 {q:"A shop sells for 5,000. Cost 2,800. Rent + fees 1,500. Real profit?",a:["5,000","2,200","700","2,000"],correct:2,why:"Profit = 5,000 - 2,800 - 1,500 = 700."},
 {q:"What is a budget mainly used for?",a:["Planning how money will be used","Guaranteeing returns","Removing every expense","Increasing income automatically"],correct:0,why:"A budget helps you plan income and spending."},
 {q:"Why can a business with high sales still struggle?",a:["Sales always equal profit","It may have costs that are too high","Customers never pay","Revenue cannot be measured"],correct:1,why:"High costs can absorb revenue."},
@@ -199,7 +225,6 @@ if(n===q.correct)qs+=10;
 document.getElementById('feedback').textContent=(n===q.correct?"Correct! ":"Not quite. ")+q.why+" Score: "+qs+" • Next coming...";
 document.getElementById('scoreText').textContent="SCORE: "+qs;
 saveQuiz();
-// AUTO-NEXT: No need to press Next
 autoNextTimer=setTimeout(function(){
 if(!quizStarted) return;
 qi++;if(qi>=questions.length)qi=0;saveQuiz();renderQuizOnly();
@@ -208,6 +233,7 @@ qi++;if(qi>=questions.length)qi=0;saveQuiz();renderQuizOnly();
 var nxBtn=document.getElementById('nextQuestion'); if(nxBtn){ nxBtn.style.display='none'; }
 var pauseBtn=document.getElementById('pauseQuiz');
 if(pauseBtn){ pauseBtn.addEventListener('click',async function(){
+if(isSaving) return;
 clearInterval(quizTimer); clearTimeout(autoNextTimer); quizStarted=false;
 var ok=await moneraSaveDelta(qs,true);
 saveQuiz();
@@ -216,9 +242,10 @@ document.getElementById('quizPlayBox').style.display='none';
 if(ok) showToast("⏸ Paused at Q"+(qi+1)+" • "+qs+" pts saved to leaderboard 👑");
 document.getElementById('leaderboardSection').scrollIntoView({behavior:'smooth'});
 });}
-document.addEventListener('visibilitychange',function(){ if(document.hidden && quizStarted && qs>savedScore){ moneraSaveDelta(qs,true); saveQuiz(); } });
+document.addEventListener('visibilitychange',function(){ if(document.hidden && quizStarted && qs>savedScore && !isSaving){ moneraSaveDelta(qs,true); saveQuiz(); } });
 var finBtn=document.getElementById('finishQuiz');
 if(finBtn){ finBtn.addEventListener('click',async function(){
+if(isSaving) return;
 clearInterval(quizTimer); clearTimeout(autoNextTimer);
 var ok=await moneraSaveDelta(qs,false);
 if(ok){showToast("🏆 Saved! Total this run: "+qs+" points");qi=0;qs=0;savedScore=0;saveQuiz();quizStarted=false;document.getElementById('quizStartBox').style.display='block';document.getElementById('quizPlayBox').style.display='none';document.getElementById('leaderboardSection').scrollIntoView({behavior:'smooth'});}

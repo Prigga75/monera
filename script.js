@@ -327,9 +327,8 @@ var moneraWithdrawnPoints = Number(localStorage.getItem("moneraWithdrawnPoints")
 var moneraSyncingRewards = false;
 
 function moneraDrawRewards(){
-  var unsaved = 0;
-  if(typeof qs==="number" && typeof savedScore==="number") unsaved = Math.max(0, qs - savedScore);
-  moneraRewardPoints = Math.max(0, moneraBoardPoints + unsaved - moneraWithdrawnPoints);
+  var unsaved = Math.max(0, (Number(qs)||0) - (Number(savedScore)||0));
+  moneraRewardPoints = Math.max(0, (Number(moneraBoardPoints)||0) + unsaved - (Number(moneraWithdrawnPoints)||0));
   document.querySelectorAll('[id="cashBalance"]').forEach(function(c){c.textContent="$"+(moneraRewardPoints/1000).toFixed(2);});
   document.querySelectorAll('[id="pointsBalance"]').forEach(function(p){p.textContent=moneraRewardPoints.toLocaleString()+" points";});
 }

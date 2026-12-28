@@ -340,9 +340,9 @@ async function moneraSyncRewards(){
   if(moneraSyncingRewards || !supabaseClient || !moneraUser || !moneraUser.email){ moneraDrawRewards(); return; }
   moneraSyncingRewards = true;
   try{
-    var res = await supabaseClient.from('leaderboard').select('total_score').eq('email',moneraUser.email).maybeSingle();
-    if(res.data){
-      moneraBoardPoints = Number(res.data.total_score || 0);
+        var res = await supabaseClient.from('leaderboard').select('total_score').eq('email',moneraUser.email).order('total_score',{ascending:false}).limit(1);
+    if(res.data && res.data[0]){
+      moneraBoardPoints = Number(res.data[0].total_score || 0);
       localStorage.setItem("moneraBoardPoints", moneraBoardPoints);
     }
   }catch(e){}

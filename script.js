@@ -168,8 +168,7 @@ async function loadSupabaseBoard(){
       const isMe=moneraUser&&p.email===moneraUser.email;
       return `<div style="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px;${isMe?'background:rgba(127,212,255,.08);border-radius:8px':''}"><span>${medal} ${esc(p.name)} ${isMe?'(YOU)':''}</span><span><b>${p.total_score}</b> pts • ${p.games_played} games</span></div>`;
     }).join('');
-    if(moneraUser){const me=filtered.find(p=>p.email===moneraUser.email);if(me)document.getElementById('myStats').textContent=`Total: ${me.total_score} pts • Games: ${me.games_played} • Best: ${me.best_score}`;}
-  }catch(e){ console.log("Board load failed, will retry",e); }
+if(moneraUser){const me=filtered.find(p=>p.email===moneraUser.email);if(me){var ms=document.getElementById('myStats');if(ms)ms.textContent=`Total: ${me.total_score} pts • Games: ${me.games_played} • Best: ${me.best_score}`;try{moneraBoardPoints=Number(me.total_score||0);localStorage.setItem("moneraBoardPoints",moneraBoardPoints);moneraDrawRewards();}catch(e){}}}  }catch(e){ console.log("Board load failed, will retry",e); }
 }
 async function moneraSaveDelta(score,isPause){
   if(!moneraUser || !moneraUser.name){ showToast('Enter your Name + Email to save your score 👑'); return false; }
@@ -331,10 +330,8 @@ function moneraDrawRewards(){
   var unsaved = 0;
   if(typeof qs==="number" && typeof savedScore==="number") unsaved = Math.max(0, qs - savedScore);
   moneraRewardPoints = Math.max(0, moneraBoardPoints + unsaved - moneraWithdrawnPoints);
-  var c=document.getElementById("cashBalance");
-  var p=document.getElementById("pointsBalance");
-  if(c) c.textContent = "$" + (moneraRewardPoints/1000).toFixed(2);
-  if(p) p.textContent = moneraRewardPoints.toLocaleString() + " points";
+  document.querySelectorAll('[id="cashBalance"]').forEach(function(c){c.textContent="$"+(moneraRewardPoints/1000).toFixed(2);});
+  document.querySelectorAll('[id="pointsBalance"]').forEach(function(p){p.textContent=moneraRewardPoints.toLocaleString()+" points";});
 }
 async function moneraSyncRewards(){
   if(moneraSyncingRewards || !supabaseClient || !moneraUser || !moneraUser.email){ moneraDrawRewards(); return; }

@@ -80,3 +80,57 @@ main{margin-left:238px;max-width:1500px;padding:26px 38px 70px}.topbar{display:f
 #pauseQuiz{background:rgba(255,255,255,.04)!important;color:#F5F5FA!important;border:1px solid #29283A!important;border-radius:16px!important;padding:16px 26px!important;font-size:16px!important;font-weight:800!important;cursor:pointer;box-shadow:none!important;transition:220ms ease;font-family:"Sora","Manrope",system-ui,sans-serif!important}
 #pauseQuiz:hover{border-color:#A56BFF!important;transform:translateY(-1px)}
 @media(max-width:600px){.quiz-panel{padding:24px 17px!important;border-radius:24px!important}#questionText{font-size:21px!important}#answerList .answer{font-size:15px!important;padding:15px 14px 15px 56px!important}}
+/* ===== MONERA REWARDS $100 - ADD ONLY ===== */
+.monera-rewards{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  text-align:center;
+}
+.monera-rewards span{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:#7FD4FF;
+}
+.monera-rewards h2{
+  margin:0;
+  font-size:48px;
+  line-height:1;
+  color:#35d58a;
+}
+.monera-rewards p{
+  margin:0;
+  font-size:16px;
+  font-weight:700;
+}
+.monera-rewards small{
+  color:var(--muted);
+  font-size:12px;
+}
+.monera-rewards input{
+  width:100%;
+  box-sizing:border-box;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.05);
+  color:inherit;
+  font:inherit;
+  outline:none;
+}
+.monera-rewards input:focus{
+  border-color:#35d58a;
+}
+.monera-rewards button{
+  width:100%;
+  padding:15px;
+  font-size:16px;
+  font-weight:800;
+}
+#withdrawStatus{
+  min-height:20px;
+  font-size:13px;
+  color:#7FD4FF;
+}
+/* ===== END MONERA REWARDS $100 ===== */

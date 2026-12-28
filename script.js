@@ -321,49 +321,47 @@ document.getElementById('quizBar').style.width="100%";
 homePage.style.display="block";reader.classList.remove("show");
 window.addEventListener('online',function(){ syncPending(); loadSupabaseBoard(); });
 window.addEventListener('scroll',function(){var d=document.documentElement;var p=d.scrollHeight-innerHeight;var bar=document.getElementById('readingProgress');if(bar)bar.style.width=(p>0?scrollY/p*100:0)+"%"});
-// ===== MONERA REWARDS $100 - ADD ONLY =====
-var moneraRewardPoints = Number(localStorage.getItem("moneraRewardPoints") || 0);
-var moneraLastQs = (typeof qs === "number" ? qs : 0);
-function moneraSaveRewards(){
-  localStorage.setItem("moneraRewardPoints", moneraRewardPoints);
+// ===== MONERA REWARDS LIVE - ADD ONLY =====
+var moneraRewardPoints = 0;
+var moneraBoardPoints = Number(localStorage.getItem("moneraBoardPoints") || 0);
+var moneraWithdrawnPoints = Number(localStorage.getItem("moneraWithdrawnPoints") || 0);
+var moneraSyncingRewards = false;
+
+function moneraDrawRewards(){
+  var unsaved = 0;
+  if(typeof qs==="number" && typeof savedScore==="number") unsaved = Math.max(0, qs - savedScore);
+  moneraRewardPoints = Math.max(0, moneraBoardPoints + unsaved - moneraWithdrawnPoints);
   var c=document.getElementById("cashBalance");
   var p=document.getElementById("pointsBalance");
   if(c) c.textContent = "$" + (moneraRewardPoints/1000).toFixed(2);
   if(p) p.textContent = moneraRewardPoints.toLocaleString() + " points";
 }
-(function(){
-  if(document.getElementById("cashBalance")){ moneraSaveRewards(); return; }
-  var box=document.createElement("div");
-  box.className="monera-rewards";
-  box.innerHTML =
-    '<span>YOUR CASH REWARDS</span>' +
-    '<h2 id="cashBalance">$0.00</h2>' +
-    '<p id="pointsBalance">0 points</p>' +
-    '<small>1,000 points = $1 | Withdraw at $100</small><br>' +
-    '<input id="withdrawName" placeholder="Your full name">' +
-    '<input id="withdrawPhone" placeholder="Phone / payment number">' +
-    '<input id="withdrawMethod" placeholder="Payment method">' +
-    '<button onclick="requestWithdrawal()">Withdraw $100</button>' +
-    '<p id="withdrawStatus"></p>';
-  var target=document.getElementById("leaderboardSection") || document.body;
-  target.parentNode ? target.parentNode.insertBefore(box,target) : document.body.appendChild(box);
-  moneraSaveRewards();
-})();
-setInterval(function(){
-  if(typeof qs !== "number") return;
-  if(qs > moneraLastQs){
-    moneraRewardPoints += ((qs - moneraLastQs) / 10) * 1000;
-    moneraSaveRewards();
-  }
-  moneraLastQs = qs;
-}, 300);
+async function moneraSyncRewards(){
+  if(moneraSyncingRewards || !supabaseClient || !moneraUser || !moneraUser.email){ moneraDrawRewards(); return; }
+  moneraSyncingRewards = true;
+  try{
+    var res = await supabaseClient.from('leaderboard').select('total_score').eq('email',moneraUser.email).maybeSingle();
+    if(res.data){
+      moneraBoardPoints = Number(res.data.total_score || 0);
+      localStorage.setItem("moneraBoardPoints", moneraBoardPoints);
+    }
+  }catch(e){}
+  moneraSyncingRewards = false;
+  moneraDrawRewards();
+}
+function updateRewards(){ moneraDrawRewards(); moneraSyncRewards(); }
+setInterval(moneraDrawRewards, 300);
+setInterval(moneraSyncRewards, 10000);
+moneraSyncRewards();
+
 function requestWithdrawal(){
   var status=document.getElementById("withdrawStatus");
   var name=document.getElementById("withdrawName").value.trim();
   var phone=document.getElementById("withdrawPhone").value.trim();
   var method=document.getElementById("withdrawMethod").value.trim();
+  moneraDrawRewards();
   if(moneraRewardPoints < 100000){
-    status.textContent="You need 100,000 points ($100) to withdraw. You need "+(100000-moneraRewardPoints).toLocaleString()+" more points.";
+    status.textContent="You need 100,000 points ($100) to withdraw. You have "+moneraRewardPoints.toLocaleString()+" points ($"+(moneraRewardPoints/1000).toFixed(2)+").";
     return;
   }
   if(!name || !phone || !method){
@@ -374,14 +372,13 @@ function requestWithdrawal(){
   try{ requests=JSON.parse(localStorage.getItem("moneraWithdrawals")||"[]"); }catch(e){}
   requests.push({name:name,phone:phone,method:method,email:moneraUser?moneraUser.email:"",points:100000,amount:100,date:new Date().toISOString(),status:"pending"});
   localStorage.setItem("moneraWithdrawals", JSON.stringify(requests));
-  moneraRewardPoints -= 100000;
-  moneraSaveRewards();
+  moneraWithdrawnPoints += 100000;
+  localStorage.setItem("moneraWithdrawnPoints", moneraWithdrawnPoints);
+  moneraDrawRewards();
   status.textContent="Withdrawal request submitted for verification: $100";
   showToast("Withdrawal $100 submitted 👑");
 }
-moneraSaveRewards();
-// ===== END MONERA REWARDS $100 =====
-// ===== MONERA STOP AT FINISH - ADD ONLY =====
+// ===== END MONERA REWARDS LIVE =====
 async function moneraFinishQuiz(){
   clearInterval(quizTimer);
   clearTimeout(autoNextTimer);
@@ -398,7 +395,6 @@ async function moneraFinishQuiz(){
   await moneraSaveDelta(finalScore,false);
 
   qi=0; qs=0; savedScore=0; saveQuiz();
-  moneraLastQs=0;
 
   document.getElementById('quizStartBox').style.display='block';
   document.getElementById('quizPlayBox').style.display='none';

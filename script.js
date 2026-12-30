@@ -238,7 +238,27 @@ var questions=[
 {q:"What comes next: A, C, F, J, O, ?",a:["S","T","U","V"],correct:2,why:"Gaps increase 2,3,4,5,6."},
 {q:"A car travels 60 km in 45 minutes. Speed km/h?",a:["60","75","80","90"],correct:2,why:"60 / 0.75 = 80."},
 {q:"Which is safest first step with extra money and expensive debt?",a:["Luxury","Pay expensive debt","Lend to friends","Gamble"],correct:1,why:"Expensive debt grows fast."},
-{q:"Odd one out: 2, 3, 5, 7, 9, 11",a:["3","7","9","11"],correct:2,why:"9 is not prime."}
+{q:"Odd one out: 2, 3, 5, 7, 9, 11",a:["3","7","9","11"],correct:2,why:"9 is not prime."},
+{q:"Next: 3, 9, 27, 81, ?",a:["162","243","324","729"],correct:1,why:"Multiply by 3 each time."},
+{q:"A father is 36, son is 6. In how many years father 3x son age?",a:["6","9","12","15"],correct:1,why:"In 9 years: 45 and 15."},
+{q:"What is 999 x 999?",a:["998001","999000","990099","989001"],correct:0,why:"(1000-1) squared = 998001."},
+{q:"Sequence: 100, 99, 97, 94, 90, ?",a:["87","86","85","84"],correct:2,why:"Subtract 1,2,3,4,5."},
+{q:"If 3 cats catch 3 rats in 3 minutes, 100 cats catch 100 rats in?",a:["100 minutes","3 minutes","30 minutes","1 minute"],correct:1,why:"Each cat catches 1 in 3 minutes."},
+{q:"Which number is both square and cube: 16, 36, 64, 81?",a:["16","36","64","81"],correct:2,why:"64 = 8 squared and 4 cubed."},
+{q:"A rope cut into 2 pieces, one 3x other, total 48. Longer piece?",a:["12","24","36","40"],correct:2,why:"12 + 36 = 48."},
+{q:"Next letters: O, T, T, F, F, S, S, ?",a:["E","N","T","O"],correct:0,why:"One Two Three Four Five Six Seven Eight."},
+{q:"What is half of 2 + 2?",a:["2","3","4","1"],correct:1,why:"Half of 2 is 1, plus 2 = 3."},
+{q:"Business profit margin 20%, revenue 250,000. Profit?",a:["20,000","25,000","50,000","200,000"],correct:2,why:"20% of 250,000 = 50,000."},
+{q:"If A > B, B > C, C > D, which is smallest?",a:["A","B","C","D"],correct:3,why:"D is below all."},
+{q:"How many months have 28 days?",a:["1","2","6","12"],correct:3,why:"Every month has at least 28 days."},
+{q:"Next: 1, 4, 9, 16, 25, ?",a:["30","32","36","49"],correct:2,why:"Square numbers."},
+{q:"You have 17 sheep, all but 9 run away. Left?",a:["8","9","17","0"],correct:1,why:"All but 9 means 9 remain."},
+{q:"What is 7 + 7 / 7 + 7 x 7 - 7?",a:["50","56","0","49"],correct:0,why:"7+1+49-7=50."},
+{q:"A bat and ball cost 110. Bat costs 100 more than ball. Ball?",a:["10","5","15","100"],correct:1,why:"Ball 5, bat 105, total 110."},
+{q:"Which planet is known as Red Planet?",a:["Venus","Mars","Jupiter","Mercury"],correct:1,why:"Mars is the Red Planet."},
+{q:"Water chemical symbol?",a:["CO2","O2","H2O","NaCl"],correct:2,why:"H2O is water."},
+{q:"Next: Z, X, U, Q, L, ?",a:["F","G","E","H"],correct:0,why:"Gaps back 2,3,4,5,6."},
+{q:"If you rearrange LISTEN, you get?",a:["SILENT","ENLISTED","TINSEL ONLY","NOTHING"],correct:0,why:"LISTEN anagrams to SILENT."}
 ];
 var qi=0,qs=0,answered=false,quizTimer=null,quizTimeLeft=20,quizStarted=false,savedScore=0,autoNextTimer=null;
 var moneraLives=3,moneraCorrect=0,moneraRunQuestions=[];

@@ -128,3 +128,4 @@
 .monera-reg,.quiz-panel{margin-left:auto!important;margin-right:auto!important}
 #leaderboardList>*{width:100%}
 @media(max-width:800px){.lb-head{grid-template-columns:1fr;text-align:center}.lb-pool{grid-row:auto;grid-column:1;width:100%}.lb-btn{justify-self:center}.lb h1{font-size:34px}}
+.article-details{position:static!important;display:block;margin:-12px 0 20px}

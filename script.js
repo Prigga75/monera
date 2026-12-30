@@ -230,7 +230,9 @@ try{var sp=JSON.parse(localStorage.getItem("moneraQuiz")||"{}");if(typeof sp.qi=
 function saveQuiz(){localStorage.setItem("moneraQuiz",JSON.stringify({qi:qi,qs:qs,savedScore:savedScore,qv:quizVersion}))}
 saveQuiz();
 function startQuizNow(){
-if(qi===0){moneraLives=3;moneraCorrect=0;qs=0;savedScore=0;saveQuiz();}
+var today=new Date().toDateString();
+if(qi===0 && localStorage.getItem('monera_attempt')===today && !location.search.includes('kingtest')){alert('⛔ 1 attempt per day. Come back tomorrow King/Queen 👑');return;}
+if(qi===0){localStorage.setItem('monera_attempt',today);moneraLives=3;moneraCorrect=0;qs=0;savedScore=0;saveQuiz();}
 quizStarted=true;
 document.getElementById('quizStartBox').style.display='none';
 document.getElementById('quizPlayBox').style.display='block';

@@ -266,12 +266,13 @@ function answerQuiz(n){
 if(answered)return;answered=true;clearInterval(quizTimer);clearTimeout(autoNextTimer);
 var q=questions[qi];var btns=document.querySelectorAll('#answerList .answer');
 btns.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add("correct");else if(i===n)b.classList.add("wrong")});
-if(n===q.correct)qs+=10;else qs=Math.max(0,qs-5);
-document.getElementById('feedback').textContent=(n===q.correct?"Correct! ":"Not quite. ")+q.why+" Score: "+qs+" • Next coming...";
-document.getElementById('scoreText').textContent="SCORE: "+qs;
+if(n===q.correct){qs+=10;moneraCorrect++;}else{moneraLives--;}
+document.getElementById('feedback').textContent=(n===q.correct?"Correct! ":"Wrong! ")+"Lives left: "+moneraLives+" • Next coming...";
+document.getElementById('scoreText').textContent="❤️".repeat(Math.max(0,moneraLives))+" • CORRECT: "+moneraCorrect;
 saveQuiz();
 autoNextTimer=setTimeout(function(){
 if(!quizStarted) return;
+if(moneraLives<=0){qi=questions.length;saveQuiz();renderQuizOnly();return;}
 qi++;saveQuiz();renderQuizOnly();
 },1200);
 }

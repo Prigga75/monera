@@ -567,11 +567,3 @@ openArticle=function(i){_openArticle2(i);moneraCanonical('https://www.moneraking
 var _showHome2=showHome;
 showHome=function(){_showHome2();moneraCanonical('https://www.moneraking.com/');};
 (function(){var s=new URLSearchParams(location.search).get('article');if(s)moneraCanonical('https://www.moneraking.com/?article='+s);})();
-// FIX CANONICAL + TITLE + DESCRIPTION
-function moneraCanonical(u){var c=document.querySelector('link[rel="canonical"]');if(c)c.setAttribute('href',u);var o=document.querySelector('meta[property="og:url"]');if(o)o.setAttribute('content',u);}
-function moneraMeta(t,d){document.title=t;var m=document.querySelector('meta[name="description"]');if(m)m.setAttribute('content',d);var ot=document.querySelector('meta[property="og:title"]');if(ot)ot.setAttribute('content',t);var od=document.querySelector('meta[property="og:description"]');if(od)od.setAttribute('content',d);}
-var _openArticle2=openArticle;
-openArticle=function(i){_openArticle2(i);var a=articles[i];moneraCanonical('https://www.moneraking.com/?article='+slugify(a.title));moneraMeta(a.title+' | MONÉRA',a.description||'');};
-var _showHome2=showHome;
-showHome=function(){_showHome2();moneraCanonical('https://www.moneraking.com/');moneraMeta('MONÉRA — Where Knowledge Creates Wealth','MONÉRA is a free learning magazine about money, business, finance, technology and life. Clear, practical ideas to help you think better and grow.');};
-(function(){var s=new URLSearchParams(location.search).get('article');if(!s)return;moneraCanonical('https://www.moneraking.com/?article='+s);var i=articles.findIndex(a=>slugify(a.title)===s);if(i>=0)moneraMeta(articles[i].title+' | MONÉRA',articles[i].description||'');})();

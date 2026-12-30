@@ -278,7 +278,7 @@ if(moneraLives<=0){qi=questions.length;saveQuiz();renderQuizOnly();return;}
 qi++;saveQuiz();renderQuizOnly();
 },1200);
 }
-var pauseBtn=document.getElementById('pauseQuiz');
+var pauseBtn=null; // NO PAUSE in $1000 challenge
 if(pauseBtn){ pauseBtn.addEventListener('click',async function(){
 if(isSaving) return;
 clearInterval(quizTimer); clearTimeout(autoNextTimer); quizStarted=false;

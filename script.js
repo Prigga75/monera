@@ -492,9 +492,8 @@ document.addEventListener('visibilitychange', function(){
   if(document.hidden && quizStarted){
     moneraTab++;
     try{localStorage.setItem('monera_tab', moneraTab);}catch(e){}
-  }
-  if(!document.hidden && quizStarted && moneraTab>0){
-    showToast('⚠️ Tab switch '+moneraTab+' flagged for prize check');
+    clearInterval(quizTimer);clearTimeout(autoNextTimer);
+    moneraLives=0;qi=questions.length;saveQuiz();renderQuizOnly();
   }
 });
 // ===== END ANTI-CHEAT =====

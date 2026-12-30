@@ -284,6 +284,7 @@ var qi=0,qs=0,answered=false,quizTimer=null,quizTimeLeft=20,quizStarted=false,sa
 var moneraLives=3,moneraCorrect=0,moneraRunQuestions=[];
 function moneraLevel(i){return i<25?"EASY":i<50?"MEDIUM":i<75?"HARD":"INSANE";}
 function moneraTime(i){return i<25?10:i<50?12:i<75?15:20;}
+function moneraShuffleLevels(){for(var s=0;s<100;s+=25){for(var i=s+24;i>s;i--){var j=s+Math.floor(Math.random()*(i-s+1));var t=questions[i];questions[i]=questions[j];questions[j]=t;}}}
 function moneraQuizVersion(){var s=JSON.stringify(questions);var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0;}return "qv"+h+"_"+questions.length;}
 var quizVersion=moneraQuizVersion();
 try{var sp=JSON.parse(localStorage.getItem("moneraQuiz")||"{}");if(typeof sp.qi==="number")qi=sp.qi;if(typeof sp.qs==="number")qs=sp.qs;if(typeof sp.savedScore==="number")savedScore=sp.savedScore;if(qi>=questions.length)qi=0;}catch(e){}
@@ -292,7 +293,7 @@ saveQuiz();
 function startQuizNow(){
 var today=new Date().toDateString();
 if(qi===0 && localStorage.getItem('monera_attempt')===today && !location.search.includes('kingtest')){alert('⛔ 1 attempt per day. Come back tomorrow King/Queen 👑');return;}
-if(qi===0){localStorage.setItem('monera_attempt',today);moneraLives=3;moneraCorrect=0;qs=0;savedScore=0;saveQuiz();}
+if(qi===0){moneraShuffleLevels();localStorage.setItem('monera_attempt',today);moneraLives=3;moneraCorrect=0;qs=0;savedScore=0;saveQuiz();}
 quizStarted=true;
 document.getElementById('quizStartBox').style.display='none';
 document.getElementById('quizPlayBox').style.display='block';

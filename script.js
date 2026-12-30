@@ -258,7 +258,27 @@ var questions=[
 {q:"Which planet is known as Red Planet?",a:["Venus","Mars","Jupiter","Mercury"],correct:1,why:"Mars is the Red Planet."},
 {q:"Water chemical symbol?",a:["CO2","O2","H2O","NaCl"],correct:2,why:"H2O is water."},
 {q:"Next: Z, X, U, Q, L, ?",a:["F","G","E","H"],correct:0,why:"Gaps back 2,3,4,5,6."},
-{q:"If you rearrange LISTEN, you get?",a:["SILENT","ENLISTED","TINSEL ONLY","NOTHING"],correct:0,why:"LISTEN anagrams to SILENT."}
+{q:"If you rearrange LISTEN, you get?",a:["SILENT","ENLISTED","TINSEL ONLY","NOTHING"],correct:0,why:"LISTEN anagrams to SILENT."},
+{q:"Next: 2, 3, 5, 9, 17, 33, ?",a:["49","57","65","66"],correct:2,why:"Double minus 1 each time."},
+{q:"A man has 53 socks: 21 blue, 15 black, 17 red. In dark, socks to guarantee a pair?",a:["2","3","4","21"],correct:2,why:"4 socks, 3 colours, one pair guaranteed."},
+{q:"What is 1/2 + 1/3 + 1/6?",a:["1","5/6","2/3","1.5"],correct:0,why:"3/6+2/6+1/6=1."},
+{q:"Sequence: 8, 5, 4, 9, 1, 7, 6, 3, 2, 0. This is numbers sorted by?",a:["Size","English spelling alphabetically","Odd/even","Prime"],correct:1,why:"Eight, Five, Four, Nine, One..."},
+{q:"If 5 machines make 5 items in 5 minutes, 100 machines make 100 items in?",a:["100 minutes","5 minutes","20 minutes","1 minute"],correct:1,why:"Each machine makes 1 in 5 minutes."},
+{q:"Which is heavier: 1kg steel or 1kg feathers?",a:["Steel","Feathers","Same weight","Depends on colour"],correct:2,why:"Both 1kg."},
+{q:"Next: 1, 11, 21, 1211, 111221, ?",a:["312211","1112221","122111","321121"],correct:0,why:"Look-and-say sequence."},
+{q:"A snail climbs 3m day, slips 2m night, wall 10m. Days to top?",a:["10","8","7","5"],correct:1,why:"Day 8 reaches 10 before slipping."},
+{q:"What number, when spelled, has letters equal to itself?",a:["Two","Three","Four","Five"],correct:2,why:"FOUR has 4 letters."},
+{q:"If yesterday was tomorrow, today would be Friday. Actual today?",a:["Wednesday","Thursday","Friday","Sunday"],correct:0,why:"Logic puzzle answer: Wednesday."},
+{q:"How many triangles in a square cut by both diagonals?",a:["4","6","8","10"],correct:2,why:"4 small + 4 half-square triangles."},
+{q:"Next prime after 97?",a:["99","101","103","107"],correct:1,why:"101 is next prime."},
+{q:"A book costs 100 plus half its price. Price?",a:["150","200","100","50"],correct:1,why:"200 = 100 + 100."},
+{q:"Which word is spelled incorrectly in every dictionary?",a:["Wrong","Incorrectly","Dictionary","Every"],correct:1,why:"The word incorrectly."},
+{q:"If you have 3 apples and take away 2, how many do you have?",a:["1","2","3","0"],correct:1,why:"You took 2, you have 2."},
+{q:"Next: 4, 9, 16, 25, 36, 49, 64, ?",a:["72","81","100","121"],correct:1,why:"Squares: 9 squared = 81."},
+{q:"A farmer has 17 cows, all but 9 die. Left alive?",a:["8","9","17","0"],correct:1,why:"All but 9 means 9 live."},
+{q:"What is 0.1 + 0.2 in exact maths?",a:["0.3","0.21","0.12","3"],correct:0,why:"0.1+0.2=0.3."},
+{q:"Two fathers and two sons catch 3 fish, each gets 1. How?",a:["Impossible","Grandfather, father, son = 3 people","One fish split","They lied"],correct:1,why:"Father is both son and father."},
+{q:"FINAL: Next: 1, 2, 6, 24, 120, ?",a:["240","360","720","600"],correct:2,why:"Multiply by 2,3,4,5,6."}
 ];
 var qi=0,qs=0,answered=false,quizTimer=null,quizTimeLeft=20,quizStarted=false,savedScore=0,autoNextTimer=null;
 var moneraLives=3,moneraCorrect=0,moneraRunQuestions=[];

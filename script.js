@@ -460,35 +460,20 @@ function requestWithdrawal(){
 }
 // ===== END MONERA REWARDS LIVE =====
 async function moneraFinishQuiz(){
-  clearInterval(quizTimer);
-  clearTimeout(autoNextTimer);
-  quizStarted=false;
-
-  var finalScore=qs;
-  document.getElementById('feedback').textContent =
-    "🏆 Quiz finished! Score: "+finalScore+" • Rewards: $"+
-    (moneraRewardPoints/1000).toFixed(2);
-
-  if(typeof showToast==="function")
-    showToast("🏆 Quiz finished! Score: "+finalScore+" 👑");
-
-  await moneraSaveDelta(finalScore,false);
-
-  qi=0; qs=0; savedScore=0; saveQuiz();
-
+  clearInterval(quizTimer);clearTimeout(autoNextTimer);quizStarted=false;
+  var finalCorrect=moneraCorrect;
+  var won=(finalCorrect>=100);
+  await moneraSaveDelta(qs,false);
+  qi=0;qs=0;savedScore=0;saveQuiz();
   document.getElementById('quizStartBox').style.display='block';
   document.getElementById('quizPlayBox').style.display='none';
-  document.getElementById('questionCount').textContent=
-    "QUESTION 1 OF "+questions.length;
-  document.getElementById('scoreText').textContent="SCORE: 0";
-  document.getElementById('questionText').textContent=
-    "Quiz finished 👑 Press Start Quiz to play again";
+  document.getElementById('questionCount').textContent="QUESTION 1 OF 100";
+  document.getElementById('scoreText').textContent="❤️❤️❤️ • CORRECT: 0";
+  document.getElementById('questionText').textContent=won?"🏆 100/100! YOU WIN $1000! Contact MONÉRA for verification 👑":"Run ended 👑 You got "+finalCorrect+"/100 correct";
   document.getElementById('answerList').innerHTML="";
-  document.getElementById('feedback').textContent=
-    "Finished. Check your Cash Rewards below. Withdraw at $100.";
-
-  var r=document.querySelector('.monera-rewards');
-  if(r) r.scrollIntoView({behavior:'smooth'});
+  document.getElementById('feedback').textContent=won?"Winner verification: we check tab switches, fast answers and account.":"Come back tomorrow for your next attempt. Share your score and challenge friends!";
+  showToast(won?"🏆 $1000 WINNER!":"👑 "+finalCorrect+"/100 correct");
+  var lb=document.getElementById('leaderboardSection');if(lb)lb.scrollIntoView({behavior:'smooth'});
 }
 // ===== END STOP AT FINISH =====
 

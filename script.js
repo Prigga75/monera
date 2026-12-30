@@ -290,7 +290,7 @@ if(ok) showToast("⏸ Paused at Q"+(qi+1)+" • "+qs+" pts saved to leaderboard 
 document.getElementById('leaderboardSection').scrollIntoView({behavior:'smooth'});
 });}
 document.addEventListener('visibilitychange',function(){ if(document.hidden && quizStarted && qs>savedScore && !isSaving){ moneraSaveDelta(qs,true); saveQuiz(); } if(!document.hidden){ loadSupabaseBoard(); } });
-var finBtn=document.getElementById('finishQuiz');
+var finBtn=null; // NO EARLY FINISH in $1000 challenge
 if(finBtn){ finBtn.addEventListener('click',async function(){
 if(isSaving) return;
 clearInterval(quizTimer); clearTimeout(autoNextTimer);

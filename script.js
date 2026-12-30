@@ -230,6 +230,7 @@ try{var sp=JSON.parse(localStorage.getItem("moneraQuiz")||"{}");if(typeof sp.qi=
 function saveQuiz(){localStorage.setItem("moneraQuiz",JSON.stringify({qi:qi,qs:qs,savedScore:savedScore,qv:quizVersion}))}
 saveQuiz();
 function startQuizNow(){
+if(qi===0){moneraLives=3;moneraCorrect=0;qs=0;savedScore=0;saveQuiz();}
 quizStarted=true;
 document.getElementById('quizStartBox').style.display='none';
 document.getElementById('quizPlayBox').style.display='block';

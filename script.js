@@ -426,6 +426,7 @@ async function moneraFinishQuiz(){
 // ===== FIX ARTICLE - FULL, NO CHAPTERS =====
 function openArticle(index){
 const a=articles[index];const next=articles[(index+1)%articles.length];
+document.title=a.title+' | MONÉRA';var md=document.querySelector('meta[name="description"]');if(md)md.content=a.description||'';var cn=document.querySelector('link[rel="canonical"]');if(cn)cn.href='https://www.moneraking.com/?article='+slugify(a.title);
 homePage.style.display="none";document.querySelectorAll('.static-page').forEach(p=>p.classList.remove('show'));reader.classList.add("show");
 let paras=String(a.content||"").split(/\|\||\n\s*\n/).map(x=>x.trim()).filter(Boolean);
 let words=paras.join(" ").split(/\s+/).filter(Boolean).length;

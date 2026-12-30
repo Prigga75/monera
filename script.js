@@ -382,7 +382,7 @@ var moneraBoardPoints = Number(localStorage.getItem("moneraBoardPoints") || 0);
 var moneraWithdrawnPoints = Number(localStorage.getItem("moneraWithdrawnPoints") || 0);
 var moneraSyncingRewards = false;
 
-function moneraDrawRewards(){
+function moneraDrawRewards(){return; // OLD REWARDS OFF - $1000 CHALLENGE ONLY
   var unsaved = Math.max(0, (Number(qs)||0) - (Number(savedScore)||0));
   moneraRewardPoints = Math.max(0, (Number(moneraBoardPoints)||0) + unsaved - (Number(moneraWithdrawnPoints)||0));
   document.querySelectorAll('[id="cashBalance"]').forEach(function(c){c.textContent="$"+(moneraRewardPoints/1000).toFixed(2);});
@@ -434,7 +434,7 @@ setInterval(moneraDrawRewards, 300);
 setInterval(moneraSyncRewards, 10000);
 moneraSyncRewards();
 
-function requestWithdrawal(){
+function requestWithdrawal(){alert('Old rewards closed. New prize: Answer 100/100 to win $1000 👑');return;
   var status=document.getElementById("withdrawStatus");
   var name=document.getElementById("withdrawName").value.trim();
   var phone=document.getElementById("withdrawPhone").value.trim();

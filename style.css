@@ -84,3 +84,15 @@
 .monera-rewards input{background:#10111c!important;border:1px solid #343548!important;border-radius:14px!important;padding:15px!important}
 .monera-rewards input:focus{border-color:#f5c542!important;box-shadow:0 0 0 3px rgba(245,197,66,.15)}
 .monera-rewards .btn.primary{background:linear-gradient(135deg,#f5c542,#b8860b)!important;color:#231a00!important;border:none!important;border-radius:16px!important;padding:16px!important;font-size:16px!important;font-weight:900!important;box-shadow:0 15px 36px rgba(245,197,66,.35)}
+/* REWARDS ROWS V2 */
+#rewardsSection .quiz-panel{margin:0 auto!important;width:min(780px,100%)!important}
+.rank-rows{display:grid;gap:10px;width:100%;text-align:left}
+.rank-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:15px 17px;font-size:15px;font-weight:800;color:#fff}
+.rank-row small{color:#9298a6;font-weight:700}
+.rank-row b{color:#f5c542;white-space:nowrap}
+.rank-row.you{background:linear-gradient(90deg,rgba(53,213,138,.22),rgba(53,213,138,.06));border-color:#35d58a;box-shadow:0 0 24px rgba(53,213,138,.28)}
+.rank-row.you b{color:#35d58a}
+.rank-row.you em{background:#35d58a;color:#062015;font-style:normal;font-size:10px;padding:4px 8px;border-radius:99px;margin-left:6px}
+.rank-row.legend{background:linear-gradient(90deg,rgba(245,197,66,.22),rgba(245,197,66,.05));border-color:#f5c542;box-shadow:0 0 24px rgba(245,197,66,.25)}
+.rank-note{color:#c9ccd4!important;font-size:14px!important;line-height:1.9!important;text-align:left;width:100%;margin:6px 0!important}
+@media(max-width:560px){.rank-row{font-size:13px;padding:13px}.rank-row b{white-space:normal;text-align:right}}

@@ -556,3 +556,7 @@ window.addEventListener('popstate',function(){
   var i=articles.findIndex(a=>slugify(a.title)===slug);
   if(i>=0)_openArticle(i);
 });
+// NEWEST FIRST
+var _newI=articles.findIndex(a=>a.title==='Have A Plan');
+if(_newI>0)articles.unshift(articles.splice(_newI,1)[0]);
+applyFilter();

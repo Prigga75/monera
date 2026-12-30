@@ -58,7 +58,7 @@ const grid=document.getElementById("articleGrid"),reader=document.getElementById
 let currentArticles=[...articles],saved=new Set(JSON.parse(localStorage.getItem("moneraSaved")||"[]")),visible=1000,activeFilter="All";
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function showStatic(id){homePage.style.display="none";reader.classList.remove("show");document.querySelectorAll('.static-page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');window.scrollTo({top:0,behavior:"smooth"})}
-function showHome(){homePage.style.display="block";reader.classList.remove("show");document.querySelectorAll('.static-page').forEach(p=>p.classList.remove('show'));window.scrollTo({top:0,behavior:"smooth"})}
+function showHome(){document.title='MONÉRA — Where Knowledge Creates Wealth';homePage.style.display="block";reader.classList.remove("show");document.querySelectorAll('.static-page').forEach(p=>p.classList.remove('show'));window.scrollTo({top:0,behavior:"smooth"})}
 function showAll(){showHome();applyFilter();document.getElementById('articles').scrollIntoView({behavior:'smooth'})}
 function showBookmarks(){var list=articles.filter((a,i)=>saved.has(i));homePage.style.display="block";reader.classList.remove("show");document.querySelectorAll('.static-page').forEach(p=>p.classList.remove('show'));document.getElementById('articleHeading').textContent="Your saved stories";render(list);window.scrollTo({top:0})}
 function randomArticle(){openArticle(Math.floor(Math.random()*articles.length))}

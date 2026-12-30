@@ -254,10 +254,11 @@ quizTimeLeft--;updateQuizBar();
 if(quizTimeLeft<=0){
 clearInterval(quizTimer);
 if(!answered){
-answered=true;var q=questions[qi];qs=Math.max(0,qs-5);saveQuiz();
-document.getElementById('feedback').textContent="⏱ Time up! Auto-next. Correct: "+q.a[q.correct];
+answered=true;var q=questions[qi];moneraLives--;saveQuiz();
+document.getElementById('feedback').textContent="⏱ Time up! Lives left: "+moneraLives;
+document.getElementById('scoreText').textContent="❤️".repeat(Math.max(0,moneraLives))+" • CORRECT: "+moneraCorrect;
 document.querySelectorAll('#answerList .answer').forEach((b,i)=>{if(i===q.correct)b.classList.add("correct");b.disabled=true;});
-setTimeout(()=>{ if(!quizStarted) return; qi++;saveQuiz();renderQuizOnly();},900);}
+setTimeout(()=>{ if(!quizStarted) return; if(moneraLives<=0){qi=questions.length;saveQuiz();renderQuizOnly();return;} qi++;saveQuiz();renderQuizOnly();},900);}
 }
 },1000);
 }

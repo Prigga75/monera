@@ -218,7 +218,27 @@ var questions=[
 {q:"What is the danger of borrowing to invest when you don't understand it?",a:["No danger","You can lose borrowed money + owe interest","Guaranteed profit","Bank pays you"],correct:1,why:"Borrowed losses still must be repaid with interest."},
 {q:"What is a good habit for a King every week?",a:["Ignore money","Review money in, money out, and one lesson learned","Spend everything","Wait for luck"],correct:1,why:"Weekly review keeps you in control."},
 {q:"What should you do after a customer complains?",a:["Ignore them","Listen, apologise, fix, learn","Argue","Block them"],correct:1,why:"Complaints are free lessons to improve."},
-{q:"What is the main job of a business owner?",a:["Look busy","Solve a problem profitably and consistently","Have a shop","Post online"],correct:1,why:"Business is solving profitably, consistently."}
+{q:"What is the main job of a business owner?",a:["Look busy","Solve a problem profitably and consistently","Have a shop","Post online"],correct:1,why:"Business is solving profitably, consistently."},
+{q:"A product costs 80 to make, sells for 100. Profit margin?",a:["20%","25%","80%","100%"],correct:0,why:"20 profit / 100 price = 20%."},
+{q:"Price rises from 50 to 65. Percentage increase?",a:["15%","30%","65%","13%"],correct:1,why:"15 / 50 = 30%."},
+{q:"You invest 1,000 at 10% yearly, compound. After 2 years?",a:["1,200","1,210","1,100","1,020"],correct:1,why:"1,000 to 1,100 to 1,210."},
+{q:"Next number: 2, 6, 12, 20, 30, ?",a:["36","40","42","44"],correct:2,why:"Differences 4,6,8,10,12."},
+{q:"If 5 workers build wall in 5 days, 10 workers take?",a:["10 days","5 days","2.5 days","1 day"],correct:2,why:"Double workers, half time."},
+{q:"A shop discounts 200 by 25%, then adds 10% tax. Final?",a:["165","160","170","150"],correct:0,why:"200 to 150, plus 15 tax = 165."},
+{q:"Which is bigger: 0.9 or 0.99?",a:["0.9","0.99","Equal","Cannot tell"],correct:1,why:"0.99 is closer to 1."},
+{q:"All Kings are leaders. Some leaders are rich. Therefore?",a:["All Kings are rich","Some Kings may be rich","No King is rich","All rich are Kings"],correct:1,why:"It does not prove all Kings are rich."},
+{q:"What is 15% of 240?",a:["24","30","36","40"],correct:2,why:"10% is 24, 5% is 12, total 36."},
+{q:"A business breaks even when?",a:["Sales are highest","Revenue equals total costs","It has no customers","Owner takes salary"],correct:1,why:"Break-even: revenue = costs."},
+{q:"Next: 1, 1, 2, 3, 5, 8, ?",a:["11","12","13","15"],correct:2,why:"Add previous two numbers."},
+{q:"If today is Wednesday, 100 days later is?",a:["Friday","Thursday","Saturday","Monday"],correct:0,why:"100 mod 7 = 2, Wednesday + 2 = Friday."},
+{q:"You buy at 40, sell at 50. Markup percentage?",a:["10%","20%","25%","50%"],correct:2,why:"10 / 40 = 25%."},
+{q:"Which word does not belong: Profit, Revenue, Loss, Banana?",a:["Profit","Revenue","Loss","Banana"],correct:3,why:"Others are business terms."},
+{q:"A clock shows 3:15. Angle between hands?",a:["0 degrees","7.5 degrees","15 degrees","30 degrees"],correct:1,why:"Hour hand moves past 3."},
+{q:"If x + x + x = 30, and x + y = 15, y = ?",a:["5","10","15","0"],correct:0,why:"x=10, so y=5."},
+{q:"What comes next: A, C, F, J, O, ?",a:["S","T","U","V"],correct:2,why:"Gaps increase 2,3,4,5,6."},
+{q:"A car travels 60 km in 45 minutes. Speed km/h?",a:["60","75","80","90"],correct:2,why:"60 / 0.75 = 80."},
+{q:"Which is safest first step with extra money and expensive debt?",a:["Luxury","Pay expensive debt","Lend to friends","Gamble"],correct:1,why:"Expensive debt grows fast."},
+{q:"Odd one out: 2, 3, 5, 7, 9, 11",a:["3","7","9","11"],correct:2,why:"9 is not prime."}
 ];
 var qi=0,qs=0,answered=false,quizTimer=null,quizTimeLeft=20,quizStarted=false,savedScore=0,autoNextTimer=null;
 var moneraLives=3,moneraCorrect=0,moneraRunQuestions=[];

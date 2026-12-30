@@ -248,7 +248,7 @@ answered=false;
 startQuizTimer();
 }
 function startQuizTimer(){
-clearInterval(quizTimer);quizTimeLeft=20;updateQuizBar();
+clearInterval(quizTimer);quizTimeLeft=moneraTime(qi);updateQuizBar();
 quizTimer=setInterval(()=>{
 quizTimeLeft--;updateQuizBar();
 if(quizTimeLeft<=0){
@@ -261,7 +261,7 @@ setTimeout(()=>{ if(!quizStarted) return; qi++;saveQuiz();renderQuizOnly();},900
 }
 },1000);
 }
-function updateQuizBar(){var b=document.getElementById('quizBar');if(b)b.style.width=(quizTimeLeft/20*100)+'%';var t=document.getElementById('timeText');if(t)t.textContent=quizTimeLeft;}
+function updateQuizBar(){var b=document.getElementById('quizBar');if(b)b.style.width=(quizTimeLeft/moneraTime(qi)*100)+'%';var t=document.getElementById('timeText');if(t)t.textContent=quizTimeLeft;}
 function answerQuiz(n){
 if(answered)return;answered=true;clearInterval(quizTimer);clearTimeout(autoNextTimer);
 var q=questions[qi];var btns=document.querySelectorAll('#answerList .answer');

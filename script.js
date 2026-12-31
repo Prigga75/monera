@@ -358,7 +358,7 @@ clearInterval(quizTimer); clearTimeout(autoNextTimer);
 var ok=await moneraSaveDelta(qs,false);
 if(ok){showToast("🏆 Saved! Total this run: "+qs+" points");qi=0;qs=0;savedScore=0;saveQuiz();quizStarted=false;document.getElementById('quizStartBox').style.display='block';document.getElementById('quizPlayBox').style.display='none';document.getElementById('leaderboardSection').scrollIntoView({behavior:'smooth'});}
 });}
-if(!localStorage.getItem('monera_challenge_v1')){localStorage.removeItem('monera_pending');localStorage.removeItem('moneraBoardPoints');localStorage.removeItem('moneraWithdrawnPoints');localStorage.removeItem('moneraQuiz');qi=0;qs=0;savedScore=0;moneraLives=3;moneraCorrect=0;localStorage.setItem('monera_challenge_v1','1');}
+if(!localStorage.getItem('monera_challenge_v2')){localStorage.removeItem('monera_pending');localStorage.removeItem('moneraBoardPoints');localStorage.removeItem('moneraWithdrawnPoints');localStorage.removeItem('moneraQuiz');localStorage.removeItem('monera_fast');localStorage.removeItem('monera_tab');moneraFast=0;moneraTab=0;qi=0;qs=0;savedScore=0;moneraLives=3;moneraCorrect=0;localStorage.setItem('monera_challenge_v2','1');}
 applyFilter();moneraShowUser();ensureLiveBar();loadSupabaseBoard();
 syncPending();
 // LIVE ONLY: auto-update every 10 seconds for readers too

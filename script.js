@@ -91,14 +91,15 @@ async function syncPending(){
       if(item.type==='register'){
         continue;
       } else if(item.type==='score'){
-        if(!item.delta || item.delta<=0) continue;
+        var correct=Math.min(100,Math.max(0,item.correct||0));
         var curRes=await supabaseClient.from('leaderboard').select('*').eq('email',item.email).maybeSingle();
         if(!curRes.data){
-          var ins2=await supabaseClient.from('leaderboard').insert([{name:item.name,email:item.email,total_score:item.delta,games_played:item.isPause?0:1,best_score:item.score}]);
+          var ins2=await supabaseClient.from('leaderboard').insert([{name:item.name,email:item.email,total_score:correct,games_played:1,best_score:correct}]);
           if(ins2.error) throw ins2.error;
         } else {
           var cur=curRes.data;
-          var upd=await supabaseClient.from('leaderboard').update({total_score:(cur.total_score||0)+item.delta,games_played:item.isPause?(cur.games_played||0):(cur.games_played||0)+1,best_score:Math.max(cur.best_score||0,item.score),last_played:new Date().toISOString(),name:item.name}).eq('email',item.email);
+          var best=Math.max(cur.total_score||0,correct);
+          var upd=await supabaseClient.from('leaderboard').update({total_score:best,games_played:(cur.games_played||0)+1,best_score:best,last_played:new Date().toISOString(),name:item.name}).eq('email',item.email);
           if(upd.error) throw upd.error;
         }
       }
@@ -156,25 +157,21 @@ async function loadSupabaseBoard(){
       const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.';
       const isMe=moneraUser&&p.email===moneraUser.email;
       var suspect = ((p.fast_flags||0)>=5 || (p.tab_flags||0)>=3) ? ' ⚠️ CHECK' : '';
-return `<div style="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px;${isMe?'background:rgba(127,212,255,.08);border-radius:8px':''}"><span>${medal} ${esc(p.name)} ${isMe?'(YOU)':''}${suspect}</span><span><b>${p.total_score}</b> pts • ${p.games_played} games</span></div>`;
+return `<div style="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px;${isMe?'background:rgba(127,212,255,.08);border-radius:8px':''}"><span>${medal} ${esc(p.name)} ${isMe?'(YOU)':''}${suspect}</span><span><b>${p.total_score}/100</b> correct • ${p.games_played} attempts</span></div>`;
     }).join('');
-if(moneraUser){const me=filtered.find(p=>p.email===moneraUser.email);if(me){var ms=document.getElementById('myStats');if(ms)ms.textContent=`Total: ${me.total_score} pts • Games: ${me.games_played} • Best: ${me.best_score}`;try{moneraBoardPoints=Number(me.total_score||0);localStorage.setItem("moneraBoardPoints",moneraBoardPoints);moneraDrawRewards();}catch(e){}}}  }catch(e){ console.log("Board load failed, will retry",e); }
+if(moneraUser){const me=filtered.find(p=>p.email===moneraUser.email);if(me){var ms=document.getElementById('myStats');if(ms)ms.textContent=`Best: ${me.total_score}/100 correct • Attempts: ${me.games_played}`;try{moneraBoardPoints=Number(me.total_score||0);localStorage.setItem("moneraBoardPoints",moneraBoardPoints);moneraDrawRewards();}catch(e){}}}  }catch(e){ console.log("Board load failed, will retry",e); }
 }
 async function moneraSaveDelta(score,isPause){
+  if(isPause) return false;
   if(!moneraUser || !moneraUser.name){ showToast('Enter your Name + Email to save your score 👑'); return false; }
-  if(!score || score<=0){ return false; }
   if(isSaving) return false;
   isSaving=true;
   try{
-    var delta = score - savedScore;
-    if(delta<0) delta=0;
-    if(delta===0 && isPause){ showToast('Already saved 👑 — continue at Q'+(qi+1)); isSaving=false; return true; }
-    if(delta===0){ isSaving=false; return false; }
-    savedScore = score; saveQuiz();
-    queuePending({type:'score',name:moneraUser.name,email:moneraUser.email,delta:delta,score:score,isPause:isPause});
+    localStorage.removeItem('monera_pending');
+    queuePending({type:'score',name:moneraUser.name,email:moneraUser.email,correct:moneraCorrect});
     isSaving=false;
     syncPending();
-    showToast('Saved 👑 — syncing to leaderboard...');
+    showToast('Saved 👑 '+moneraCorrect+'/100 — syncing to leaderboard...');
     return true;
   }catch(e){ isSaving=false; showToast('Saved locally 👑 — will sync when online'); return true; }
 }
@@ -287,10 +284,11 @@ function moneraTime(i){return i<25?10:i<50?12:i<75?15:20;}
 function moneraShuffleLevels(){for(var s=0;s<100;s+=25){for(var i=s+24;i>s;i--){var j=s+Math.floor(Math.random()*(i-s+1));var t=questions[i];questions[i]=questions[j];questions[j]=t;}}}
 function moneraQuizVersion(){var s=JSON.stringify(questions);var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0;}return "qv"+h+"_"+questions.length;}
 var quizVersion=moneraQuizVersion();
-try{var sp=JSON.parse(localStorage.getItem("moneraQuiz")||"{}");if(typeof sp.qi==="number")qi=sp.qi;if(typeof sp.qs==="number")qs=sp.qs;if(typeof sp.savedScore==="number")savedScore=sp.savedScore;if(qi>=questions.length)qi=0;}catch(e){}
-function saveQuiz(){localStorage.setItem("moneraQuiz",JSON.stringify({qi:qi,qs:qs,savedScore:savedScore,qv:quizVersion}))}
+try{var sp=JSON.parse(localStorage.getItem("moneraQuiz")||"{}");if(typeof sp.qi==="number")qi=sp.qi;if(typeof sp.qs==="number")qs=sp.qs;if(typeof sp.savedScore==="number")savedScore=sp.savedScore;if(typeof sp.lives==="number")moneraLives=sp.lives;if(typeof sp.correct==="number")moneraCorrect=sp.correct;if(qi>=questions.length)qi=0;}catch(e){}
+function saveQuiz(){localStorage.setItem("moneraQuiz",JSON.stringify({qi:qi,qs:qs,savedScore:savedScore,lives:moneraLives,correct:moneraCorrect,qv:quizVersion}))}
 saveQuiz();
 function startQuizNow(){
+if(!moneraUser || !moneraUser.name){alert('Enter Name + Email first 👑 Your score must save to leaderboard.');document.getElementById('moneraRegister').scrollIntoView({behavior:'smooth'});return;}
 var today=new Date().toDateString();
 if(qi===0 && localStorage.getItem('monera_attempt')===today && !location.search.includes('kingtest')){alert('⛔ 1 attempt per day. Come back tomorrow King/Queen 👑');return;}
 if(qi===0){moneraShuffleLevels();localStorage.setItem('monera_attempt',today);moneraLives=3;moneraCorrect=0;qs=0;savedScore=0;saveQuiz();}
@@ -360,6 +358,7 @@ clearInterval(quizTimer); clearTimeout(autoNextTimer);
 var ok=await moneraSaveDelta(qs,false);
 if(ok){showToast("🏆 Saved! Total this run: "+qs+" points");qi=0;qs=0;savedScore=0;saveQuiz();quizStarted=false;document.getElementById('quizStartBox').style.display='block';document.getElementById('quizPlayBox').style.display='none';document.getElementById('leaderboardSection').scrollIntoView({behavior:'smooth'});}
 });}
+if(!localStorage.getItem('monera_challenge_v1')){localStorage.removeItem('monera_pending');localStorage.removeItem('moneraBoardPoints');localStorage.removeItem('moneraWithdrawnPoints');localStorage.removeItem('moneraQuiz');qi=0;qs=0;savedScore=0;moneraLives=3;moneraCorrect=0;localStorage.setItem('monera_challenge_v1','1');}
 applyFilter();moneraShowUser();ensureLiveBar();loadSupabaseBoard();
 syncPending();
 // LIVE ONLY: auto-update every 10 seconds for readers too

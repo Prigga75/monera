@@ -370,7 +370,7 @@ document.getElementById('scoreText').textContent="❤️".repeat(moneraLives)+" 
 document.getElementById('questionText').textContent= qi>0 ? "Press Start Quiz to continue at Q"+(qi+1)+" 👑" : "Press Start Quiz when you are ready 👑";
 document.getElementById('answerList').innerHTML="";
 document.getElementById('feedback').textContent= qi>0 ? "Paused at Q"+(qi+1)+" • Score: "+qs+" • Nothing will move until you press Start." : "Nothing will move until you press Start.";
-document.getElementById('timeText').textContent="20";
+document.getElementById('timeText').textContent="10";
 document.getElementById('quizBar').style.width="100%";
 homePage.style.display="block";reader.classList.remove("show");
 window.addEventListener('online',function(){ syncPending(); loadSupabaseBoard(); });

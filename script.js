@@ -331,7 +331,7 @@ if(answered)return;answered=true;clearInterval(quizTimer);clearTimeout(autoNextT
 var q=questions[qi];var btns=document.querySelectorAll('#answerList .answer');
 btns.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add("correct");else if(i===n)b.classList.add("wrong")});
 if(n===q.correct){qs+=10;moneraCorrect++;}else{moneraLives--;}
-document.getElementById('feedback').textContent=(n===q.correct?"Correct! ":"Wrong! ")+"Lives left: "+moneraLives+" • Next coming...";
+document.getElementById('feedback').innerHTML=(n===q.correct?"✅ <b>Correct!</b> ":"❌ <b>Wrong.</b> Correct answer: <b>"+esc(q.a[q.correct])+"</b> ")+"<br>💡 "+esc(q.why||"")+"<br>❤️ Lives left: "+moneraLives;
 document.getElementById('scoreText').textContent="❤️".repeat(Math.max(0,moneraLives))+" • CORRECT: "+moneraCorrect;
 saveQuiz();
 autoNextTimer=setTimeout(function(){

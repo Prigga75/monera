@@ -621,3 +621,23 @@ openArticle=function(i){_openArticle2(i);moneraCanonical('https://www.moneraking
 var _showHome2=showHome;
 showHome=function(){_showHome2();moneraCanonical('https://www.moneraking.com/');};
 (function(){var s=new URLSearchParams(location.search).get('article');if(s)moneraCanonical('https://www.moneraking.com/?article='+s);})();
+// ===== MONERA QUICK =====
+(function(){
+var sec=document.createElement('section');
+sec.className='section';sec.id='moneraQuick';
+sec.innerHTML='<div class="section-head"><div><h2>⚡ MONÉRA Quick</h2><p>Short conclusions. Read in 30 seconds.</p></div></div><div id="quickRow" style="display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory"></div>';
+var art=document.getElementById('articles');
+art.parentNode.insertBefore(sec,art);
+var row=document.getElementById('quickRow');
+articles.slice(0,12).forEach(function(a){
+var idx=articles.indexOf(a);
+var paras=String(a.content||'').split('||').map(function(x){return x.trim()}).filter(Boolean);
+var concl=paras[paras.length-1]||a.description;
+if(concl.length>180)concl=concl.slice(0,177)+'...';
+var c=document.createElement('article');
+c.style.cssText='min-width:260px;max-width:260px;scroll-snap-align:start;background:linear-gradient(160deg,#141a2e,#0d1120);border:1px solid rgba(255,215,0,.25);border-radius:18px;padding:18px;cursor:pointer';
+c.innerHTML='<div style="color:#ffd700;font-size:11px;font-weight:800;letter-spacing:1px">⚡ '+esc(a.category).toUpperCase()+' · 30 SEC</div><h3 style="margin:10px 0 8px;font-size:19px;line-height:1.3">'+esc(a.title)+'</h3><p style="color:#c7d2e0;font-size:14px;line-height:1.6;margin:0 0 12px">'+esc(a.description)+'</p><p style="font-size:14px;line-height:1.6;margin:0"><b style="color:#7fd4ff">Conclusion:</b> '+esc(concl)+'</p><div style="margin-top:14px;color:#ffd700;font-weight:800;font-size:13px">Read full article →</div>';
+c.onclick=function(){openArticle(idx)};
+row.appendChild(c);
+});
+})();

@@ -623,9 +623,12 @@ showHome=function(){_showHome2();moneraCanonical('https://www.moneraking.com/');
 (function(){var s=new URLSearchParams(location.search).get('article');if(s)moneraCanonical('https://www.moneraking.com/?article='+s);})();
 // ===== MONERA QUICK =====
 (function(){
+var st=document.createElement('style');
+st.textContent='#quickRow{scrollbar-width:none}#quickRow::-webkit-scrollbar{display:none}.quick-card{transition:.25s}.quick-card:hover{transform:translateY(-6px);border-color:rgba(255,215,0,.7)!important;box-shadow:0 18px 40px rgba(0,0,0,.45)}';
+document.head.appendChild(st);
 var sec=document.createElement('section');
 sec.className='section';sec.id='moneraQuick';
-sec.innerHTML='<div class="section-head"><div><h2>⚡ MONÉRA Quick</h2><p>Short conclusions. Read in 30 seconds.</p></div></div><div id="quickRow" style="display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory"></div>';
+sec.innerHTML='<div class="section-head"><div><div style="display:inline-block;background:linear-gradient(90deg,#ffd700,#ff9d00);color:#111;font-size:11px;font-weight:900;letter-spacing:1.5px;padding:6px 12px;border-radius:999px;margin-bottom:10px">⚡ 30-SECOND READS</div><h2 style="margin:0">MONÉRA Quick</h2><p>Short conclusions for busy kings & queens. Swipe →</p></div></div><div id="quickRow" style="display:flex;gap:16px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory"></div>';
 var art=document.getElementById('articles');
 art.parentNode.insertBefore(sec,art);
 var row=document.getElementById('quickRow');
@@ -633,10 +636,11 @@ articles.slice(0,12).forEach(function(a){
 var idx=articles.indexOf(a);
 var paras=String(a.content||'').split('||').map(function(x){return x.trim()}).filter(Boolean);
 var concl=paras[paras.length-1]||a.description;
-if(concl.length>180)concl=concl.slice(0,177)+'...';
+if(concl.length>160)concl=concl.slice(0,157)+'...';
 var c=document.createElement('article');
-c.style.cssText='min-width:260px;max-width:260px;scroll-snap-align:start;background:linear-gradient(160deg,#141a2e,#0d1120);border:1px solid rgba(255,215,0,.25);border-radius:18px;padding:18px;cursor:pointer';
-c.innerHTML='<div style="color:#ffd700;font-size:11px;font-weight:800;letter-spacing:1px">⚡ '+esc(a.category).toUpperCase()+' · 30 SEC</div><h3 style="margin:10px 0 8px;font-size:19px;line-height:1.3">'+esc(a.title)+'</h3><p style="color:#c7d2e0;font-size:14px;line-height:1.6;margin:0 0 12px">'+esc(a.description)+'</p><p style="font-size:14px;line-height:1.6;margin:0"><b style="color:#7fd4ff">Conclusion:</b> '+esc(concl)+'</p><div style="margin-top:14px;color:#ffd700;font-weight:800;font-size:13px">Read full article →</div>';
+c.className='quick-card';
+c.style.cssText='min-width:275px;max-width:275px;scroll-snap-align:start;background:linear-gradient(165deg,#171e36,#0b0f1e);border:1px solid rgba(255,215,0,.28);border-radius:22px;overflow:hidden;cursor:pointer';
+c.innerHTML='<div style="position:relative;height:130px"><img src="'+esc(a.image)+'" onerror="this.style.display=\'none\'" style="width:100%;height:100%;object-fit:cover;display:block"><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(5,8,18,.92))"></div><span style="position:absolute;left:14px;bottom:12px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#ffd700;font-size:11px;font-weight:900;letter-spacing:1px;padding:6px 10px;border-radius:999px">⚡ '+esc(a.category).toUpperCase()+'</span></div><div style="padding:18px"><h3 style="margin:0 0 8px;font-size:20px;line-height:1.3">'+esc(a.title)+'</h3><p style="color:#aebdd2;font-size:14px;line-height:1.6;margin:0 0 14px">'+esc(a.description)+'</p><div style="background:rgba(127,212,255,.08);border-left:3px solid #7fd4ff;border-radius:10px;padding:12px"><div style="color:#7fd4ff;font-size:11px;font-weight:900;letter-spacing:1px;margin-bottom:5px">👑 CONCLUSION</div><p style="font-size:14px;line-height:1.6;margin:0">'+esc(concl)+'</p></div><div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center"><span style="color:#8fa1ba;font-size:12px">◷ 30 sec</span><span style="color:#ffd700;font-weight:900;font-size:13px">Read full →</span></div></div>';
 c.onclick=function(){openArticle(idx)};
 row.appendChild(c);
 });

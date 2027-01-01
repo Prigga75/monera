@@ -707,3 +707,68 @@ var p=max>0?(row.scrollLeft/max):0;
 document.getElementById('quickBar').style.width=(12+p*88)+'%';
 });
 })();
+// ===== MONERA QUIZ FINAL FIX =====
+moneraShuffleLevels=function(){}; // keep Q1-Q100 stable
+
+var _renderFix=renderQuizOnly;
+renderQuizOnly=function(){
+  _renderFix();
+  var list=document.getElementById('answerList');
+  if(!list)return;
+  // undo anti-cheat shuffle, restore A B C D order
+  Array.from(list.children)
+    .sort(function(a,b){
+      return Number(a.getAttribute('onclick').match(/\d+/)[0])-
+             Number(b.getAttribute('onclick').match(/\d+/)[0]);
+    })
+    .forEach(function(b){list.appendChild(b)});
+};
+
+function moneraMarkAnswers(n){
+  var q=questions[qi];
+  document.querySelectorAll('#answerList .answer').forEach(function(b){
+    b.disabled=true;
+    var idx=Number(b.getAttribute('onclick').match(/\d+/)[0]);
+    if(idx===q.correct)b.classList.add('correct');
+    else if(idx===n)b.classList.add('wrong');
+  });
+  return q;
+}
+function moneraNextQuestion(){
+  autoNextTimer=setTimeout(function(){
+    if(!quizStarted)return;
+    if(moneraLives<=0){qi=questions.length;saveQuiz();renderQuizOnly();return;}
+    qi++;saveQuiz();renderQuizOnly();
+  },3800);
+}
+
+answerQuiz=function(n){
+  if(answered)return;answered=true;
+  clearInterval(quizTimer);clearTimeout(autoNextTimer);
+  var q=moneraMarkAnswers(n);
+  if(n===q.correct){qs+=10;moneraCorrect++;}else{moneraLives--;}
+  document.getElementById('feedback').innerHTML=
+    (n===q.correct?'✅ <b>Correct!</b> ':'❌ <b>Wrong.</b> Correct: <b>'+esc(q.a[q.correct])+'</b> ')+
+    '<br>💡 '+esc(q.why||'')+'<br>❤️ Lives: '+moneraLives;
+  document.getElementById('scoreText').textContent=
+    '❤️'.repeat(Math.max(0,moneraLives))+' • CORRECT: '+moneraCorrect;
+  saveQuiz();moneraNextQuestion();
+};
+
+startQuizTimer=function(){
+  clearInterval(quizTimer);quizTimeLeft=moneraTime(qi);updateQuizBar();
+  quizTimer=setInterval(function(){
+    quizTimeLeft--;updateQuizBar();
+    if(quizTimeLeft<=0){
+      clearInterval(quizTimer);
+      if(answered)return;answered=true;
+      var q=moneraMarkAnswers(-1);moneraLives--;
+      document.getElementById('feedback').innerHTML=
+        '⏱ <b>Time up.</b> Correct: <b>'+esc(q.a[q.correct])+'</b><br>💡 '+esc(q.why||'')+'<br>❤️ Lives: '+moneraLives;
+      document.getElementById('scoreText').textContent=
+        '❤️'.repeat(Math.max(0,moneraLives))+' • CORRECT: '+moneraCorrect;
+      saveQuiz();moneraNextQuestion();
+    }
+  },1000);
+};
+// ===== END QUIZ FIX =====

@@ -624,24 +624,86 @@ showHome=function(){_showHome2();moneraCanonical('https://www.moneraking.com/');
 // ===== MONERA QUICK =====
 (function(){
 var st=document.createElement('style');
-st.textContent='#quickRow{scrollbar-width:none}#quickRow::-webkit-scrollbar{display:none}.quick-card{transition:.25s}.quick-card:hover{transform:translateY(-6px);border-color:rgba(255,215,0,.7)!important;box-shadow:0 18px 40px rgba(0,0,0,.45)}';
+st.textContent=`
+#quickRow{scrollbar-width:none;cursor:grab}
+#quickRow::-webkit-scrollbar{display:none}
+#quickRow:active{cursor:grabbing}
+.quick-card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.quick-card:hover{transform:translateY(-8px) scale(1.015);box-shadow:0 24px 50px rgba(0,0,0,.5),0 0 0 1px rgba(255,215,0,.45)}
+.quick-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);backdrop-filter:blur(12px);color:#fff;font-size:20px;cursor:pointer;transition:.25s}
+.quick-btn:hover{background:#ffd700;color:#111;border-color:#ffd700}
+`;
 document.head.appendChild(st);
+
 var sec=document.createElement('section');
 sec.className='section';sec.id='moneraQuick';
-sec.innerHTML='<div class="section-head"><div><div style="display:inline-block;background:linear-gradient(90deg,#ffd700,#ff9d00);color:#111;font-size:11px;font-weight:900;letter-spacing:1.5px;padding:6px 12px;border-radius:999px;margin-bottom:10px">⚡ 30-SECOND READS</div><h2 style="margin:0">MONÉRA Quick</h2><p>Short conclusions for busy kings & queens. Swipe →</p></div></div><div id="quickRow" style="display:flex;gap:16px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory"></div>';
+sec.innerHTML=`
+<div style="position:relative;border-radius:28px;padding:28px 22px 8px;overflow:hidden;background:radial-gradient(600px 300px at 15% 0%,rgba(0,180,255,.22),transparent 60%),radial-gradient(600px 300px at 90% 10%,rgba(255,190,0,.20),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(16px)">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px">
+<div>
+<div style="display:inline-flex;gap:7px;align-items:center;background:rgba(255,215,0,.14);border:1px solid rgba(255,215,0,.35);color:#ffd700;font-size:11px;font-weight:900;letter-spacing:1.6px;padding:7px 13px;border-radius:999px">⚡ LIVE BRIEFING · 30 SEC</div>
+<h2 style="margin:12px 0 6px;font-size:clamp(30px,5vw,44px);letter-spacing:-1px;line-height:1">MONÉRA <span style="background:linear-gradient(90deg,#ffd700,#ff9d00,#7fd4ff);-webkit-background-clip:text;background-clip:text;color:transparent">Quick</span></h2>
+<p style="margin:0;color:#aebdd2">Drag, swipe, or use arrows. Conclusion first.</p>
+</div>
+<div style="display:flex;gap:10px">
+<button class="quick-btn" id="quickPrev">←</button>
+<button class="quick-btn" id="quickNext">→</button>
+</div>
+</div>
+<div id="quickRow" style="display:flex;gap:16px;overflow-x:auto;padding:4px 2px 22px;scroll-snap-type:x mandatory;scroll-behavior:smooth"></div>
+<div style="height:4px;background:rgba(255,255,255,.10);border-radius:99px;margin:0 2px 18px;overflow:hidden"><div id="quickBar" style="height:100%;width:12%;background:linear-gradient(90deg,#ffd700,#7fd4ff);border-radius:99px;transition:width .2s"></div></div>
+</div>`;
+
 var art=document.getElementById('articles');
 art.parentNode.insertBefore(sec,art);
 var row=document.getElementById('quickRow');
+
 articles.slice(0,12).forEach(function(a){
 var idx=articles.indexOf(a);
 var paras=String(a.content||'').split('||').map(function(x){return x.trim()}).filter(Boolean);
 var concl=paras[paras.length-1]||a.description;
-if(concl.length>160)concl=concl.slice(0,157)+'...';
+if(concl.length>150)concl=concl.slice(0,147)+'...';
 var c=document.createElement('article');
 c.className='quick-card';
-c.style.cssText='min-width:275px;max-width:275px;scroll-snap-align:start;background:linear-gradient(165deg,#171e36,#0b0f1e);border:1px solid rgba(255,215,0,.28);border-radius:22px;overflow:hidden;cursor:pointer';
-c.innerHTML='<div style="position:relative;height:130px"><img src="'+esc(a.image)+'" onerror="this.style.display=\'none\'" style="width:100%;height:100%;object-fit:cover;display:block"><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(5,8,18,.92))"></div><span style="position:absolute;left:14px;bottom:12px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#ffd700;font-size:11px;font-weight:900;letter-spacing:1px;padding:6px 10px;border-radius:999px">⚡ '+esc(a.category).toUpperCase()+'</span></div><div style="padding:18px"><h3 style="margin:0 0 8px;font-size:20px;line-height:1.3">'+esc(a.title)+'</h3><p style="color:#aebdd2;font-size:14px;line-height:1.6;margin:0 0 14px">'+esc(a.description)+'</p><div style="background:rgba(127,212,255,.08);border-left:3px solid #7fd4ff;border-radius:10px;padding:12px"><div style="color:#7fd4ff;font-size:11px;font-weight:900;letter-spacing:1px;margin-bottom:5px">👑 CONCLUSION</div><p style="font-size:14px;line-height:1.6;margin:0">'+esc(concl)+'</p></div><div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center"><span style="color:#8fa1ba;font-size:12px">◷ 30 sec</span><span style="color:#ffd700;font-weight:900;font-size:13px">Read full →</span></div></div>';
+c.style.cssText='flex:0 0 min(82vw,320px);scroll-snap-align:start;background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.13);border-radius:24px;overflow:hidden;cursor:pointer;backdrop-filter:blur(14px)';
+c.innerHTML=`
+<div style="position:relative;height:150px">
+<img src="${esc(a.image)}" onerror="this.style.display='none'" style="width:100%;height:100%;object-fit:cover;display:block">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(5,8,18,.94))"></div>
+<span style="position:absolute;top:14px;left:14px;background:rgba(10,14,28,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:11px;font-weight:900;letter-spacing:1px;padding:7px 11px;border-radius:999px">⚡ ${esc(a.category).toUpperCase()}</span>
+<span style="position:absolute;right:14px;bottom:14px;color:#ffd700;font-size:12px;font-weight:900">30 SEC</span>
+</div>
+<div style="padding:20px">
+<h3 style="margin:0 0 9px;font-size:21px;line-height:1.25;letter-spacing:-.4px">${esc(a.title)}</h3>
+<p style="color:#aebdd2;font-size:14px;line-height:1.65;margin:0 0 15px">${esc(a.description)}</p>
+<div style="background:rgba(127,212,255,.09);border:1px solid rgba(127,212,255,.18);border-radius:16px;padding:14px">
+<div style="color:#7fd4ff;font-size:11px;font-weight:900;letter-spacing:1.4px;margin-bottom:6px">CONCLUSION</div>
+<p style="font-size:14px;line-height:1.65;margin:0">${esc(concl)}</p>
+</div>
+<div style="margin-top:17px;color:#ffd700;font-weight:900;font-size:14px">Read full article <span style="float:right">→</span></div>
+</div>`;
 c.onclick=function(){openArticle(idx)};
 row.appendChild(c);
+});
+
+// arrows
+document.getElementById('quickNext').onclick=function(){row.scrollBy({left:340,behavior:'smooth'})};
+document.getElementById('quickPrev').onclick=function(){row.scrollBy({left:-340,behavior:'smooth'})};
+
+// mouse drag scroll
+var down=false,startX=0,startL=0,moved=false;
+row.addEventListener('pointerdown',function(e){down=true;moved=false;startX=e.clientX;startL=row.scrollLeft});
+window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-startX;if(Math.abs(dx)>6)moved=true;row.scrollLeft=startL-dx});
+window.addEventListener('pointerup',function(){down=false});
+row.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+
+// mouse wheel sideways
+row.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();row.scrollLeft+=e.deltaY}},{passive:false});
+
+// progress bar
+row.addEventListener('scroll',function(){
+var max=row.scrollWidth-row.clientWidth;
+var p=max>0?(row.scrollLeft/max):0;
+document.getElementById('quickBar').style.width=(12+p*88)+'%';
 });
 })();

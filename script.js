@@ -176,7 +176,7 @@ async function moneraSaveDelta(score,isPause){
     return true;
   }catch(e){ isSaving=false; showToast('Saved locally 👑 — will sync when online'); return true; }
 }
-var questions=window.MONERA_QUESTIONS||[
+var questions=[
 {q:"What does profit mean in a business?",a:["All the money customers pay","Money remaining after costs are deducted","Money borrowed from a bank","The number of products sold"],correct:1,why:"Profit is what remains after costs."},
 {q:"What is revenue?",a:["Total money from sales before costs","Money left after costs","Money saved in bank","Money paid to workers"],correct:0,why:"Revenue is total sales before costs."},
 {q:"A shop sells for 5,000. Cost 2,800. Rent + fees 1,500. Real profit?",a:["5,000","2,200","700","2,000"],correct:2,why:"Profit = 5,000 - 2,800 - 1,500 = 700."},
